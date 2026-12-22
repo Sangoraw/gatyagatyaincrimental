@@ -19,6 +19,7 @@ public partial class PeelStudio {
   return !filmingUI&&on&&GUI.Button(r,GUIContent.none,GUIStyle.none);
  }
  void Cash(){
+  if(trial){Cash63();return;}
   PatchAt(ticketBlue,new Rect(W-332,15,315,61),1);
   InkLabel("C",W-319,20,35,46,21,Sun);
   Txt(ShownCoins.ToString("N0"),W-279,21,96,45,19,Paper,true);
@@ -35,10 +36,10 @@ public partial class PeelStudio {
  }
  void Hud(){
   Cash();Counter();DrawRush();if(!AtDesk)FloorHud();
-  if(ShownLoose>0||ShownChips>0||Running||winTime>0){
-   PatchAt(ticketBlue,new Rect(W-333,79,317,44));
-   string stock="殻 "+ShownLoose+" 個　色玉 "+ShownChips+" 枚";
-   Txt(stock+(Carnival?"　白玉 ＋"+d.take48:Running?"　抽選中 "+queued:winTime>0?"　＋"+d.runPay+"枚":""),W-331,81,313,38,16,Paper);
+  if(!(trial&&AtDesk)&&(ShownLoose>0||ShownChips>0||Running||winTime>0)){
+   float yy=trial?39:0;PatchAt(ticketBlue,new Rect(W-333,79+yy,317,44));
+   string stock="殻 "+ShownLoose+" 個"+(trial?"":"　色玉 "+ShownChips+" 枚");
+   Txt(stock+(Carnival?"　白玉 ＋"+d.take48+" 枚":Running?"　抽選中 "+queued:winTime>0?"　＋"+d.runPay+"枚":""),W-331,81+yy,313,38,16,Paper);
   }
   if(payTime>0&&AtDesk){
    for(int j=0;j<3;j++){
@@ -48,7 +49,8 @@ public partial class PeelStudio {
     Pad(x-14,y-14,28,28,"FFC444",1);Txt("★",x-15,y-15,30,30,18,Paper);
    }
   }
-  if(AtDesk){
+  if(AtDesk&&trial)DeskHud63();
+  else if(AtDesk){
    string label=Hand(5)>0&&(state==Step.Turn||state==Step.Peel)?"テープ係が準備中　"+FloorToInt(100*amount)+"%":state==Step.Turn?"左右に回して黄色い端を探す":state==Step.Peel?"横に引いてテープを剥がす    "+FloorToInt(100*amount)+"%":state==Step.Open?(dragging?"そのまま上に引く":"左ボタンを押して上に引く"):prize<0?(age<Wind2?"ギリッ…":"ギギギッ…")+"    上に引く    "+FloorToInt(100*age/Unlatch)+"%":age<Unlatch+ReleaseDelay?"ギッ…":Shell?ReturnLabel56():"カパッ！";
    PatchAt(ticketBlue,new Rect(W/2-295,H-104,590,88));
    Txt(label,W/2-284,H-98,568,43,21,Paper);
@@ -87,13 +89,13 @@ public partial class PeelStudio {
    if(d.floor==0&&Piled<=100&&Piled>0&&d.bag.Count<BagMax&&Loose==0)
     guide=Piled==1?"最後の１個　左上の案内を頼りに探そう":Piled<=20?"左上の案内を頼りに、黄色い印のカプセルを探そう":"左上の方向と距離を目印に、残りをカゴへ";
    if(Piled==0&&d.bag.Count>0)guide="山は片づいた！　カゴの "+d.bag.Count+" 個を開封台へ";
-   guide=FirstTrip56(guide);
-   if(ReadyGate)guide="目標達成！   L でシャッターを開けよう";
+   guide=trial?Guide63():FirstTrip56(guide);
+   if(ReadyGate&&!trial)guide="目標達成！   L でシャッターを開けよう";
    if(opening!=0)guide="シャッター開放中";
    if(riding)guide=departments[d.floor+direction]+"へ移動中";
    PatchAt(ticketBlue,new Rect(W/2-320,H-86,640,73),-.5f);
    Txt(guide,W/2-310,H-85,620,36,18,Paper);
-   Txt("WASD 移動    Shift 走る    Tab カゴ    H 表示    U 強化    G ガチャ    B 図鑑    Esc 設定",W/2-309,H-48,618,24,13,Dim);
+   Txt(trial?"WASD 移動    Shift 走る    U 強化    B 思い出の棚    M 思い出帳    Tab カゴ    Esc 設定":"WASD 移動    Shift 走る    Tab カゴ    H 表示    U 強化    G ガチャ    B 図鑑    Esc 設定",W/2-309,H-48,618,24,13,Dim);
    if(Rate>0&&Piled>0){Pad(W-259,H-73,235,52);Txt(d.auto?"Q  自動 "+(60*Rate).ToString("0.#")+"個/分　次 "+CeilToInt((1-Clamp01(lineClock))/Rate)+"秒":"Q   自動   停止中",W-259,H-75,235,42,16,Mint);
    Pad(W-245,H-37,207,5,"536071",1,1);
    if(lineClock>0)Pad(W-245,H-37,207*Clamp01(lineClock),5,d.auto?Mint:Dim,1,1);}
@@ -128,21 +130,22 @@ public partial class PeelStudio {
   if(menu==Page.None&&d.rooftop){RoofHUD();return;}if(menu==Page.None)ChronicleHud();
   if(menu==Page.Gate){GateMenu();return;}if(menu==Page.Bingo){BingoUI();return;}if(menu==Page.None)Hud();else MenuPanel();
   if(toastTime>0&&menu!=Page.Up&&menu!=Page.Book&&menu!=Page.Clear&&!(AtDesk&&prize>=0)){PatchAt(ticketBlue,new Rect(W/2-238,20,476,45));Txt(toast,W/2-238,20,476,45,17,Sun);}
+  if(trial&&noticeTime63>0&&menu==Page.None){Pad(W/2-330,72,660,44,"9C2A1E",.96f,6);Txt(notice63,W/2-325,72,650,44,17,Paper);}
   if(saveError||readOnly){Pad(20,87,309,40);Txt("保存できません　データを確認してください",20,87,309,40,14,Sun);}
  }
  void MenuPanel(){
-  if(menu==Page.Up&&!boardSettings){SkillTree(W/2-640,H/2-360);return;}
+  if(menu==Page.Up&&!boardSettings&&!trial){SkillTree(W/2-640,H/2-360);return;}
   float x=W/2-509,y=H/2-279;
   bool book=menu==Page.Book;
   if(!book)Pad(0,0,W,H,Dark,.51f,0);
   PrintAt(stockPaper,new Rect(x,y,book?570:1018,573));
   PatchAt(ticketGold,new Rect(x+11,y+9,386,64),-1.3f,.76f);
-  string[] titles={"","持ち物","強化ラボ","アビリティガチャ","コレクション","残数モニター","オプション","開店準備完了！"};
+  string[] titles={"","持ち物","強化ラボ","アビリティガチャ",trial?"思い出の棚":"コレクション","残数モニター","オプション","開店準備完了！"};
   InkLabel(titles[(int)menu],x+16,y+9,366,58,29,RedInk,-3);
   if(Btn("閉じる",x+(book?443:891),y+20,99,38)){Show(Page.None);return;}
   Cash();
   if(!book&&!AtDesk){
-   Page[] pages={Page.Bag,Page.Up,Page.Roll,Page.Book,Page.Options};
+   Page[] pages=trial?new[]{Page.Bag,Page.Up,Page.Book,Page.Options}:new[]{Page.Bag,Page.Up,Page.Roll,Page.Book,Page.Options};
    for(int i=0;i<pages.Length;i++)if(Btn(titles[(int)pages[i]],x+26+i*195,y+504,185,44,true,menu==pages[i])){Show(pages[i]);return;}
   }
   x+=30;y+=82;
@@ -155,8 +158,9 @@ public partial class PeelStudio {
      Txt(colorNames[d.bag[i]],X,Y+39,96,29,15,BoardInk);
      if(!filmingUI&&GUI.Button(new Rect(X,Y,96,71),GUIContent.none,GUIStyle.none)){int c=d.bag[i];d.bag.RemoveAt(i);d.bag.Insert(0,c);dirty=true;Play(tap);}
     }
-    Txt("未返却の殻  "+Loose+" 個    /    "+(d.bag.Count>BagMax?"容量を超えた分もそのまま開封できます":d.skill[1]<cap[1]?"U  強化ラボでカゴを拡張    "+BagUpgrade+"    メダル "+Cost(1)+" 枚":"カゴは最大容量です"),x,y+366,920,38,17,BoardInk,true);break;
+    Txt("未返却の殻  "+Loose+" 個    /    "+(trial?"U の強化でカゴを大きくできます":d.bag.Count>BagMax?"容量を超えた分もそのまま開封できます":d.skill[1]<cap[1]?"U  強化ラボでカゴを拡張    "+BagUpgrade+"    メダル "+Cost(1)+" 枚":"カゴは最大容量です"),x,y+366,920,38,17,BoardInk,true);break;
    case Page.Up:
+    if(trial){Upgrade63(x,y);break;}
     Txt("設備の設定",x,y,900,50,25,RedInk,true);
     Txt("自動ライン    "+(Rate*60).ToString("0.#")+" 個/分      手動開封    ×"+Speed.ToString("0.00")+"      移動    ×"+WalkFactor.ToString("0.00"),x,y+65,930,52,20,BoardInk,true);
     if(Btn("すごろくに戻る",x,y+166,295,55)){boardSettings=false;confirmAnnex=false;}
@@ -181,6 +185,7 @@ public partial class PeelStudio {
     if(Btn(full?"コンプリート":"メダル "+MedalFee+" で回す",x+490,y+277,334,62,!full&&rollTime<=0&&d.medals>=MedalFee)){lastRoll=Spin(true);rollTime=.94f;}
     Txt("合鍵 Lv."+KeyLevel+(KeyLevel==7?"   最大レベル":"   あと "+(2-d.rolls%2)+" 回でレベルアップ   /   下の階の解錠に使えます"),x,y+354,955,44,16,BoardInk);break;
    case Page.Book:
+    if(trial){Shelf63Page(x,y);break;}
     Txt("発見 "+Types+" / 30     開封速度 +"+(Types*1.5f).ToString("0.#")+"%",x,y-7,496,42,18,BoardInk,true);
     for(int j=0;j<3;j++){
      Txt(new[]{"オリジナル","色違い","純金  /  シークレット"}[j],x,y+37+j*133,490,28,15,RedInk,true);
@@ -198,7 +203,7 @@ public partial class PeelStudio {
     Txt(ShownLeft.ToString("N0")+" 個",x,y+87,958,112,73,RedInk);
     Pad(x+100,y+225,758,13,"584663");if(d.done>0)Pad(x+100,y+225,758*d.done/(float)Count,13,Mint);
     Txt("山  "+Piled.ToString("N0")+"    /    カゴ  "+d.bag.Count+"    /    開封済み  "+d.done.ToString("N0")+"    /    自動  "+d.autoDone.ToString("N0"),x,y+257,957,52,20,BoardInk);
-    Txt("コレクション "+Types+" / 30     ・     空の殻 "+Loose+" 個",x,y+313,957,52,18,BoardInk);break;
+    Txt((trial?"思い出の品 "+Kinds63+" / 12 ":"コレクション "+Types+" / 30 ")+"    ・     空の殻 "+Loose+" 個"+(trial?"":""),x,y+313,957,52,18,BoardInk);break;
    case Page.Options:
     if(Btn(d.music?"BGM   ON":"BGM   OFF",x,y+11,201,53)){d.music=!d.music;dirty=true;}
     if(Btn("音量 −",x+223,y+11,120,53)){d.volume=Max(0,d.volume-.04f);dirty=true;}
@@ -209,8 +214,9 @@ public partial class PeelStudio {
     if(Btn("視点 −",x,y+87,201,53)){d.sense=Max(.2f,d.sense-.2f);dirty=true;}
     Txt("感度 "+d.sense.ToString("0.0"),x+209,y+87,156,53,18,BoardInk);
     if(Btn("視点 ＋",x+380,y+87,201,53)){d.sense=Min(3,d.sense+.2f);dirty=true;}
-    Txt("自分のペースで手動開封。合計10回で次の３回はフィーバー！",x,y+164,949,46,19,BoardInk,true);
-    Txt("コインかメダルでガチャ。メダルで設備を強化。収集品は初入手ごとに速度アップ！",x,y+211,949,46,19,BoardInk,true);
+    if(trial&&Btn(d.calm63?"演出 ひかえめ":"演出 ふつう",x+609,y+87,178,53)){d.calm63=!d.calm63;dirty=true;}
+    Txt(trial?"拾う、開ける、殻を返す、強くする。急がなくて大丈夫です。":"自分のペースで手動開封。合計10回で次の３回はフィーバー！",x,y+164,949,46,19,BoardInk,true);
+    Txt(trial?"思い出の品は、見つけるほどもらえるコインが増えます。":"コインかメダルでガチャ。メダルで設備を強化。収集品は初入手ごとに速度アップ！",x,y+211,949,46,19,BoardInk,true);
     Txt(confirmNext?"新しいシフトでは所持通貨・能力・設備がリセットされます。":"進行は自動保存。メニュー中は自動ラインも一時停止します。",x,y+266,949,42,16,BoardInk,true);
     if(d.finish&&!AtDesk&&Btn(confirmNext?"図鑑を引き継いで開始":"新しいシフト",x+302,y+337,340,59)){if(confirmNext)NewShift();else confirmNext=true;}
     if(Btn("ゲームに戻る",x,y+337,268,59)){Show(Page.None);return;}

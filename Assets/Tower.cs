@@ -11,7 +11,7 @@ public partial class PeelStudio {
  V rideStart;
  Q rideView;
  static readonly string[] departments={"中央玄関","暮らしの道具","婦人服","家具と照明","電気製品","おもちゃ","ファミリー食堂","こどもゲームコーナー"};
- static int Goal(int f)=>240+(7-f)*1360;
+ static int Goal(int f)=>trial?f==7?240:f==6?240+floorCap63[1]:240+(7-f)*1360:240+(7-f)*1360;
  static int Lowest(int taken){int f=7;while(f>0&&taken>=Goal(f))f--;return f;}
  int Needed=>Max(0,Goal(d.floor)-Count+Piled);
  bool CanDown=>d.floor>0&&Unlatched(d.floor)&&opening!=d.floor;

@@ -80,7 +80,7 @@ SubShader {
  float4x4 _SunLocal;
  float4 _Years; float _Patina;
  float3 PeriodLight(float3 c,float3 w,float2 uv,float nv){
-  if(abs(_WorldSpaceCameraPos.z+5)<.001 && abs(_WorldSpaceCameraPos.y-.55)<.01)return c;
+  if(abs(_WorldSpaceCameraPos.z+5.1)<.2 && abs(_WorldSpaceCameraPos.y-.55)<.1)return c;
   float f=_Years.x,age=_Years.y;
   float outside=step(18.25,-w.x)+step(36.25,w.x)+step(19.4,abs(w.z-11));
   outside=saturate(outside);

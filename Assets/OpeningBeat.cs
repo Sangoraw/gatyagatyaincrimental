@@ -47,7 +47,7 @@ public partial class PeelStudio {
  }
  void OpeningLight(float strain,float openTime,bool visible){
   float after=Max(0,openTime-.092f);
-  bool special=visible&&(prizeCode!=4||d.tempo==10);
+  bool special=visible&&(trial?memory63>=0:prizeCode!=4||d.tempo==10);
   float fade=1-Smooth((openTime-.46f)/.24f);
   float flare=Sin(PI*Clamp01(openTime/.176f));
   float beam=visible?Smooth(after/.105f)*fade:0;
@@ -59,7 +59,7 @@ public partial class PeelStudio {
   for(int i=0;i<ribbons.childCount;i++){
    float t=after-.012f*(i%5);
    var bit=ribbons.GetChild(i);
-   bool on=t>0&&i<(special?48:laidOut>1?18:12);
+   bool on=t>0&&i<(trial&&d.calm63?6:special&&!trial?48:laidOut>1?trial?40:18:trial?26:12);
    bit.gameObject.SetActive(on);if(!on)continue;
    float sign=i%2==0?1:-1;
    float u=Repeat(i*.61803f+.29f,1),v=Repeat(i*.387f+.47f,1);

@@ -28,10 +28,11 @@ public partial class PeelStudio {
   proof=Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-proof");
   movie=Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-movie");
   proof|=movie;Application.runInBackground=proof;
-  tour=!File.Exists(Path.Combine(Application.dataPath,"..","Play.txt"))&&!Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-game");
+  tour=Arg63("-tour");
+  trial=!tour&&(!proof||Arg63("-trial"));
   if(tour){TourBoot();return;}
   LoadData();muted=!d.sound;
-  Hall();MakeCapsule();chute=ChuteKnock();ResetRound();Music();StoryInit();Stow();Refresh();WalkCamera();View();if(d.rooftop)RoofVisit(true);
+  Hall();MakeCapsule();if(trial)Make63();chute=ChuteKnock();ResetRound();Music();StoryInit();Stow();Refresh();WalkCamera();View();if(d.rooftop)RoofVisit(true);
   if(movie)StartCoroutine(Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-shopping")?ShoppingFilm():Film());else if(proof)StartCoroutine(Verify());
  }
  void Refresh(){
@@ -83,7 +84,7 @@ public partial class PeelStudio {
   if(p==Page.Up&&menu!=Page.Up){boardSettings=false;routeIndex=0;stampAt=-10;}
   menu=p;dragging=holding=drag57=false;
   confirmAnnex=confirmNext=false;if(p!=Page.Roll)rollTime=0;
-  if(menu==Page.Book){selected=Array.FindIndex(d.owned,c=>c>0);Gallery();}
+  if(menu==Page.Book){selected=trial?d.item63[selected63]>0?selected63:Array.FindIndex(d.item63,c=>c>0):Array.FindIndex(d.owned,c=>c>0);if(trial)selected63=Max(0,selected);Gallery();}
   if(menu!=Page.None)Save();
   View();if(p==Page.Bingo)CabinetCamera();
  }
@@ -94,8 +95,8 @@ public partial class PeelStudio {
  }
  void Gallery(){
   if(display)Destroy(display.gameObject);display=null;
-  stage.gameObject.SetActive(false);if(selected<0)return;
-  var src=toys[ChooseVariant(selected)];display=Instantiate(src,transform);
+  stage.gameObject.SetActive(false);if(trial)selected=d.item63[selected63]>0?selected63:-1;if(selected<0)return;
+  var src=trial?item63[selected63]:toys[ChooseVariant(selected)];display=Instantiate(src,transform);
   display.localScale=V.one*1.46f;display.position=cam.ViewportToWorldPoint(P(.704f,.53f,5));display.gameObject.SetActive(true);
   galleryYaw=0;
  }
@@ -124,7 +125,7 @@ public partial class PeelStudio {
   Test(2,pc+V.forward*Booth,P(.34f,.39f,.28f),"残数を見る");
   Test(3,inlet+V.forward*Booth+P(0,.02f,.24f),P(1,.99f,.71f),"殻の保管カゴ");
   Test(7,bingoPos+P(.02f,1.38f,-.68f),P(1.97f,2.76f,2.31f),Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
-  Test(4,wheel,P(1.9f,3.55f,1.72f),"アビリティガチャ");
+  Test(4,wheel,P(1.9f,3.55f,1.72f),trial?"思い出の棚を見る":"アビリティガチャ");
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
   if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
   if(d.floor<7)Test(9,P(Lift,1.44f,11.84f),P(2.7f,4,1.37f),(d.floor+2)+"階へ戻る");
@@ -144,6 +145,7 @@ public partial class PeelStudio {
   halo.gameObject.SetActive(target==6);
  }
  void Use(){
+  if(trial&&target==8&&!CanDown&&opening==0){if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
   if(target==8&&!CanDown&&opening==0){Show(Page.Gate);return;}
   if(target==8||target==9){StartRide(target==8?-1:1);return;}
   if(target==10){
@@ -154,25 +156,28 @@ public partial class PeelStudio {
   if(target==7){Show(Page.Bingo);return;}
   if(target==1||target==3){
    if(d.pending>0||d.bag.Count>0)EnterDesk();else if(d.stored>0)Tell("空カプセルは開封台の左の回収機へ");else Tell("近くの山から好きなカプセルを拾おう");
-  }else if(target==2)Show(Page.Check);else if(target==4)Show(Page.Roll);
+  }else if(target==2)Show(Page.Check);else if(target==4)Show(trial?Page.Book:Page.Roll);
   else if(target==5)Show(Page.Up);else if(target==6)Pick(pickId);
  }
  void EnterDesk(){
+  if(trial)Stow();
   if(d.pending==0&&d.bag.Count==0)return;
-  if(!AtDesk)toastTime=0;
+  if(!AtDesk){toastTime=0;if(trial)Clear63();}enter63=0;
   HideCatch();
   if(handCart)handCart.gameObject.SetActive(false);
   AtDesk=true;menu=Page.None;ResetRound();shellPos=rest;flight=holding=false;
   if(d.pending>0){found="";earn=0;state=Step.Reveal;age=Again+1;prize=4;cat=toys[prize];amount=1;angle=anchor;}
   if(d.bag.Count>0&&d.pending==0){tint=C(colors[d.bag[0]]);selectedPlastic.SetColor("_Tint",tint);selectedInside.SetColor("_Tint",tint*.59f+Color.black*.41f);}
+  if(trial&&d.opens63>=2){state=Step.Peel;angle=anchor;}
   SetBatch();View();DeskPose();
  }
  void Leave(){
-  Stow();AtDesk=false;dragging=holding=flight=false;ResetRound();Save();View();
+  Stow();AtDesk=false;dragging=holding=flight=false;if(trial)Clear63();ResetRound();Save();View();
  }
  bool Shell=>AtDesk&&prize>=0&&age>Again;
  void DeskPose(){
   Pose();BatchPose();
+  if(trial){Frame63();return;}
   // Keep the open bowl, lid and reward in view through the start of the pickup window.
   float f=prize<0?0:d.skill[4]>0?Smooth((age-Again+.135f)/.135f):
       holding||flight?1:Smooth((age-Again-.035f)/.255f);
@@ -213,6 +218,7 @@ public partial class PeelStudio {
   if(Input.GetKeyDown(KeyCode.Space)&&!flight)Launch();
  }
  void DeskTick(float dt,bool real){
+  if(trial){Desk63(dt,real);return;}
   Advance(dt);
   if(Shell){
    if(!flight){
@@ -247,7 +253,7 @@ public partial class PeelStudio {
  }
  void Update(){
   if(proof)return;
-  float dt=Min(.06f,Time.deltaTime);
+  float dt=Min(.06f,Time.deltaTime);Update63(dt);
   if(MachinesActive){
    BingoTick(dt);
    if(menu==Page.Bingo)TickLine(dt);
@@ -265,7 +271,7 @@ public partial class PeelStudio {
     if(Input.GetKeyDown(KeyCode.LeftArrow))pageIndex=(pageIndex+1)%8;
    }
    if(menu==Page.Gate){
-    if(Input.GetKeyDown(KeyCode.G)){Show(Page.Roll);return;}
+    if(!trial&&Input.GetKeyDown(KeyCode.G)){Show(Page.Roll);return;}
     if(Input.GetKeyDown(KeyCode.L)){Show(Page.None);return;}
    }
    
@@ -283,10 +289,10 @@ public partial class PeelStudio {
   if(RoofControls(dt))return;
   if(Input.GetKeyDown(KeyCode.Tab)){Show(AtDesk?Page.Options:Page.Bag);return;}
   if(!AtDesk){
-   if(d.floor>0&&!CanDown&&opening==0&&Input.GetKeyDown(KeyCode.L)){Show(Page.Gate);return;}
+   if(d.floor>0&&!CanDown&&opening==0&&Input.GetKeyDown(KeyCode.L)){if(!trial)Show(Page.Gate);else if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
    if(Input.GetKeyDown(KeyCode.B)){Show(Page.Book);return;}
    if(Input.GetKeyDown(KeyCode.U)){Show(Page.Up);return;}
-   if(Input.GetKeyDown(KeyCode.G)){Show(Page.Roll);return;}
+   if(!trial&&Input.GetKeyDown(KeyCode.G)){Show(Page.Roll);return;}
   }
   if(menu==Page.None&&!AtDesk&&Rate>0&&Input.GetKeyDown(KeyCode.Q)){
    d.auto=!d.auto;dirty=true;Play(tap,.51f);Tell(d.auto?"自動ライン再開":"自動ライン一時停止");

@@ -112,6 +112,7 @@ public partial class PeelStudio {
  }
  void DrawRush(){
   float mx=22,my=ShownLeft<=100?126:17;
+  if(!trial){
   PatchAt(ShownFever?ticketRed:ticketBlue,new Rect(mx,my,223,66),-2);
   InkLabel(ShownFever?"フィーバー  残り"+(13-ShownTempo)+"回":"開封スタンプ    "+ShownTempo+" / 10",mx,my+3,223,33,16,Paper,-2);
   int count=ShownFever?3:10;
@@ -122,6 +123,7 @@ public partial class PeelStudio {
   if(ShownFever){
    PatchAt(ticketGold,new Rect(mx,my+61,260,37),-1);
    InkLabel("収集・開封 ＋2個    コイン２倍",mx,my+60,260,37,15,BoardInk,-1);
+  }
   }
   if(!AtDesk&&grabAge<.72f){
    float u=grabAge/.72f;

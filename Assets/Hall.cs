@@ -101,11 +101,11 @@ public partial class PeelStudio {
   DetailStation();
   annexRoot=Instantiate(still,world,false);annexRoot.localPosition=V.forward*Far;UpdateAnnex();
   still=hallRoot;
-  var vendor=Group(still,"Ability gacha",wheel-P(0,1.3f,0));vendor.localScale=V.one*1.38f;
+  if(!trial){var vendor=Group(still,"Ability gacha",wheel-P(0,1.3f,0));vendor.localScale=V.one*1.38f;
   Machine(vendor,rose,2);
-  Round(vendor,navy,0,2.25f,0,1.59f,.37f,.16f,.13f);Word(vendor,"アビリティガチャ",P(0,2.26f,-.088f),.147f);
+  Round(vendor,navy,0,2.25f,0,1.59f,.37f,.16f,.13f);Word(vendor,"アビリティガチャ",P(0,2.26f,-.088f),.147f);}
   InitPile();LineModel();BuildBingo();
-  BakeFixtures();
+  BakeFixtures();if(trial)Shelf63(world);
   PlayerLens();
  }
  void PlayerLens(){

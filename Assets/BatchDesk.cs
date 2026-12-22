@@ -59,8 +59,8 @@ public partial class PeelStudio {
  }
  void BatchPose(){
   if(laidOut<=1)return;
-  float t=prize<0?-1:age-Unlatch-ReleaseDelay;
-  float join=Smooth((t-.455f)/.163f);
+  float t=prize<0?-1:age-Unlatch-ReleaseDelay,t0=t;
+  float join=trial?0:Smooth((t-.455f)/.163f);
   bool pair=laidOut==2;
   float main=pair?.73f:laidOut<=5?.69f:.60f;
   float fit=Min(1,cam.aspect/1.56f);
@@ -75,6 +75,7 @@ public partial class PeelStudio {
   }
   stage.localScale=V.one*k;
   stage.localPosition=V.Lerp(P(pair?-.95f*fit:0,.05f,0)+stage.localPosition*k,stage.localPosition,join);
+  if(trial&&prize>=0)t=Side63;
   for(int i=1;i<laidOut;i++){
    var c=cups[i-1];
    c.pivot.gameObject.SetActive(join<1);
@@ -87,12 +88,12 @@ public partial class PeelStudio {
    float y=(n==1?0:slot/cols==0?1:-1)*size*1.23f+.16f;
    if(n==3&&slot==2)x+=side*size;
    if(n==5)y=(1-slot/2)*size*2.48f+.11f;
-   float delay=(i-1)*.015f,local=t-delay;
+   float delay=trial?at63[i]:(i-1)*.015f,local=t-delay;
    float foldBack=n==1?0:Smooth((local-.06f)/.13f);
    float clipBounce=Sin(PI*Clamp01(local/.167f));
    float popOut=1-Pow(1-Clamp01(local/.118f),2);
    float fall=Smooth((local-.08f)/.19f);
-   float squeeze=prize<0?0:Smooth((age-Unlatch)/ReleaseDelay)*(1-popOut);
+   float squeeze=prize<0?0:Smooth((trial?wait63:age-Unlatch)/ReleaseDelay)*(1-popOut);
    c.pivot.localPosition=V.Lerp(P(x,y,.04f),P(0,.08f,-.35f),join);
    c.pivot.localScale=V.one*(size*(1-join));
    c.pivot.localRotation=Q.Euler(0,0,side*(3+4*Sin(i*7f)));
@@ -108,9 +109,9 @@ public partial class PeelStudio {
     c.top.localRotation=Q.Euler(-21*popOut,0,side*(26*popOut+40*fall));
     c.bottom.localPosition=P(-side*.1f*popOut,-.47f*popOut-.09f*clipBounce,.26f*foldBack);
     c.bottom.localRotation=Q.Euler(-15*popOut,0,-side*12*popOut);
-    if(local>=0&&!c.sounded){c.sounded=true;Play(i%2==1?pop:tap,.38f/Sqrt(laidOut));}
+    if(!trial&&local>=0&&!c.sounded){c.sounded=true;Play(i%2==1?pop:tap,.38f/Sqrt(laidOut));}
    }
-   if(!c.loot)continue;
+   if(trial||!c.loot)continue;
    bool show=local>.078f;
    c.loot.gameObject.SetActive(show);
    if(!show)continue;
@@ -143,7 +144,7 @@ public partial class PeelStudio {
    }
   }
  }
- int ShownCoins=>AtDesk&&prize>=0&&earn>0?Max(0,d.coins-RoundToInt(earn*(1-Smooth((age-Unlatch-ReleaseDelay-.24f)/.42f)))):d.coins;
+ int ShownCoins=>trial?Shown63:AtDesk&&prize>=0&&earn>0?Max(0,d.coins-RoundToInt(earn*(1-Smooth((age-Unlatch-ReleaseDelay-.24f)/.42f)))):d.coins;
  AudioClip ChuteKnock(){
   var b=new float[13230];var random=new System.Random(282);
   for(int i=0;i<b.Length;i++){

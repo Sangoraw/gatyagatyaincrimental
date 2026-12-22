@@ -412,7 +412,7 @@ public partial class PeelStudio : MonoBehaviour {
   if(state==Step.Reveal&&before<Unlatch+ReleaseDelay+.295f&&age>=Unlatch+ReleaseDelay+.295f)Play(tableHit,.35f+.23f*throwPower);
   if(state==Step.Reveal&&before<Unlatch+ReleaseDelay+.13f&&age>=Unlatch+ReleaseDelay+.13f){
    if(d.tempo==10)Play(fanfare,.52f);
-   if(prizeCode!=4)Play(sparkle,.58f);else Play(chink[take>=5||Fever?2:take>1?1:0],.69f);
+   if(trial){}else if(prizeCode!=4)Play(sparkle,.58f);else Play(chink[take>=5||Fever?2:take>1?1:0],.69f);
   }
   if(clink>0&&(clink-=dt)<=0)Play(bell,.53f);
  }
@@ -566,6 +566,7 @@ public partial class PeelStudio : MonoBehaviour {
   GUI.DrawTexture(r,Texture2D.whiteTexture,ScaleMode.StretchToFill,true,0,col,0,radius);
  }
  void Label(string msg,Rect rect,int size,string color,TextAnchor align=TextAnchor.MiddleCenter){
+  msg=Say63(msg);
   if(filmingUI){FilmText(msg,rect,size,color,align);return;}
   GUIStyle style=new GUIStyle(GUI.skin.label);style.font=FaceFor(size);style.fontSize=size;style.fontStyle=FontStyle.Normal;style.padding=new RectOffset();style.wordWrap=false;style.alignment=align;style.normal.textColor=C(color);var old=GUI.matrix;if(slant!=0)GUIUtility.RotateAroundPivot(slant,rect.center);GUI.Label(rect,msg,style);GUI.matrix=old;
  }

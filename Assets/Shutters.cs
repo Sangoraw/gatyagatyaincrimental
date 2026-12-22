@@ -63,6 +63,7 @@ public partial class PeelStudio {
   d.bottom--;d.memories|=1<<d.floor;dirty=true;OpenPartition(d.floor);Save();return true;
  }
  void GateMenu(){
+  if(trial){Result63();return;}
   float x=W/2-300,y=H/2-194;
   Pad(0,0,W,H,"122625",.48f,0);
   Pad(x,y,600,388,"133F3E",.99f,14);

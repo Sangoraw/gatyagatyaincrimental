@@ -40,6 +40,7 @@ public partial class PeelStudio {
   public bool music=true,sound=true,auto=true,finish,annex;
   public float volume=.14f,sense=1,lineElapsed;
   public int seed=81917;
+  public int[] up63=new int[5],item63=new int[12];public int board63,earned63,opens63,buys63,returns63;public float play63;public bool calm63;
  }
  Ledger d;
  bool dirty,saveError,readOnly;
@@ -47,7 +48,7 @@ public partial class PeelStudio {
  int Left=>Count-d.done;
  int Piled=>Left-d.bag.Count;
  static readonly int[] bagSizes={3,6,12,18,26,36};
- int BagMax=>bagSizes[d.skill[1]];
+ int BagMax=>trial?BagAt63(d.up63[1]):bagSizes[d.skill[1]];
  string BagUpgrade=>d.skill[1]==cap[1]?"容量 "+BagMax+" 個（最大）":"容量 "+BagMax+" 個 → "+bagSizes[d.skill[1]+1]+" 個";
  int Types{get{int n=0;foreach(int v in d.owned)if(v>0)n++;return n;}}
  static readonly int[] perk={0,1,2,1,2,0,1,0,2,1,2,0,1};
@@ -60,11 +61,11 @@ public partial class PeelStudio {
   for(int i=0;i<23;i++)if(row[start+i]==0)return false;
   return true;
  }
- float WalkFactor=>1+(Master(0)?.1f:0)+.05f*(BonusSteps(0)+ExtraSteps(0,0));
- float Speed=>1+(Master(1)?.2f:0)+.25f*Hand(0)+ .04f*(BonusSteps(1)+ExtraSteps(0,1)+ExtraSteps(1,1))+.16f*d.skill[0]+.08f*d.powers[0]+.015f*Types+.01f*MemoryCount;
- bool Fever=>d.tempo>=10;
- int Batch=>1+d.skill[3]+3*Hand(3)+(Fever?2:0);
- int Scoop=>1+d.skill[2]+d.powers[2]+3*Hand(2)+(Fever?2:0);
+ float WalkFactor=>trial?1+.02f*d.up63[2]:1+(Master(0)?.1f:0)+.05f*(BonusSteps(0)+ExtraSteps(0,0));
+ float Speed=>trial?Speed63:1+(Master(1)?.2f:0)+.25f*Hand(0)+ .04f*(BonusSteps(1)+ExtraSteps(0,1)+ExtraSteps(1,1))+.16f*d.skill[0]+.08f*d.powers[0]+.015f*Types+.01f*MemoryCount;
+ bool Fever=>!trial&&d.tempo>=10;
+ int Batch=>trial?Batch63:1+d.skill[3]+3*Hand(3)+(Fever?2:0);
+ int Scoop=>trial?Scoop63:1+d.skill[2]+d.powers[2]+3*Hand(2)+(Fever?2:0);
  float Rate=>PlantRate(d.skill[5]);
  int Fee=>RoundToInt(15*Pow(1.25f,d.rolls)*(1-.1f*Plant(8)));
  int MedalFee=>CeilToInt(Fee*.75f);
@@ -85,6 +86,7 @@ public partial class PeelStudio {
    char[] arr=new char[a.heights[i]];for(int j=0;j<arr.Length;j++)arr[j]=(char)('0'+rng.Next(6));
    a.stack[i]=new string(arr);
   }
+  if(trial)Begin63(a);
   return a;
  }
  bool SoundSave(Ledger a){
@@ -185,6 +187,7 @@ public partial class PeelStudio {
   string last=Path.Combine(Application.persistentDataPath,"arcade09.json");
   d=Fresh();d.rooftop=true;
   if(proof)return;
+  if(trial){Load63();return;}
   string prior=Path.Combine(Application.persistentDataPath,"arcade08.json");
   string oldFile=Path.Combine(Application.persistentDataPath,"arcade07.json");
   foreach(string path in new[]{saveFile,saveFile+".tmp",saveFile+".bak",v61,v61+".tmp",v61+".bak",v60,v60+".tmp",v60+".bak",v59,v59+".tmp",v59+".bak",v58,v58+".tmp",v58+".bak",v57,v57+".tmp",v57+".bak",v56,v56+".tmp",v56+".bak",v55,v55+".tmp",v55+".bak",v54,v54+".tmp",v54+".bak",v53,v53+".tmp",v53+".bak",v52,v52+".tmp",v52+".bak",v51,v51+".tmp",v51+".bak",v50,v50+".tmp",v50+".bak",v49,v49+".tmp",v49+".bak",v48,v48+".tmp",v48+".bak",v47,v47+".tmp",v47+".bak",v46,v46+".tmp",v46+".bak",v45,v45+".tmp",v45+".bak",v44,v44+".tmp",v44+".bak",v24,v24+".tmp",v24+".bak",v23,v23+".tmp",v23+".bak",v21,v21+".tmp",v21+".bak",v19,v19+".tmp",v19+".bak",v18,v18+".tmp",v18+".bak",v17,v17+".tmp",v17+".bak",v16,v16+".tmp",v16+".bak",v15,v15+".tmp",v15+".bak",v14,v14+".tmp",v14+".bak",v13,v13+".tmp",v13+".bak",v12,v12+".tmp",v12+".bak",last,last+".tmp",last+".bak",prior,prior+".tmp",prior+".bak",oldFile,oldFile+".bak"}){
@@ -251,6 +254,7 @@ public partial class PeelStudio {
  }
  Dictionary<MeshRenderer,Material> originalColors=new Dictionary<MeshRenderer,Material>();
  void OpenReward(){
+  if(trial){OpenReward63();return;}
   take=Min(Batch,d.bag.Count);if(take<1)throw new InvalidOperationException();
   d.bag.CopyTo(0,openingColors,0,take);d.shellColor57=openingColors[0];
   d.bag.RemoveRange(0,take);d.done+=take;d.pending+=take;

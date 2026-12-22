@@ -21,6 +21,7 @@ public partial class PeelStudio {
   return count;
  }
  void EarnChip(){
+  if(trial)return;
   d.ticketSeed=unchecked(d.ticketSeed*1664525+1013904223);
   int color=(int)((uint)d.ticketSeed>>8)%5;
   d.tickets+=(char)('0'+color);latest=color;dirty=true;
@@ -150,7 +151,9 @@ public partial class PeelStudio {
  void QuickDeposit(){
   if(target!=7||Loose==0||menu!=Page.None||AtDesk)return;
   int count=Loose,prev=d.medals;Stow();FeedShells(d.stored);
-  Tell("殻 "+count+" 個　★ ＋"+(d.medals-prev)+" 枚　抽選中");Save();
+  int stars=d.medals-prev;
+  if(trial){int before=d.coins;Convert63();d.returns63++;Tell("殻 "+count+" 個で ＋"+(d.coins-before).ToString("N0")+" コイン　　大台で抽選中");if(d.returns63==1)Show(Page.Bingo);}
+  else Tell("殻 "+count+" 個　★ ＋"+stars+" 枚　抽選中");Save();
  }
  void CabinetFilm(){
   if(!System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-cabinet"))return;
@@ -200,6 +203,7 @@ public partial class PeelStudio {
   Txt(d.stored>0?"クリックか投入口へドラッグ":"１個で "+PerShell+" 球　★ "+(Back+Hand(7))+" 枚",left,y+281,256,35,17,BoardInk);
   Txt(d.stored>0?"投入で ★ "+(stake*(Back+Hand(7))).ToString("N0")+" 枚　"+(stake*PerShell).ToString("N0")+" 球":queued>6?"まとめて抽選中　残り "+queued+" 球":"中央の福で二重の輪へ",left,y+320,256,33,15,RedInk);
   Card46(left,y+371);y=H*.5f-195;
+  if(!trial){
   PrintAt(stockPaper,new Rect(right,y,254,383));
   InkLabel("カラーコイン",right,y+12,254,45,22,RedInk,1);
   Txt("特殊玉　残り "+Chips+" 枚",right,y+56,254,34,18,BoardInk);
@@ -214,6 +218,7 @@ public partial class PeelStudio {
   if(Btn("10 枚",right+12,y+266,110,43,Chips>0))BeginPull(10);
   if(Btn("全部",right+132,y+266,110,43,Chips>0))BeginPull(Chips);
   Txt("特殊玉も OUT で失敗",right,y+320,254,33,15,RedInk);
+  }
   if(Btn("台を離れる   Esc",right,H-92,250,54))Show(Page.None);
   float status=H*.5f+281;PatchAt(ticketBlue,new Rect(left,status,256,78));
   string msg=Carnival?"白玉　残り "+(15*d.wave48-d.hit48-d.lost48)+" 球":spinning?"ルーレット　★ "+d.stakePay+" 枚 × ？":winTime>0?resultText:eventLife46>0?(square46<0?"OUT　残念！":labels[(square46%5+square46/5*2)%5]+"　点灯！"+(award46>=0?"　＋"+value47[award46]+" 枚":"")):Running?"抽選中　残り "+queued+" 玉":"台を離れても抽選は続きます";

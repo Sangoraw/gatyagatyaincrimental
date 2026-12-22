@@ -39,6 +39,7 @@ public partial class PeelStudio {
  int MemoryCount{get{int n=0;for(int i=0;i<8;i++)n+=(d.memories>>i)&1;return n;}}
  bool HasPhoto(int f)=>tour||(d.memories&(1<<f))!=0;
  void Discover(bool notify=true){
+  if(trial)return;
   for(int f=7;f>=d.visited;f--){
    if(d.done<Milestones[f]||HasPhoto(f))continue;
    d.memories|=1<<f;dirty=true;
@@ -155,7 +156,7 @@ public partial class PeelStudio {
   Pad(0,0,W,H,"13191A",.79f,0);Pad(x,y,1024,596,"EDE0C4",1,9);
   Pad(x,y,305,596,"1E423D",1,8);
   Txt("八花百貨店　思い出帳",x+8,y+18,289,44,24);
-  Txt(tour?"館内見学　全 8 話":MemoryCount+" / 8　開封速度 ＋"+MemoryCount+"%",x+8,y+62,289,29,16,Sun);
+  Txt(tour?"館内見学　全 8 話":MemoryCount+" / 8"+(trial?"":"　開封速度 ＋"+MemoryCount+"%"),x+8,y+62,289,29,16,Sun);
   for(int i=7;i>=0;i--){
    float top=y+105+(7-i)*56;
    Rect r=new Rect(x+14,top,276,49);
@@ -173,7 +174,7 @@ public partial class PeelStudio {
   if(unlocked){
    PrintAt(prints[f],new Rect(x+360,y+87,612,307));
    for(int j=0;j<4;j++)Txt(notes[f][j],x+361,y+418+j*36,642,35,20,"432C25",true);
-  }else Txt((f+1)+"階に到着し、累計 "+Milestones[f].ToString("N0")+" 個を開封",x+360,y+176,607,98,20,"5A4034");
+  }else Txt(trial?(f>=6?(f+1)+"階の思い出の品を見つけると読めます":"試作は7階までです"):(f+1)+"階に到着し、累計 "+Milestones[f].ToString("N0")+" 個を開封",x+360,y+176,607,98,20,"5A4034");
  }
  void ChronicleHud(){
   if(tour&&clean)return;

@@ -50,6 +50,8 @@ public partial class PeelStudio {
   var a=Fresh();a.skill=prior.skill;a.powers=prior.powers;a.extra=prior.extra;a.owned=prior.owned;lineClock=0;return a;
  }
  IEnumerator Verify(){
+  if(trial){yield return Play63();yield break;}
+  if(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-review")){yield return Review();yield break;}
   if(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-ledger51")){yield return null;RoofVisit(false);Measure51();Application.Quit(0);yield break;}
   if(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-renew61")){yield return null;RoofVisit(false);Proof61();Application.Quit(0);yield break;}
   if(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-rail60")){yield return null;RoofVisit(false);Film60();Application.Quit(0);yield break;}

@@ -9,7 +9,7 @@ public static class MakeDemo {
   new GameObject("Capsule Shift").AddComponent<PeelStudio>();
   EditorSceneManager.SaveScene(scene,"Assets/Opening.unity");
   EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Opening.unity",true)};
-  PlayerSettings.companyName="CapsuleShift";PlayerSettings.productName="Capsule Shift Arcade";
+  PlayerSettings.companyName="CapsuleDepartmentTrial";PlayerSettings.productName="CAPSULE DEPARTMENT Trial 63";
   PlayerSettings.defaultScreenWidth=1920;PlayerSettings.defaultScreenHeight=1080;
   PlayerSettings.fullScreenMode=FullScreenMode.Windowed;PlayerSettings.resizableWindow=true;
   PlayerSettings.runInBackground=true;
