@@ -34,6 +34,13 @@ public partial class PeelStudio {
   return "WASD 歩く　　Shift 走る　　U 強化　　B 思い出の棚　　Tab カゴ　　Esc 設定";
  }
  static readonly int[] wide63={1280,1600,1920,2560,3840},high63={720,900,1080,1440,2160},rate63={60,120,144,0};
+ Finish63 finishRoom,finishDesk;Material finishMat;
+ void Finish63Set(){
+  if(!trial||noFinish63)return;
+  if(!finishRoom){finishMat=new Material(Resources.Load<Shader>("Finish"));finishRoom=roomCam.gameObject.AddComponent<Finish63>();finishRoom.m=finishMat;finishDesk=cam.gameObject.AddComponent<Finish63>();finishDesk.m=new Material(finishMat);finishDesk.shade=.55f;finishDesk.glow=.6f;finishDesk.look=.6f;}
+  finishRoom.enabled=finishDesk.enabled=!d.plain63;
+ }
+ static bool noFinish63;
  void Options63(float x,float y){
   void Row(int i,string name,string value,System.Action less,System.Action more){
    float Y=y+4+i*47;Txt(name,x+4,Y,150,42,17,BoardInk,true);
@@ -58,6 +65,7 @@ public partial class PeelStudio {
   Txt("開封台では　テープを横に引く　→　ふたを上へ引き抜く　（Space を押し続けても開く）",x+150,y+206,780,30,16,BoardInk,true);
   Txt("進み具合は自動で保存されます　　　開け方："+motionName63[d.motion63]+"（開封台で 1〜4）",x+4,y+331,720,28,15,BoardInk,true);
   if(Btn("ゲームに戻る",x,y+360,300,46)){Show(Page.None);return;}
+  if(Btn("絵の仕上げ　"+(d.plain63?"軽い":"きれい"),x+320,y+360,300,46)){d.plain63=!d.plain63;Finish63Set();dirty=true;}
   if(Btn("保存して終わる",x+640,y+360,300,46,true,true)){Save();Application.Quit();}
  }
 }

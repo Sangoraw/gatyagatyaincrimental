@@ -567,6 +567,24 @@ SubShader {
  }
  ENDCG
  }
+ // only how far away things are, for the shade where they meet
+ Pass { Tags{"LightMode"="ShadowCaster"} Cull [_Sides] ZWrite On
+ CGPROGRAM
+ #pragma vertex vert
+ #pragma fragment frag
+ #pragma target 3.0
+ #include "UnityCG.cginc"
+ struct vin { float4 v:POSITION; float2 motion:TEXCOORD1; float2 uv:TEXCOORD0; };
+ struct vout { float4 p:SV_POSITION; float2 uv:TEXCOORD0; float3 w:TEXCOORD1; };
+ float _Kind,_MovingPile,_SummerDeck,_Depth;sampler2D _MainTex;
+ vout vert(vin i){if(_Kind==6 && i.uv.y>-2 && _MovingPile>.5)i.v.xyz+=tex2Dlod(_MainTex,float4(i.motion,0,0)).xyz;
+  vout o;o.p=UnityObjectToClipPos(i.v);o.w=mul(unity_ObjectToWorld,i.v).xyz;o.uv=i.uv;return o;}
+ float4 frag(vout i):SV_Target{
+  if(_Depth<.5)discard;if(_Kind==6&&i.uv.y< -2)discard;if(_Kind==4)discard;
+  if(_SummerDeck>.5 && _Kind!=47 && _Kind!=90 && i.w.y < -15 && (abs(i.w.x)>32 || abs(i.w.z-11)>32))discard;
+  return 0;}
+ ENDCG
+ }
 }
 }
 

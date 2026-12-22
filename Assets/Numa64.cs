@@ -28,7 +28,7 @@ public partial class PeelStudio {
  void HomeRoof63(){if(numa!=null)roofRoot.localPosition=P(0,34,0);}
  void BuildRelay63(){
   tvPicture63=new RenderTexture(640,480,24){antiAliasing=2};bigPicture63=new RenderTexture(1280,720,24){antiAliasing=2};
-  lens63=Group(transform,"Relay lens").gameObject.AddComponent<Camera>();lens63.enabled=false;lens63.allowHDR=false;lens63.cullingMask=1<<11;lens63.nearClipPlane=.1f;lens63.farClipPlane=330;
+  Finish63Set();lens63=Group(transform,"Relay lens").gameObject.AddComponent<Camera>();lens63.enabled=false;lens63.allowHDR=false;lens63.cullingMask=1<<11;lens63.nearClipPlane=.1f;lens63.farClipPlane=330;
   lens63.clearFlags=CameraClearFlags.SolidColor;lens63.backgroundColor=C("3E93E6");
   tvGlass63=Relay63(tvPicture63,150);
   var oldStill=still;still=Group(null,"Relay hut parts");still.gameObject.layer=8;var p=still;
