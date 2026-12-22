@@ -43,6 +43,9 @@ public partial class PeelStudio {
    for(int i=0;i<175;i++){SlideDoor(1f/30);NumaStep(1f/30);if(i%12==0)Shot("w"+(i+1).ToString("000"));}
    for(int i=0;i<60;i++)NumaStep(1f/30);Shot("w999");
   }
+  if(Arg63("-numa7")){
+   for(int i=0;i<12;i++){d.bag.Clear();d.bag.Add(i%6);d.opens63=9;EnterDesk();for(int k=0;k<12;k++){NumaStep(1f/30);Desk63(1f/30,false);}foreach(var q in cups)if(q!=null&&q.pivot)q.pivot.gameObject.SetActive(false);for(var q=catRoll;q;q=q.parent)q.gameObject.SetActive(true);var t=item63[i];t.gameObject.SetActive(true);t.position=cam.transform.position+cam.transform.forward*2.2f+V.up*.36f;t.localScale=V.one*1.1f;Shot("i"+i.ToString("00"));t.gameObject.SetActive(false);Leave();}d.bag.Add(1);EnterDesk();for(int k=0;k<12;k++){NumaStep(1f/30);Desk63(1f/30,false);}int nn=0;foreach(var turn in new[]{P(18,-62,0),P(20,-40,0),P(28,-75,0),P(12,25,0),P(24,40,6),P(24,140,0),P(30,-110,0),P(10,-90,0)}){for(var q=catRoll;q;q=q.parent)q.gameObject.SetActive(true);var t=item63[10];t.gameObject.SetActive(true);t.localEulerAngles=turn;t.position=cam.transform.position+cam.transform.forward*2.2f+V.up*.36f;t.localScale=V.one*1.1f;Shot("k"+nn++);}item63[10].gameObject.SetActive(false);Leave();d.bag.Clear();for(int i=0;i<12;i++)d.item63[i]=1;RefreshShelf63();
+  }
   if(Arg63("-numa6")){
    void Both(string n){d.plain63=true;Finish63Set();Shot(n+"0");d.plain63=false;Finish63Set();Shot(n+"1");float l0=finishRoom.look,l1=finishDesk.look;finishRoom.look=finishDesk.look=9;Shot(n+"2");finishRoom.look=l0;finishDesk.look=l1;}
    Stand(P(-7.49f,1.64f,-4.85f),P(-2,1.2f,6));Both("a");Stand(P(-3f,1.64f,2.5f),P(-3,1.2f,8));Both("b");Stand(HutAt+P(-.6f,1.64f,-3.7f),HutAt+P(.6f,1.4f,0));Both("c");

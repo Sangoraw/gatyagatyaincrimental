@@ -120,26 +120,6 @@ public partial class PeelStudio {
   if(id==first){d.memories|=1<<d.floor;pageIndex=notice=d.floor;}
   return id;
  }
- Transform MakeItem63(Transform p,int id){
-  var g=Group(p,itemName63[id]);
-  Material red=Paint("D8362A",.4f),cream=Paint("FFF6E0",.3f),wood=Paint("C79A5B",.25f),gold=Paint("E0A63A",.95f),silver=Paint("CFD6D8",.95f),teal=Paint("1F8F88",.6f),paper=Paint("F4DFAE",.12f),dark=Paint("6B3A2A",.2f);
-  switch(id){
-   case 0:for(int k=0;k<2;k++){var t=Group(g,"ticket",P(.1f*k-.05f,.08f-.16f*k,.03f*k));t.localEulerAngles=P(0,0,9-20*k);
-    Box(t,paper,0,0,0,.86f,.42f,.02f);Box(t,red,-.34f,0,-.003f,.14f,.42f,.02f);for(int i=0;i<3;i++)Box(t,dark,.1f,.11f-.1f*i,-.012f,.42f-.09f*i,.035f,.006f);}break;
-   case 1:Cyl(g,silver,0,0,0,.36f,.07f,true);Hoop(g,gold,P(0,0,-.03f),.31f,.018f);for(int i=0;i<5;i++)Box(g,gold,.13f*Sin(i*1.2566f),.13f*Cos(i*1.2566f),-.04f,.05f,.2f,.02f).localEulerAngles=P(0,0,-72*i);break;
-   case 2:Cyl(g,wood,0,0,0,.19f,.5f);Cyl(g,Paint("A97A3E",.2f),0,-.2f,0,.2f,.13f);for(int i=0;i<7;i++)Ball(g,dark,.18f*Sin(i*2.1f),.02f*i-.03f,-.18f*Abs(Cos(i*2.1f)),.022f);g.localEulerAngles=P(0,0,24);break;
-   case 3:Hoop(g,gold,P(0,.27f,0),.17f,.045f);Cyl(g,gold,0,-.1f,0,.04f,.55f);Box(g,gold,.1f,-.33f,0,.17f,.06f,.05f);Box(g,gold,.08f,-.21f,0,.12f,.05f,.05f);g.localEulerAngles=P(0,0,-20);break;
-   case 4:Ball(g,Paint("8FD8E6",1),0,0,0,.33f);for(int i=0;i<3;i++)Ball(g,i==1?cream:i==0?teal:red,.05f*(i-1),0,-.05f,.05f,.3f,.29f).localEulerAngles=P(0,0,28);break;
-   case 5:Round(g,red,0,-.03f,0,.62f,.4f,.05f,.1f);Round(g,cream,0,-.03f,-.02f,.54f,.32f,.05f,.08f);Hoop(g,silver,P(0,.22f,0),.06f,.018f);Box(g,dark,0,.02f,-.05f,.34f,.045f,.01f);Box(g,dark,-.05f,-.08f,-.05f,.24f,.035f,.01f);break;
-   case 6:Cyl(g,wood,-.24f,-.05f,0,.022f,.98f);Box(g,cream,.1f,.27f,0,.64f,.4f,.025f);Cyl(g,red,.1f,.27f,-.006f,.115f,.03f,true);break;
-   case 7:Ball(g,silver,0,.3f,0,.17f,.23f,.05f);Box(g,silver,0,-.12f,0,.06f,.66f,.035f);Ball(g,silver,0,-.44f,0,.07f,.09f,.03f);g.localEulerAngles=P(0,0,26);break;
-   case 8:Box(g,Paint("F3B8A0",.12f),0,0,0,.44f,.72f,.02f);Box(g,dark,0,.2f,-.012f,.3f,.07f,.006f);Box(g,red,0,-.02f,-.012f,.22f,.16f,.006f);for(int i=0;i<4;i++)Box(g,cream,-.165f+.11f*i,-.35f,-.002f,.05f,.05f,.03f).localEulerAngles=P(0,0,45);g.localEulerAngles=P(0,0,-9);break;
-   case 9:for(int s=-1;s<=1;s+=2){Ball(g,red,.19f*s,-.2f-.04f*s,0,.17f);Cyl(g,Paint("5F8F3E",.3f),.1f*s,.12f,0,.018f,.52f).localEulerAngles=P(0,0,20*s);}Ball(g,Paint("5F8F3E",.3f),0,.36f,0,.05f);break;
-   case 10:Ball(g,cream,0,-.08f,0,.26f,.1f,.13f);for(int s=-1;s<=1;s+=2){Box(g,cream,.24f*s,.08f,0,.42f,.02f,.24f).localEulerAngles=P(0,0,38*s);}Box(g,cream,-.24f,.1f,-.1f,.05f,.36f,.04f).localEulerAngles=P(0,0,28);Box(g,cream,-.38f,.27f,-.1f,.17f,.045f,.04f).localEulerAngles=P(0,0,18);Box(g,cream,.28f,.02f,.1f,.3f,.03f,.05f).localEulerAngles=P(0,0,24);break;
-   default:Cyl(g,silver,0,-.02f,0,.3f,.3f);Cyl(g,silver,0,-.19f,0,.34f,.04f);Cyl(g,Paint("F2C14B",.6f),0,.16f,0,.27f,.08f);Cyl(g,Paint("7A3E1C",.8f),0,.21f,0,.25f,.04f);Ball(g,red,0,.29f,0,.07f);break;
-  }
-  return g;
- }
  void Shelf63(Transform hall){
   var p=Group(hall,"思い出の棚",wheel-P(0,1.35f,0));
   Material wood=Paint("7A4A2A",.3f),back=Paint("164D49",.2f);
