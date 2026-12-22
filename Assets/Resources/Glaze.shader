@@ -78,10 +78,12 @@ SubShader {
   return lerp(sky,lerp(float3(.31,.33,.34),float3(.24,.13,.068),_FestivalView),1-smoothstep(-.04,.065,v));
  }
  float4x4 _SunLocal;
- float4 _Years; float _Patina;
+ float4 _Years; float _Patina; float4 _Heal; static float mend=1,edge63=0;
+ // The day a floor comes back: what the ring has passed is as it used to be.
+ void Mend63(float3 w){mend=1;edge63=0;if(_Heal.w<.5)return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
  float3 PeriodLight(float3 c,float3 w,float2 uv,float nv){
   if(abs(_WorldSpaceCameraPos.z+5.1)<.2 && abs(_WorldSpaceCameraPos.y-.55)<.1)return c;
-  float f=_Years.x,age=_Years.y;
+  float f=_Years.x,age=_Years.y*mend;
   float outside=step(18.25,-w.x)+step(36.25,w.x)+step(19.4,abs(w.z-11));
   outside=saturate(outside);
   float dusk=_Summer62>=0?0:saturate(1-abs(f-3));
@@ -141,25 +143,27 @@ SubShader {
    float sun=sunlight*slit*pane;
    c*=1-.095*sunlight+.27*sun;
    c+=float3(.126,.098,.056)*sun;
-   if(_Patina>.001 && (_Kind==0||_Kind==7||_Kind==10||_Kind==22||_Kind==23||_Kind==50)){
+   float _PatinaHere=_Patina*mend;
+   if(_PatinaHere>.001 && (_Kind==0||_Kind==7||_Kind==10||_Kind==22||_Kind==23||_Kind==50)){
     float2 st=w.xz+w.y*float2(.67,1.08);
     float pitted=.51*grain(st*2.1)+.29*grain(st*9)+.14*grain(st*39)+.06*grain(st*104);
     float base=1-smoothstep(0,.42,w.y);
     float runoff=grain(float2((w.x+w.z)*18,w.y*.7));
-    float damp=_Patina*(.48+.31*base+.21*step(3.25,w.y)+.14*runoff);
+    float damp=_PatinaHere*(.48+.31*base+.21*step(3.25,w.y)+.14*runoff);
     if(_Kind==7)damp*=.74;
-    if(_Gloss>.63)damp+=.09*_Patina;
+    if(_Gloss>.63)damp+=.09*_PatinaHere;
     float mask=smoothstep(.91-.55*damp,.94-.55*damp,pitted);
     float edge=smoothstep(.87-.55*damp,.91-.55*damp,pitted)-mask;
     float3 ox=_Kind==7?c*.59:(_Gloss>.55?float3(.48,.232,.102)*(.49+runoff):lerp(float3(.29,.174,.093),float3(.68,.61,.53),pitted));
-    if(_Kind==7)c*=1-_Patina*.21*smoothstep(.29,.63,pitted);
-    c=lerp(c,ox,mask*_Patina*.87)*(1-edge*_Patina*.31);
+    if(_Kind==7)c*=1-_PatinaHere*.21*smoothstep(.29,.63,pitted);
+    c=lerp(c,ox,mask*_PatinaHere*.87)*(1-edge*_PatinaHere*.31);
     c*=1-.23*damp*grain(st*33);
    }
   }
-  return Light62(c,w,outside,_Kind)*(1-.56*_Years.w);
+  return Light62(c,w,outside,_Kind)*(1-.56*_Years.w)+float3(1,.70,.28)*edge63*.85;
  }
  half4 frag(vout i, float face:VFACE):SV_Target {
+ Mend63(i.w);
  float3 n=normalize(i.n)*sign(face),v=normalize(_WorldSpaceCameraPos-i.w),r=reflect(-v,n);
  if(_SummerDeck>.5 && _Kind!=47 && _Kind!=90 && i.w.y < -15 && (abs(i.w.x)>32 || abs(i.w.z-11)>32))discard;
   if(_Kind==90){
@@ -429,7 +433,7 @@ SubShader {
   float carpet=step(7.12,border)*(1-step(9.58,border));
   float2 cover=abs(frac(q*2.35)-.5);
   stone*=1-carpet*(.146+.085*step(.39,max(cover.x,cover.y))-.145*pores);
-  c=lerp(stone,mirror,(.21+fr*.2+.04*wear)*(1-.87*_Patina)*(1-.91*carpet))+spec*.072;
+  c=lerp(stone,mirror,(.21+fr*.2+.04*wear)*(1-.87*_Patina*mend)*(1-.91*carpet))+spec*.072;
   c*=1-.30*(1-groutMask)*(1-carpet);
   float2 loc=q;loc.y-=_Annex>0&&loc.y>11?21.5:0;
   float counter=length(max(abs(loc-float2(.67,.61))-float2(1.56,.60),0));

@@ -39,13 +39,13 @@ public partial class PeelStudio {
   signals[f].gameObject.SetActive(k<=.001f);
  }
  void OpenPartition(int f){
-  opening=f;slide=0;Play(tap,.65f);UpdateGates();
+  opening=f;slide=0;Play(tap,.65f);UpdateGates();if(trial){healAt63=eye;Play(grandChime,.8f);}
  }
  void SlideDoor(float dt){
   if(opening==0)return;
-  float before=slide;slide=Min(1,slide+dt/1.75f);
+  float before=slide;slide=Min(1,slide+dt/(trial?4.6f:1.75f));
   if(FloorToInt(before*10)!=FloorToInt(slide*10))Play(tap,.09f+.1f*Sin(slide*PI));
-  PlaceShutter(opening,Smooth(slide));
+  PlaceShutter(opening,Smooth(trial?slide*1.5f:slide));
   if(slide<1)return;
   int f=opening;opening=0;UpdateGates();Play(bell,.62f);
   if(!tour){

@@ -46,8 +46,9 @@ public partial class PeelStudio {
  void Burst63(int i,int order){
   popped63[i]=true;
   if(i==0&&memory63>=0){Pitch63(airPop,.5f,.62f);Pitch63(sparkle,.5f,1);Throw63(lid,true,0,P(-1.5f,4.6f,2.6f),P(-160,0,130));return;}
+  gain63+=worth63[i];gainPops63++;gainAge63=0;flare63[i]=1;
   int[] scale={0,2,4,7,9,12,14,16,19,21,24};float pitch=Pow(2,scale[Min(order,10)]/24f);
-  Pitch63(pop,.68f+.03f*order,pitch);Pitch63(airPop,.6f+.04f*order,.9f+.05f*order);
+  Pitch63(pop,.68f+.03f*order,pitch);Pitch63(airPop,.6f+.04f*order,.9f+.05f*order);Open63Voice("open",.75f,Pow(2,scale[Min(order,10)]/36f));
   Transform top=i==0?lid:cups[i-1].top;V seat=Seat63(i);float side=laidOut>1&&Abs(seat.x)>.1f?Sign(seat.x):R63>.5f?1:-1;
   if(d.motion63==1)Throw63(top,true,0,P((R63-.5f)*2.6f,9.5f+2*R63,-.6f*R63),P(-520-300*R63,0,360*(R63-.5f)));
   else if(d.motion63==2)Throw63(top,true,0,P(side*(2.6f+1.4f*R63),9.2f+R63,-1.6f),P(-900,120*side,-420*side));
@@ -57,8 +58,16 @@ public partial class PeelStudio {
   if(d.motion63!=1){Bump63(laidOut==1?1.5f:1);landed63[i]=true;}
   if(order==(memory63>=0?laidOut-2:laidOut-1)){
    if(laidOut>1){Pitch63(airPop,1,.5f);Pitch63(tableHit,.8f,.6f);Bump63(1.6f);}
-   Pitch63(chink[laidOut>=3?2:laidOut>1?1:0],.62f,1);
+   Pitch63(chink[laidOut>=3?2:laidOut>1?1:0],.62f,1);Open63Voice("spill",laidOut>1?.8f:.5f,laidOut>1?1:1.12f);
   }
+ }
+ void Open63Voice(string name,float volume,float pitch){if(proof&&!film63)return;var c=Clip63(name);if(c)Pitch63(c,volume,pitch);}
+ readonly float[] flare63=new float[11];readonly Transform[] halo63=new Transform[11],rays63=new Transform[11];readonly Material[] haloMat63=new Material[11],rayMat63=new Material[11];
+ // light behind the seam while it is pulled, and one flash with rays when it gives way
+ void Flare63(int i,V at,float s,float pull){
+  float f=flare63[i];float glow=.50f*pull*pull+1.0f*f*f;var h=halo63[i];h.gameObject.SetActive(glow>.015f);rays63[i].gameObject.SetActive(f>.02f&&!d.calm63);
+  if(glow<=.015f)return;V back=(at-cam.transform.localPosition).normalized;h.localPosition=at+back*s*1.3f;h.localScale=V.one*s*(2.7f+1.5f*pull+3.4f*(1-f)*(f>0?1:0));var c=C("FFD978");c.a=Min(.85f,glow)*(d.calm63?.5f:1);haloMat63[i].SetColor("_Tint",c);
+  if(f>0){var r=rays63[i];r.localPosition=at+back*s*1.2f;r.localScale=V.one*s*(2.0f+2.7f*(1-f*f));r.localEulerAngles=P(0,0,40*(1-f)+i*17);var q=C("FFF0B4");q.a=Min(1,1.5f*f);rayMat63[i].SetColor("_Tint",q);}
  }
  void Pour63(float dt){
   for(int i=0;i<laidOut;i++){
@@ -111,10 +120,11 @@ public partial class PeelStudio {
    top.localPosition=P(quiet?.62f*Smooth(after/.5f):0,up,0);top.localRotation=Q.Euler(quiet?-20*Smooth(after/.5f):0,lidYaw,lidLean);top.localScale=P(sx,sy,sx);
    bottom.localPosition=P(0,-lag,0);bottom.localRotation=Q.Euler(0,baseYaw,0);bottom.localScale=P(sx,sy,sx);
    float off=Max(0,at.y-s*sy-s*lag-TrayY),dim=1/(1+1.5f*off);under63[i].gameObject.SetActive(true);under63[i].localPosition=P(at.x,TrayY+.006f+Min(.1f,Seat63(i).y-s-TrayY),at.z);under63[i].localScale=V.one*(s*2.5f*sx*(1+.25f*off)*dim);
+   Flare63(i,at,s,gone?0:Clamp01((real-.12f)/.88f));
    float gap=up+lag;var g=glow63[i];g.gameObject.SetActive(gap>.03f&&!gone);
    if(g.gameObject.activeSelf){g.localPosition=at+turn*V.up*(s*(up-lag)*.5f+.03f);g.localRotation=turn;g.localScale=P(s*1.80f*sx,s*(gap*.5f+.04f),s*1.80f*sx);}
   }
-  for(int i=Max(laidOut,1);i<11;i++){glow63[i].gameObject.SetActive(false);under63[i].gameObject.SetActive(false);}
+  for(int i=Max(laidOut,1);i<11;i++){halo63[i].gameObject.SetActive(false);rays63[i].gameObject.SetActive(false);flare63[i]=0;glow63[i].gameObject.SetActive(false);under63[i].gameObject.SetActive(false);}
   cardRoll.gameObject.SetActive(false);glitter.gameObject.SetActive(false);flash.gameObject.SetActive(false);
   bool show=memory63>=0&&prize>=0&&popped63[0];cat.gameObject.SetActive(show);
   if(show){
@@ -127,7 +137,10 @@ public partial class PeelStudio {
   hitV63+=(-420*hitY63-24*hitV63)*dt;hitY63+=hitV63*dt;tray63.localPosition=V.up*Clamp(hitY63,-.09f,.05f)*Calm63;
  }
  void MakeGlow63(){
-  var light=Paint("FFE39A",0,3);for(int i=0;i<11;i++){glow63[i]=Form(transform,drum,light,V.zero,V.one,"Light in the gap");glow63[i].gameObject.SetActive(false);under63[i]=Form(tray63,quad,shade,V.zero,V.one,"Shadow under");under63[i].localEulerAngles=P(90,0);}
+  var light=Paint("FFE39A",0,3);
+  var fan=new Mesh();{var v=new System.Collections.Generic.List<V>();var ix=new System.Collections.Generic.List<int>();for(int k=0;k<14;k++){float a=k*2*PI/14,w=.07f+.05f*(k%3);v.Add(P(.10f*Sin(a),.10f*Cos(a)));v.Add(P((k%2==0?1:.72f)*Sin(a-w),(k%2==0?1:.72f)*Cos(a-w)));v.Add(P((k%2==0?1:.72f)*Sin(a+w),(k%2==0?1:.72f)*Cos(a+w)));ix.Add(k*3);ix.Add(k*3+1);ix.Add(k*3+2);}fan.SetVertices(v);fan.SetUVs(0,v.ConvertAll(q=>new Vector2(.5f+q.x*.5f,.5f+q.y*.5f)));fan.SetTriangles(ix,0);fan.RecalculateNormals();fan.RecalculateBounds();}
+  for(int i=0;i<11;i++){haloMat63[i]=new Material(Paint("FFD978",0,4,.5f));halo63[i]=Form(transform,quad,haloMat63[i],V.zero,V.one,"Halo");halo63[i].gameObject.SetActive(false);rayMat63[i]=new Material(Paint("FFF6CC",0,4,.5f));rayMat63[i].SetFloat("_Sides",0);rays63[i]=Form(transform,fan,rayMat63[i],V.zero,V.one,"Rays");rays63[i].gameObject.SetActive(false);
+   glow63[i]=Form(transform,drum,light,V.zero,V.one,"Light in the gap");glow63[i].gameObject.SetActive(false);under63[i]=Form(tray63,quad,shade,V.zero,V.one,"Shadow under");under63[i].localEulerAngles=P(90,0);}
  }
  // ---- comparison film: every way opens the same capsules
  IEnumerator Reel63(){

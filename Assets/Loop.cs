@@ -31,7 +31,7 @@ public partial class PeelStudio {
   tour=Arg63("-tour");
   trial=!tour&&(!proof||Arg63("-trial"));
   if(tour){TourBoot();return;}
-  LoadData();muted=!d.sound;
+  LoadData();muted=!d.sound;if(trial&&!proof)Application.targetFrameRate=d.fps63==0?-1:d.fps63;
   Hall();MakeCapsule();if(trial){Make63();BuildNuma();BuildRelay63();}chute=ChuteKnock();ResetRound();Music();StoryInit();Stow();Refresh();WalkCamera();View();if(d.rooftop)RoofVisit(true);
   if(movie)StartCoroutine(Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-shopping")?ShoppingFilm():Film());else if(proof)StartCoroutine(Verify());
  }

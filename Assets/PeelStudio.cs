@@ -197,7 +197,7 @@ public partial class PeelStudio : MonoBehaviour {
   }
   var clip=AudioClip.Create(title,buffer.Length,1,sampleRate,false);clip.SetData(buffer,0);return clip;
  }
- void Play(AudioClip clip,float volume=1){if(movie){Mix(clip,volume,stamp);return;}if(!muted)audioOut.PlayOneShot(clip,volume);}
+ void Play(AudioClip clip,float volume=1){if(film63){Hear63Note(clip,volume,1);return;}if(movie){Mix(clip,volume,stamp);return;}if(!muted)audioOut.PlayOneShot(clip,volume*Loud63);}
  Font font;
  bool proof;
  void Start(){

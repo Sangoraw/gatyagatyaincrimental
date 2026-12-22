@@ -7,7 +7,8 @@ using V=UnityEngine.Vector3;
 public partial class PeelStudio {
  void NumaStep(float dt){toastTime-=dt;TimeTick(dt);Update63(dt);if(menu==Page.None&&!AtDesk&&!d.rooftop)WalkCamera();}
  IEnumerator NumaProof(){
-  yield return null;var end=new WaitForEndOfFrame();yield return end;string dir=Path.Combine(Folder,"Numa");Directory.CreateDirectory(dir);
+  if(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s.StartsWith("-numaF"))){yield return NumaFilm();yield break;}
+  yield return null;var end=new WaitForEndOfFrame();yield return end;string dir=Path.Combine(Folder,"Numa");Directory.CreateDirectory(dir);saveFile=Path.Combine(dir,"speed.json");
   void Shot(string n){Capture();File.WriteAllBytes(Path.Combine(dir,n+".jpg"),capture.EncodeToJPG(90));}
   if(Arg63("-numa1")){
    int wins=0,reaches=0,sentAll=0,runs=24;float coins=0,worth=0;string gaps="";float longest=0;
@@ -27,6 +28,24 @@ public partial class PeelStudio {
   }
   d.up63[0]=9;RoofVisit(false);titleClock=news=0;BuildPile();d.returns63=5;d.pot63=34;d.potCoin63=1840;lean63=Tilt63;yield return end;
   void Stand(V at,V to){eye=at;Face(to);WalkCamera();}
+  if(Arg63("-numa4")){
+   var shots=new[]{"shop, set in view","shop, looking away","whole screen","desk with the little picture","jackpot in the shop"};string all="";
+   for(int k=0;k<5;k++){
+    menu=Page.None;View();Stand(k==1?P(-3f,1.64f,2.5f):HutAt+P(-.5f,1.64f,-4f),k==1?P(-3,1.6f,8):HutAt+P(0,1.5f,0));if(k==2)Show(Page.Bingo);if(k==3){for(int i=0;i<4;i++)d.bag.Add(i);d.opens63=9;EnterDesk();}if(k==4){if(AtDesk)Leave();d.bag.Clear();Stand(HutAt+P(-.5f,1.64f,-4f),HutAt+P(0,1.5f,0));StartJackpot63();}
+    d.stored=30;Send63(30);if(k==3){reach63=2;sinceEnd63=0;}proof=false;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;float sum=0,worst=0;int n=0;
+    for(int i=0;i<260;i++){yield return null;if(i>40){sum+=Time.unscaledDeltaTime;worst=Max(worst,Time.unscaledDeltaTime);n++;}}proof=true;all+=" | "+shots[k]+" "+(n/sum).ToString("0")+" fps, slowest "+(worst*1000).ToString("0.0")+" ms";
+   }
+   Debug.Log("NUMA speed"+all);
+  }
+  if(Arg63("-numa3")){
+   d.done=Goal(7);BuildPile();eye=P(-7.49f,1.64f,-4.85f);yaw=21;pitch=2;WalkCamera();for(int i=0;i<10;i++)NumaStep(.05f);Shot("w00");d.item63[0]=1;Check(Gate63()&&opening==7,"opens");
+   for(int i=0;i<175;i++){SlideDoor(1f/30);NumaStep(1f/30);if(i%12==0)Shot("w"+(i+1).ToString("000"));}
+   for(int i=0;i<60;i++)NumaStep(1f/30);Shot("w999");
+  }
+  if(Arg63("-numa5")){
+   Stand(P(-3f,1.64f,2.5f),P(-3,1.6f,8));LookFor();Shot("p-walk");Show(Page.Options);Shot("p-options");Show(Page.Up);Shot("p-up");d.bigText63=true;Shot("p-up-big");Show(Page.Options);Shot("p-options-big");Show(Page.None);Shot("p-walk-big");Show(Page.Bag);Shot("p-bag-big");Show(Page.Bingo);NumaStep(.05f);Shot("p-relay-big");Show(Page.Book);Shot("p-book-big");Show(Page.None);
+   d.bigText63=false;d.play63=300;Shot("p-walk-late");for(int i=0;i<3;i++)d.bag.Add(i);BuildPile();EnterDesk();for(int i=0;i<30;i++){NumaStep(1f/30);Desk63(1f/30,false);}Shot("p-desk");Leave();d.bag.Clear();
+  }
   if(Arg63("-numa2")){
    Stand(HutAt+P(-.6f,1.64f,-3.7f),HutAt+P(.1f,1.75f,0));for(int i=0;i<30;i++)NumaStep(1f/30);Shot("a-hut");
    Stand(P(-4.4f,1.64f,-5.4f),HutAt+P(.6f,1.6f,0));NumaStep(.03f);Shot("a-hut-far");

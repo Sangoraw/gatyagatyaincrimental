@@ -57,6 +57,7 @@ public partial class PeelStudio {
   Tell((d.floor+1)+"階    "+departments[d.floor]);
  }
  void FloorHud(){
+  if(trial){Floor63Hud();return;}
   int f=d.floor;
   string title=(f+1)+"F   "+times62[f]+"   M 思い出"+(f==7?"  9 屋上":"");
   string action=f==0?LastAction55():"L  解錠まで あと "+Needed+" 個";

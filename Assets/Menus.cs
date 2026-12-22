@@ -75,7 +75,7 @@ public partial class PeelStudio {
     if(at.z<0){spotX=at.x>.5f?82:W-82;spotY=H*.52f;}
     if(target!=(recycle?7:1)){
      Pad(spotX-67,spotY-16,134,32,Dark,.9f);
-     string dest=recycle?"回収機":"開封台";
+     string dest=recycle?trial?"屋上の管":"回収機":"開封台";
      Txt(spotX<103?"◀  "+dest:spotX>W-103?dest+"  ▶":dest+"   ▼",spotX-67,spotY-16,134,32,15,Sun);
     }
    }
@@ -96,7 +96,7 @@ public partial class PeelStudio {
    if(riding)guide=departments[d.floor+direction]+"へ移動中";
    PatchAt(ticketBlue,new Rect(W/2-320,H-86,640,73),-.5f);
    Txt(guide,W/2-310,H-85,620,36,18,Paper);
-   Txt(trial?"WASD 移動    Shift 走る    U 強化    B 思い出の棚    M 思い出帳    Tab カゴ    Esc 設定":"WASD 移動    Shift 走る    Tab カゴ    H 表示    U 強化    G ガチャ    B 図鑑    Esc 設定",W/2-309,H-48,618,24,13,Dim);
+   Txt(trial?Keys63():"WASD 移動    Shift 走る    Tab カゴ    H 表示    U 強化    G ガチャ    B 図鑑    Esc 設定",W/2-309,H-48,618,24,13,Dim);
    if(Rate>0&&Piled>0){Pad(W-259,H-73,235,52);Txt(d.auto?"Q  自動 "+(60*Rate).ToString("0.#")+"個/分　次 "+CeilToInt((1-Clamp01(lineClock))/Rate)+"秒":"Q   自動   停止中",W-259,H-75,235,42,16,Mint);
    Pad(W-245,H-37,207,5,"536071",1,1);
    if(lineClock>0)Pad(W-245,H-37,207*Clamp01(lineClock),5,d.auto?Mint:Dim,1,1);}
@@ -107,7 +107,7 @@ public partial class PeelStudio {
  }
  void OnGUI(){
   if(!font||d==null||!cam||proof)return;
-  float k=Min(Screen.width/1280f,Screen.height/720f);GUI.matrix=Matrix4x4.Scale(V.one*k);W=Screen.width/k;H=Screen.height/k;
+  float k=Min(Screen.width/1280f,Screen.height/720f)*Ui63;GUI.matrix=Matrix4x4.Scale(V.one*k);W=Screen.width/k;H=Screen.height/k;
   DrawUI();
  }
  void DrawUI(){
@@ -115,6 +115,7 @@ public partial class PeelStudio {
   if(riding&&Veil62>.001f&&menu==Page.None&&!paused){Crossing62();return;}
   if(aboard){CabinHUD();return;}
   if(letter>=0){LetterHUD();return;}
+  if(!tour&&Healing63Hud())return;
   LetterHUD();if(tour){TourHUD();return;}
   CatalogArt();
   if(menu==Page.Diary){ReadAlbum();return;}
@@ -206,6 +207,7 @@ public partial class PeelStudio {
     Txt("山  "+Piled.ToString("N0")+"    /    カゴ  "+d.bag.Count+"    /    開封済み  "+d.done.ToString("N0")+"    /    自動  "+d.autoDone.ToString("N0"),x,y+257,957,52,20,BoardInk);
     Txt((trial?"思い出の品 "+Kinds63+" / 12 ":"コレクション "+Types+" / 30 ")+"    ・     空の殻 "+Loose+" 個"+(trial?"":""),x,y+313,957,52,18,BoardInk);break;
    case Page.Options:
+    if(trial){Options63(x,y);break;}
     if(Btn(d.music?"BGM   ON":"BGM   OFF",x,y+11,201,53)){d.music=!d.music;dirty=true;}
     if(Btn("音量 −",x+223,y+11,120,53)){d.volume=Max(0,d.volume-.04f);dirty=true;}
     Txt(RoundToInt(100*d.volume)+"%",x+342,y+11,120,53,18,BoardInk);

@@ -28,7 +28,7 @@ public partial class PeelStudio {
  void HomeRoof63(){if(numa!=null)roofRoot.localPosition=P(0,34,0);}
  void BuildRelay63(){
   tvPicture63=new RenderTexture(640,480,24){antiAliasing=2};bigPicture63=new RenderTexture(1280,720,24){antiAliasing=2};
-  lens63=Group(transform,"Relay lens").gameObject.AddComponent<Camera>();lens63.enabled=false;lens63.allowHDR=false;lens63.cullingMask=1<<11;lens63.nearClipPlane=.1f;lens63.farClipPlane=140;
+  lens63=Group(transform,"Relay lens").gameObject.AddComponent<Camera>();lens63.enabled=false;lens63.allowHDR=false;lens63.cullingMask=1<<11;lens63.nearClipPlane=.1f;lens63.farClipPlane=330;
   lens63.clearFlags=CameraClearFlags.SolidColor;lens63.backgroundColor=C("3E93E6");
   tvGlass63=Relay63(tvPicture63,150);
   var oldStill=still;still=Group(null,"Relay hut parts");still.gameObject.layer=8;var p=still;
@@ -61,6 +61,7 @@ public partial class PeelStudio {
   for(int i=0;i<floor63.Length;i++){var t=Group(world,"Floor coin");Form(t,drum,rim,V.zero,P(.23f,.0145f,.23f));Form(t,drum,gold2,V.zero,P(.176f,.017f,.176f));t.gameObject.SetActive(false);floor63[i].t=t;}
   for(int i=0;i<roofCoin63.Length;i++){var t=Group(roofRoot,"Roof coin");Form(t,drum,rim,V.zero,P(.55f,.04f,.55f));Form(t,drum,gold2,V.zero,P(.42f,.045f,.42f));foreach(var q in t.GetComponentsInChildren<Transform>(true))q.gameObject.layer=11;t.gameObject.SetActive(false);roofCoin63[i].t=t;}
   for(int i=0;i<lift63.Length;i++){var t=Form(world,ballMesh63[i%6],ballPaint63,V.zero,V.one*.155f);t.gameObject.SetActive(false);lift63[i].t=t;lift63[i].u=-1;}
+  foreach(string s in new[]{"jackpot","flood","suck","reach2","reach3","miss","coins","nail","launch","pocket","pass","swallow","ding","open","spill","roll","wake"}){var c=Clip63(s);if(c)c.LoadAudioData();}
   // the boards these replace
   world.Find("八花 スマートボール").gameObject.SetActive(false);big59.gameObject.SetActive(false);
  }
@@ -117,11 +118,12 @@ public partial class PeelStudio {
   float far=(HutAt+V.up*1.6f-eye).magnitude;relayNear63=d.rooftop?0:AtDesk?.42f:Clamp01(1.15f-far/11);
   relayWait63-=dt;bool big=WatchBig63&&!d.rooftop;
   if(!d.rooftop&&(big||relayWait63<=0&&(HutSeen63||Pip63))){relayWait63=1f/24;Relay63Draw(big?bigPicture63:tvPicture63);}
+  if(big&&!proof)roomCam.enabled=false;
   Lift63Tick(dt);Floor63Tick(dt);RoofCoins63(dt);Hut63Look();
  }
  void Hut63Look(){
   float beat=jackpot63>=0?13:reach63==2?7:reach63==1?4:1.5f;
-  for(int i=0;i<3;i++){bool lit=((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*15)%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
+  for(int i=0;i<3;i++){bool lit=wake63>.5f&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*15)%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
   string pot="貯まった賞金　"+PotShown63.ToString("N0")+" コイン";if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
  }
  int PotShown63=>jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:RoundToInt(d.potCoin63);
@@ -159,6 +161,7 @@ public partial class PeelStudio {
  }
  void Floor63Tick(float dt){
   if(floorCoins63==0&&floorSweep63<0)return;
+  dripAge63+=dt;if(dripAge63>3.2f&&jackpot63<0&&floorSweep63<0)SweepFloor63();
   if(floorSweep63>=0)floorSweep63+=dt;V origin=HutAt+P(-3,0,-4.6f);
   V goal=roomCam.transform.position+roomCam.transform.rotation*P(.62f,.42f,1.0f);
   for(int i=0;i<floor63.Length;i++){
@@ -181,6 +184,9 @@ public partial class PeelStudio {
   }
   if(floorSweep63>1.7f){floorSweep63=-1;floorCoins63=0;foreach(var c in floor63)c.t.gameObject.SetActive(false);System.Array.Clear(pile63,0,pile63.Length);}
  }
+ // small wins fall out of the mouth too, and tidy themselves away
+ float dripAge63=99;
+ void Drip63(int n){if(d.rooftop||riding||proof&&!film63&&!Arg63("-numa2"))return;gush63=0;Gush63(1,n+.01f,.55f);dripAge63=0;if(relayNear63>.15f)Voice63("pocket",.4f,1.1f);}
  void SweepFloor63(){if(floorSweep63>=0||floorCoins63==0)return;floorSweep63=0;for(int i=0;i<floor63.Length;i++)if(floor63[i].t.gameObject.activeSelf){floor63[i].go=.9f*R63;floor63[i].from=floor63[i].t.position;}}
  void Pop63Coins(V at,int n){for(int i=0;i<roofCoin63.Length&&n>0;i++){ref Coin64 c=ref roofCoin63[i];if(c.t.gameObject.activeSelf)continue;n--;c.p=at-V.forward*.5f;c.v=P((R63-.5f)*5,3+3*R63,-2-2*R63);c.s=P(900*R63,400,900*R63);c.go=1.1f;c.t.localScale=V.one;c.t.gameObject.SetActive(true);}}
  void RoofCoins63(float dt){for(int i=0;i<roofCoin63.Length;i++){ref Coin64 c=ref roofCoin63[i];if(!c.t.gameObject.activeSelf)continue;c.go-=dt;c.v.y-=13*dt;c.p+=c.v*dt;c.t.position=c.p;c.t.Rotate(c.s*dt);if(c.go<.25f)c.t.localScale=V.one*Max(.01f,c.go*4);if(c.go<=0)c.t.gameObject.SetActive(false);}}
@@ -206,16 +212,19 @@ public partial class PeelStudio {
   if(!c)c=name=="nail"||name=="launch"?tap:name=="ding"||name=="pocket"||name=="pass"||name=="bell"?bell:name=="swallow"?pop:null;
   clips63[name]=c;return c;
  }
+ bool film63;readonly System.Text.StringBuilder heard63=new System.Text.StringBuilder();float filmAt63;readonly Dictionary<AudioClip,string> cut63=new Dictionary<AudioClip,string>();
+ void Hear63Note(AudioClip c,float volume,float pitch){if(!c)return;if(!cut63.TryGetValue(c,out var n)){n=cut63[c]="c"+cut63.Count;var s=new float[c.samples*c.channels];c.GetData(s,0);using(var w=new BinaryWriter(File.Create(Path.Combine(Folder,"Film",n+".f32")))){w.Write(c.frequency);w.Write(c.channels);foreach(float v in s)w.Write(v);}}heard63.Append(filmAt63.ToString("0.0000")+" "+n+" "+volume.ToString("0.000")+" "+pitch.ToString("0.000")+"\n");}
  void Voice63(string name,float volume,float pitch=1){
-  if(muted||voices63==null||proof&&!movie)return;var c=Clip63(name);if(!c)return;
+  if(muted||voices63==null||proof&&!film63)return;var c=Clip63(name);if(!c)return;
   float near=d.rooftop||WatchBig63?1:Pip63?Max(.55f,relayNear63):relayNear63;if(name=="suck"||name=="jackpot"||name=="coins"||name=="ding"||name=="bell"||name=="reach3")near=Max(near,.8f);
-  if(volume*near<.01f)return;var v=voices63[voice63++%voices63.Length];v.Stop();v.clip=c;v.volume=volume*near;v.pitch=pitch;v.Play();
+  if(volume*near<.01f)return;if(film63){Hear63Note(c,volume*near,pitch);return;}var v=voices63[voice63++%voices63.Length];v.Stop();v.clip=c;v.volume=volume*near*Loud63;v.pitch=pitch;v.Play();
  }
- AudioSource roll63;
+ AudioSource roll63;float hush63=1;
  void RollSound63(){
   if(!roll63){roll63=gameObject.AddComponent<AudioSource>();roll63.loop=true;roll63.spatialBlend=0;roll63.clip=Clip63("roll");}
   float want=0,pitch=1;if(roll63.clip&&!muted&&!paused&&star63!=null&&star63.on&&star63.phase==3){float u=star63.u,near=d.rooftop||WatchBig63?1:Pip63?.7f:relayNear63;want=(star63.bowl==2?.8f:.45f)*near*(u>.6f?1-Smooth((u-.6f)/.28f):1);pitch=1.25f-.6f*u;}
-  roll63.volume=MoveTowards(roll63.volume,want,Time.deltaTime*3);roll63.pitch=pitch;if(roll63.volume>0&&!roll63.isPlaying&&roll63.clip)roll63.Play();else if(roll63.volume<=0&&roll63.isPlaying)roll63.Stop();
+  if(!movie&&music){float hush=jackpot63>=0&&jackpot63<6.5f?.12f:star63!=null&&star63.on&&star63.phase==3&&star63.bowl==2?Lerp(1,.06f,Smooth(star63.u*2.2f)):1;hush63=MoveTowards(hush63,hush,Time.deltaTime*(hush<hush63?1.6f:.35f));music.volume=d.music?d.volume*hush63:0;}
+  roll63.volume=MoveTowards(roll63.volume,want*Loud63,Time.deltaTime*3);roll63.pitch=pitch;if(roll63.volume>0&&!roll63.isPlaying&&roll63.clip)roll63.Play();else if(roll63.volume<=0&&roll63.isPlaying)roll63.Stop();
  }
 
  // ---- the whole screen, and the little picture that comes up while you work
@@ -264,5 +273,5 @@ public partial class PeelStudio {
   Pad(x,y+h-28,w,28,"102B2C",.82f,0);Txt(jackpot63>=0?"屋上中継　大当たり！":"屋上中継　　賞金 "+PotShown63.ToString("N0"),x+8,y+h-28,w-100,28,15,Sun,true);Txt("T  大きく",x+w-94,y+h-28,88,28,14,Paper);
  }
  float pipOpen63;
- void SendShells63(){int n=d.stored;if(n==0)return;Lift63(n);d.returns63++;if(d.returns63==1)d.dryReach63=99;Send63(n);Tell("殻 "+n+" 個を屋上へ　＋"+sendPaid63.ToString("N0")+" コイン");}
+ void SendShells63(){int n=d.stored;if(n==0)return;Lift63(n);d.returns63++;if(d.returns63==1){d.dryReach63=99;wake63=0;launch63=2.4f;Voice63("wake",.9f);}Send63(n);Tell("殻 "+n+" 個を屋上へ　＋"+sendPaid63.ToString("N0")+" コイン");}
 }

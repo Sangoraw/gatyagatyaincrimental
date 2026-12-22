@@ -41,7 +41,7 @@ public partial class PeelStudio {
    var t=Group(transform,"Overlay");t.gameObject.layer=10;
    overlay=t.gameObject.AddComponent<Camera>();overlay.orthographic=true;overlay.clearFlags=CameraClearFlags.Depth;overlay.enabled=false;overlay.cullingMask=1<<10;
   }
-  W=sw;H=sh;overlay.orthographicSize=H*.5f;overlay.aspect=W/H;
+  W=sw/Ui63;H=sh/Ui63;overlay.orthographicSize=H*.5f;overlay.aspect=W/H;
   plateNum=wordNum=order=0;filmingUI=true;DrawUI();filmingUI=false;
   for(int i=plateNum;i<plates.Count;i++)plates[i].gameObject.SetActive(false);
   for(int i=wordNum;i<words.Count;i++)words[i].gameObject.SetActive(false);
