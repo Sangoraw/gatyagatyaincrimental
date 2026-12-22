@@ -32,7 +32,7 @@ public partial class PeelStudio {
   trial=!tour&&(!proof||Arg63("-trial"));
   if(tour){TourBoot();return;}
   LoadData();muted=!d.sound;
-  Hall();MakeCapsule();if(trial)Make63();chute=ChuteKnock();ResetRound();Music();StoryInit();Stow();Refresh();WalkCamera();View();if(d.rooftop)RoofVisit(true);
+  Hall();MakeCapsule();if(trial){Make63();BuildNuma();BuildRelay63();}chute=ChuteKnock();ResetRound();Music();StoryInit();Stow();Refresh();WalkCamera();View();if(d.rooftop)RoofVisit(true);
   if(movie)StartCoroutine(Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-shopping")?ShoppingFilm():Film());else if(proof)StartCoroutine(Verify());
  }
  void Refresh(){
@@ -78,15 +78,15 @@ public partial class PeelStudio {
   halo.gameObject.SetActive(false);
  }
  void Show(Page p){
-  if(menu==Page.Bingo&&p!=Page.Bingo){handle.localRotation=Q.identity;Save();}
-  if(p==Page.Bingo){pan60=0;Stow();stake=Max(1,d.stored);RefreshBingo();BoardMotion();toastTime=0;}
+  if(menu==Page.Bingo&&p!=Page.Bingo&&!trial){handle.localRotation=Q.identity;Save();}
+  if(p==Page.Bingo&&trial)toastTime=0;else if(p==Page.Bingo){pan60=0;Stow();stake=Max(1,d.stored);RefreshBingo();BoardMotion();toastTime=0;}
   if(menu==Page.Book&&p!=Page.Book)EndGallery();
   if(p==Page.Up&&menu!=Page.Up){boardSettings=false;routeIndex=0;stampAt=-10;}
   menu=p;dragging=holding=drag57=false;
   confirmAnnex=confirmNext=false;if(p!=Page.Roll)rollTime=0;
   if(menu==Page.Book){selected=trial?d.item63[selected63]>0?selected63:Array.FindIndex(d.item63,c=>c>0):Array.FindIndex(d.owned,c=>c>0);if(trial)selected63=Max(0,selected);Gallery();}
   if(menu!=Page.None)Save();
-  View();if(p==Page.Bingo)CabinetCamera();
+  View();if(p==Page.Bingo&&!trial)CabinetCamera();
  }
  Transform display;
  void EndGallery(){
@@ -124,7 +124,7 @@ public partial class PeelStudio {
   Test(1,desk+V.forward*Booth+P(.14f,-.416f,0),P(2.38f,.93f,1.36f),"開封台を使う");
   Test(2,pc+V.forward*Booth,P(.34f,.39f,.28f),"残数を見る");
   Test(3,inlet+V.forward*Booth+P(0,.02f,.24f),P(1,.99f,.71f),"殻の保管カゴ");
-  Test(7,bingoPos+P(.02f,1.38f,-.68f),P(1.97f,2.76f,2.31f),Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
+  Test(7,bingoPos+P(.02f,1.38f,-.68f),P(1.97f,2.76f,2.31f),trial?Loose>0?"殻 "+Loose+" 個を屋上へ送る":"屋上の中継を大きく見る":Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
   Test(4,wheel,P(1.9f,3.55f,1.72f),trial?"思い出の棚を見る":"アビリティガチャ");
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
   if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
@@ -153,7 +153,7 @@ public partial class PeelStudio {
    else {Save();TurnLetter(FinalTicket);}
    return;
   }
-  if(target==7){Show(Page.Bingo);return;}
+  if(target==7){if(trial&&Loose>0){Stow();SendShells63();if(d.returns63==1)Show(Page.Bingo);}else Show(Page.Bingo);return;}
   if(target==1||target==3){
    if(d.pending>0||d.bag.Count>0)EnterDesk();else if(d.stored>0)Tell("空カプセルは開封台の左の回収機へ");else Tell("近くの山から好きなカプセルを拾おう");
   }else if(target==2)Show(Page.Check);else if(target==4)Show(trial?Page.Book:Page.Roll);
@@ -256,7 +256,7 @@ public partial class PeelStudio {
   if(proof)return;
   float dt=Min(.06f,Time.deltaTime);Update63(dt);
   if(MachinesActive){
-   BingoTick(dt);
+   if(!trial)BingoTick(dt);
    if(menu==Page.Bingo)TickLine(dt);
   }
   if(CabinInput(dt)||LetterInput()){Refresh();return;}
@@ -277,7 +277,7 @@ public partial class PeelStudio {
    }
    
    if(menu==Page.Bag&&Input.GetKeyDown(KeyCode.U)){Show(Page.Up);return;}
-   if(Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(KeyCode.Tab)){Show(Page.None);return;}
+   if(Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(KeyCode.Tab)||trial&&menu==Page.Bingo&&(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.T))){Show(Page.None);return;}
    if(display){
     if(Input.GetMouseButton(0))galleryYaw-=Input.GetAxisRaw("Mouse X")*4;
     else galleryYaw+=dt*15;
@@ -287,6 +287,7 @@ public partial class PeelStudio {
   }
   if(Input.GetKeyDown(KeyCode.M)&&(!AtDesk||!flight&&!dragging&&!holding&&(prize<0||Shell))){Show(Page.Diary);return;}
   if(Input.GetKeyDown(KeyCode.Escape)){if(AtDesk)Leave();else Show(Page.Options);return;}
+  if(trial&&Pip63&&Input.GetKeyDown(KeyCode.T)){Show(Page.Bingo);return;}
   if(RoofControls(dt))return;
   if(Input.GetKeyDown(KeyCode.Tab)){Show(AtDesk?Page.Options:Page.Bag);return;}
   if(!AtDesk){

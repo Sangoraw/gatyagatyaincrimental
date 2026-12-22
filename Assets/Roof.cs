@@ -126,7 +126,8 @@ public partial class PeelStudio {
   float x=v.x,z=v.z;
   if(Abs(x+2.05f)<1.05f&&Abs(z-4.26f)<.77f||Abs(Abs(x)-10.4f)<.47f&&Abs(z+1.2f)<.47f||Abs(Abs(x)-1.56f)<.37f&&Abs(z-12)<.37f)return true;
   if(Abs(x+3.98f)<.683f&&Abs(z-4.04f)<.57f)return true;
-  if(!Restored&&Abs(x-6.74f)<2.69f&&Abs(z-21.5f)<.76f)return true;
+  if(!Restored&&Abs(x-(trial?.6f:6.74f))<2.69f&&Abs(z-21.5f)<.76f)return true;
+  if(trial&&numa!=null&&Abs(x-NumaAt.x)<6.6f&&z>NumaAt.z-2.9f&&z<NumaAt.z+1.2f)return true;
   if(GardenBlock(x,z))return true;
   float dx=x+2.89f,dz=z+2.09f;
   if(Abs(dx*.956f+dz*.292f)<1.53f&&Abs(dz*.956f-dx*.292f)<.72f)return true;
@@ -141,7 +142,7 @@ public partial class PeelStudio {
  void RoofVisit(bool on){
   if(d.rooftop!=on&&!proof)roofCut62=.66f;
   archive61=false;
-  d.rooftop=on;roofRoot.gameObject.SetActive(on);
+  d.rooftop=on;if(on)HomeRoof63();roofRoot.gameObject.SetActive(on);if(!on)SyncRoof63();else roomCam.cullingMask|=1<<11;
   eye=on?P(0,7.64f,-5.6f):Spawn;yaw=on?0:StartYaw;pitch=on?-8:StartPitch;
   walkBob=0;target=0;hint="";titleClock=on?0:4;
   WalkCamera();Era();

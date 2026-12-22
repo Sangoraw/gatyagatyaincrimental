@@ -4,7 +4,7 @@ using V=UnityEngine.Vector3;
 public partial class PeelStudio {
  // The roof looks back from 2026, while the lobby in 1965 only shows the opening facade.
  void Exhibition(Transform root,bool terrace){
-  var p=Group(root,"Photographer's window",terrace?P(6.74f,0,21.5f):P(9.23f,0,-5.92f));
+  var p=Group(root,"Photographer's window",terrace?P(trial?.6f:6.74f,0,21.5f):P(9.23f,0,-5.92f));
   if(!terrace)p.localEulerAngles=P(0,180);
   var frame=Paint("62371F",.27f,50);
   var teal=Paint("22665F",.38f,52);

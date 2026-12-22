@@ -60,7 +60,7 @@ public partial class PeelStudio {
   }
  }
  bool BoardBlock59(V p){
-  if(!big59)return false;
+  if(!big59||trial)return false;
   V local=big59.InverseTransformPoint(p);
   return Abs(local.x)<2.06f&&local.z>-.99f&&local.z<.74f;
  }

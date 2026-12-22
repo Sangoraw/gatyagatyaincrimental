@@ -36,6 +36,7 @@ public partial class PeelStudio {
  }
  void Hud(){
   Cash();Counter();DrawRush();if(!AtDesk)FloorHud();
+  if(trial){Pip63Draw();BigWin63();}
   if(!(trial&&AtDesk)&&(ShownLoose>0||ShownChips>0||Running||winTime>0)){
    float yy=trial?39:0;PatchAt(ticketBlue,new Rect(W-333,79+yy,317,44));
    string stock="殻 "+ShownLoose+" 個"+(trial?"":"　色玉 "+ShownChips+" 枚");
@@ -128,7 +129,7 @@ public partial class PeelStudio {
    return;
   }
   if(menu==Page.None&&d.rooftop){RoofHUD();return;}if(menu==Page.None)ChronicleHud();
-  if(menu==Page.Gate){GateMenu();return;}if(menu==Page.Bingo){BingoUI();return;}if(menu==Page.None)Hud();else MenuPanel();
+  if(menu==Page.Gate){GateMenu();return;}if(menu==Page.Bingo){if(trial)Numa63Page();else BingoUI();return;}if(menu==Page.None)Hud();else MenuPanel();
   if(toastTime>0&&menu!=Page.Up&&menu!=Page.Book&&menu!=Page.Clear&&!(AtDesk&&prize>=0)){PatchAt(ticketBlue,new Rect(W/2-238,20,476,45));Txt(toast,W/2-238,20,476,45,17,Sun);}
   if(trial&&noticeTime63>0&&menu==Page.None){Pad(W/2-330,72,660,44,"9C2A1E",.96f,6);Txt(notice63,W/2-325,72,650,44,17,Paper);}
   if(saveError||readOnly){Pad(20,87,309,40);Txt("保存できません　データを確認してください",20,87,309,40,14,Sun);}

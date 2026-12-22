@@ -1,5 +1,5 @@
 Shader "Capsule/Glaze" {
-Properties { _MainTex("Label",2D)="white"{}  _Tint("Tint",Color)=(1,1,1,1) _Gloss("Gloss",Float)=0.4 _Kind("Kind",Float)=0 _Depth("Depth",Float)=1 _Sides("Sides",Float)=2 }
+Properties { _MainTex("Label",2D)="white"{}  _Tint("Tint",Color)=(1,1,1,1) _Gloss("Gloss",Float)=0.4 _Kind("Kind",Float)=0 _Depth("Depth",Float)=1 _Sides("Sides",Float)=2 _Care("Care",Float)=0 }
 SubShader {
  Tags { "RenderType"="Opaque" }
  Pass {
@@ -12,7 +12,7 @@ SubShader {
  #include "UnityCG.cginc"
  struct vin { float4 v:POSITION; float2 motion:TEXCOORD1; float3 n:NORMAL; float2 uv:TEXCOORD0; float4 col:COLOR; };
  struct vout { float4 p:SV_POSITION; float3 n:TEXCOORD0; float3 w:TEXCOORD1; float2 uv:TEXCOORD2; float4 col:COLOR; };
- float4 _Tint; float _Gloss,_Kind;
+ float4 _Tint; float _Gloss,_Kind,_Care;
  sampler2D _MainTex; float _MovingPile;
  vout vert(vin i) {
  if(_Kind==6 && i.uv.y>-2 && _MovingPile>.5)
@@ -452,6 +452,7 @@ SubShader {
   c=lerp(c,float3(.74,.82,.87),.28*smoothstep(9,52,dist));
  }
  // Sun-bleached paint, iron oxide and weathered paving on the roof.
+ float3 tended=c;
  if(_RoofAge>0 && _Kind!=4 && _Kind!=3 && i.w.y>5.95){
   float2 q=surf;
   float h=i.w.y-6;
@@ -492,6 +493,7 @@ SubShader {
    }
   }
  }
+ c=lerp(c,tended,_Care);
  if(_Kind==53)c=_Tint.rgb*(.54+.55*grain(float2((i.w.x+i.w.z)*27,i.w.y*3)+wear)+.25*grain(surf*89))*key;
  if(_Kind==54)c=lerp(float3(.046,.148,.069),float3(.63,.8,.16),saturate(.48*l+grain(surf*2)*.57+.085*(i.w.y-10)))*(_RoofAge>.5?float3(.87,.77,.71):1);
  if(_Kind==55)c*=.87+.13*sin(1280*i.w.y)+.065*cos(580*surf.x);
