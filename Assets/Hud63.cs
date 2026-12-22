@@ -19,7 +19,7 @@ public partial class PeelStudio {
   else if(ReadyGate)s=f==6?"L　試作の結果を見る":"L　シャッターを開ける";
   else s="片付け　"+now+" / "+all+" 個";
   Txt(s,x+16,y+55,w-32,26,RoundToInt(15+3*doneBump63),ReadyGate||CanDown?BoardLemon:Paper,true);
-  Txt(f==7?"9 屋上　M 思い出帳":"M 思い出帳",x+w-194,y+55,180,26,14,Dim);
+  if(!ReadyGate&&!CanDown)Txt(f==7?"9 屋上　M 思い出帳":"M 思い出帳",x+w-148,y+55,142,26,14,Dim);
  }
  // While the ring runs over the floor nothing covers it; the words come when the lights are back.
  bool Healing63Hud(){
@@ -39,6 +39,13 @@ public partial class PeelStudio {
   if(!trial||noFinish63)return;
   if(!finishRoom){finishMat=new Material(Resources.Load<Shader>("Finish"));finishRoom=roomCam.gameObject.AddComponent<Finish63>();finishRoom.m=finishMat;finishDesk=cam.gameObject.AddComponent<Finish63>();finishDesk.m=new Material(finishMat);finishDesk.shade=.55f;finishDesk.glow=.6f;finishDesk.look=.6f;}
   finishRoom.enabled=finishDesk.enabled=!d.plain63;
+ }
+ float slow63,quick63;
+ // a machine that cannot keep up gets the light picture by itself, once, and is told so
+ void EasePicture63(float real){
+  if(proof||robot||d.plain63||menu!=Page.None||AtDesk||real>.5f)return;
+  quick63=Lerp(quick63,real,.04f);slow63=quick63>1f/27?slow63+real:Max(0,slow63-real*2);
+  if(slow63>7){slow63=0;d.plain63=true;dirty=true;Finish63Set();Tell("動きを軽くするため、絵の仕上げを「軽い」にしました　（設定で戻せます）");}
  }
  static bool noFinish63;
  void Options63(float x,float y){

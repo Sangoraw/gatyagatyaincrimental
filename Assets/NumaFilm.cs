@@ -51,6 +51,10 @@ public partial class PeelStudio {
    }
    yield return Hold(.8f);
   }
+  if(F(5)){ // a golden one
+   d.up63[0]=6;d.opens63=20;d.done=Skip63+31;BuildPile();d.salt63=0;for(int k=1;k<4000;k++){d.salt63=k;if(GoldAt63(Opened63+2))break;}for(int i=0;i<3;i++)d.bag.Add(new[]{3,0,2}[i]);Stand(P(-1.2f,1.64f,-2.2f),desk);EnterDesk();
+   for(int g=0;g<900&&AtDesk;g++){if(prize<0&&leave63<0&&enter63>.24f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*2.4f);else{dragging=true;float p=state==PeelStudio.Step.Reveal?age/Unlatch:0;Strain((state==PeelStudio.Step.Open?0:age)+(p>.36f&&p<.55f||p>.75f&&p<.8f?.45f:1.6f)*dt);}}Tick();if(f%40==0)yield return null;}yield return Hold(.5f);
+  }
   if(F(4)){d.done=Goal(7);d.item63[0]=1;BuildPile();eye=P(-7.49f,1.64f,-4.85f);yaw=21;pitch=2;WalkCamera();d.returns63=9;wake63=9;yield return Hold(.8f);Gate63();yield return Hold(5.6f);
    float y0=yaw;for(float k=0;k<2.6f;k+=dt){yaw=y0+34*Smooth(k/2.6f);WalkCamera();Tick();if(f%40==0)yield return null;}yield return Hold(.7f);}
   File.WriteAllText(Path.Combine(dir,"sound.txt"),heard63.ToString());Debug.Log("NUMA FILM "+f+" frames, jackpots "+d.jackpots63);Debug.Log("NUMA COMPLETE");Application.Quit(0);
