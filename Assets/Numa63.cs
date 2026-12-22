@@ -26,7 +26,8 @@ public partial class PeelStudio {
  readonly Fly63[] spill63=new Fly63[150];
  int SwampFull63=>d.floor==7?75:130;
  float Tilt63=>Clamp01((float)d.pot63/SwampFull63);
- float Chance63=>d.pot63>=SwampFull63?1:.04f+.20f*Pow(Tilt63,2);
+ float Chance63=>d.pot63>=SwampFull63?1:Tilt63<Lean63Start?0:.05f+.22f*Pow(Tilt63,2);
+ const float Lean63Start=.35f;    // a machine that still stands straight never pays, and says so
  float Shell63Worth=>Base63*Mult63;
 
  V BowlPoint(int k,float r,float angle,float up=0){

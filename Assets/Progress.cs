@@ -220,7 +220,7 @@ public partial class PeelStudio {
   saveError=!Store(saveFile);dirty=saveError;
  }
  void OnApplicationQuit(){Save();}
- void OnApplicationFocus(bool focus){if(tour){if(!focus&&!proof)TourPause(true);return;}if(!focus){dragging=holding=false;Save();if(!proof&&d!=null&&menu==Page.None)Show(Page.Options);}}
+ void OnApplicationFocus(bool focus){if(tour){if(!focus&&!proof)TourPause(true);return;}if(!focus){dragging=holding=false;Save();if(!proof&&!robot&&d!=null&&menu==Page.None)Show(Page.Options);}}
  string FullName(int code)=>new[]{"","ソーダ色の","純金の"}[code/11]+names[code%11];
  int Grade(int code)=>code/11==2?5:Min(4,grades[code%11]+code/11);
  int Draw(out int value){

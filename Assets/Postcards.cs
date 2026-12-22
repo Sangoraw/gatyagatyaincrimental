@@ -53,7 +53,7 @@ public partial class PeelStudio {
    else if(Input.GetKeyDown(KeyCode.T)||Input.GetKeyDown(KeyCode.Space)||Input.GetMouseButtonDown(0))NextLetter();
    return true;
   }
-  if(!Input.GetKeyDown(KeyCode.T))return false;
+  if(!Input.GetKeyDown(KeyCode.T)||trial&&(menu!=Page.None||Pip63))return false;
   int id=NearbyLetter();if(id<0)return false;
   TurnLetter(id);return true;
  }

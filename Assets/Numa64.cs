@@ -258,7 +258,8 @@ public partial class PeelStudio {
   if(dim<.5f&&jackpot63<0){
    PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(RoundToInt(d.potCoin63).ToString("N0")+" コイン",W/2-200,41,400,42,27,Paper);
    float full=Tilt63;Pad(W/2-150,94,300,16,"102B2C",.85f,8);if(full>.02f)Pad(W/2-147,97,294*full,10,full>=1?"FF5A3C":"FFCB33",1,5);
-   Txt(full>=1?"玉の重みで、台が傾ききった！　次に三段目へ行けば必ず入る":"玉が貯まるほど台が傾き、最後の穴に入りやすくなる",W/2-330,112,660,28,15,Paper);
+   Pad(W/2-150+300*Lean63Start,92,3,20,"FFFFFF",.9f,0);
+   if(full>=1||d.returns63<12||full<Lean63Start){Pad(W/2-300,115,600,27,"102B2C",.72f,6);Txt(full>=1?"台が傾ききった！　次に三段目へ行けば、必ず入る":full<Lean63Start?"台はまだまっすぐ。玉が白い線まで貯まると、福の穴に入りはじめる":"玉が貯まるほど台が傾き、福の穴に入りやすくなる",W/2-300,114,600,28,15,full>=1?Sun:Paper);}
    PatchAt(ticketBlue,new Rect(24,14,230,58));Txt(d.queue63>0?"玉　あと "+d.queue63+" 個":"玉はありません",24,14,230,58,18,Paper);
    if(d.queue63==0&&rolls63.Count==0&&jackpot63<0){Pad(W/2-280,H-140,560,46,"102B2C",.8f,8);Txt("空カプセルを屋上へ送ると、ここを玉になって落ちていく",W/2-280,H-140,560,46,17,Paper);}
   }

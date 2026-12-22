@@ -28,12 +28,12 @@ public partial class PeelStudio {
   proof=Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-proof");
   movie=Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-movie");
   proof|=movie;Application.runInBackground=proof;
-  tour=Arg63("-tour");
+  tour=Arg63("-tour");robot=!proof&&Arg63("-robot");
   trial=!tour&&(!proof||Arg63("-trial"));
   if(tour){TourBoot();return;}
   LoadData();muted=!d.sound;if(trial&&!proof)Application.targetFrameRate=d.fps63==0?-1:d.fps63;
   Hall();MakeCapsule();if(trial){Make63();BuildNuma();BuildRelay63();}chute=ChuteKnock();ResetRound();Music();StoryInit();Stow();Refresh();WalkCamera();View();if(d.rooftop)RoofVisit(true);
-  if(movie)StartCoroutine(Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-shopping")?ShoppingFilm():Film());else if(proof)StartCoroutine(Verify());
+  if(movie)StartCoroutine(Array.Exists(Environment.GetCommandLineArgs(),s=>s=="-shopping")?ShoppingFilm():Film());else if(proof)StartCoroutine(Verify());else if(robot)StartCoroutine(Robot63());
  }
  void Refresh(){
   if(sw==Screen.width&&sh==Screen.height)return;
@@ -71,7 +71,7 @@ public partial class PeelStudio {
   if(book||!AtDesk)WalkCamera();
   else Background();
   Carry(0);
-  if(!proof){
+  if(!proof&&!robot){
    bool lockIt=!AtDesk&&menu==Page.None;
    Cursor.lockState=lockIt?CursorLockMode.Locked:CursorLockMode.None;Cursor.visible=!lockIt;
   }
@@ -103,7 +103,7 @@ public partial class PeelStudio {
  bool Blocked(V p){
   if(d.rooftop)return RoofBlock(p);if(tour)return MallBlock(p);
   bool Inside(float x,float z,float w,float depth)=>Abs(p.x-x)<w&&Abs(p.z-z)<depth;
-  if(BoardBlock59(p)||MallBlock(p)||Inside(-2.6f,-.47f,1.19f,1.53f)||Inside(wheel.x,wheel.z,1.15f,1.18f)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
+  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.45f,.32f,1.80f,1.14f):Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
   if(Inside(.67f,.61f,1.82f,.91f)||d.annex&&Inside(.67f,.61f+Far,1.82f,.91f))return true;
   return InStock(p);
  }
@@ -124,7 +124,7 @@ public partial class PeelStudio {
   Test(1,desk+V.forward*Booth+P(.14f,-.416f,0),P(2.38f,.93f,1.36f),"開封台を使う");
   Test(2,pc+V.forward*Booth,P(.34f,.39f,.28f),"残数を見る");
   Test(3,inlet+V.forward*Booth+P(0,.02f,.24f),P(1,.99f,.71f),"殻の保管カゴ");
-  Test(7,bingoPos+P(.02f,1.38f,-.68f),P(1.97f,2.76f,2.31f),trial?Loose>0?"殻 "+Loose+" 個を屋上へ送る":"屋上の中継を大きく見る":Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
+  Test(7,trial?HutAt+P(.22f,1.45f,-.05f):bingoPos+P(.02f,1.38f,-.68f),trial?P(3.1f,2.9f,1.15f):P(1.97f,2.76f,2.31f),trial?Loose>0?"殻 "+Loose+" 個を屋上へ送る":"屋上の中継を大きく見る":Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
   Test(4,wheel,P(1.9f,3.55f,1.72f),trial?"思い出の棚を見る":"アビリティガチャ");
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
   if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");

@@ -1,0 +1,101 @@
+using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using static UnityEngine.Mathf;
+using V=UnityEngine.Vector3;
+// A stand-in for the player's hands. The game reads every key and the mouse through this class, so with "-robot" a small
+// player walks, picks, opens and returns through the ordinary Update, at an ordinary person's speed.
+public partial class PeelStudio {
+ static class Input {
+  public static bool on;public static readonly HashSet<KeyCode> held=new HashSet<KeyCode>(),down=new HashSet<KeyCode>();
+  public static bool m0,m0Down,m0Up;public static V pos;public static float lookX,lookY,h,v;public static Vector2 wheel;
+  public static bool GetKey(KeyCode k)=>on?held.Contains(k)||down.Contains(k):UnityEngine.Input.GetKey(k);
+  public static bool GetKeyDown(KeyCode k)=>on?down.Contains(k):UnityEngine.Input.GetKeyDown(k);
+  public static bool GetMouseButton(int b)=>on?b==0&&m0:UnityEngine.Input.GetMouseButton(b);
+  public static bool GetMouseButtonDown(int b)=>on?b==0&&m0Down:UnityEngine.Input.GetMouseButtonDown(b);
+  public static bool GetMouseButtonUp(int b)=>on?b==0&&m0Up:UnityEngine.Input.GetMouseButtonUp(b);
+  public static V mousePosition=>on?pos:UnityEngine.Input.mousePosition;
+  public static Vector2 mouseScrollDelta=>on?wheel:UnityEngine.Input.mouseScrollDelta;
+  public static float GetAxisRaw(string a)=>!on?UnityEngine.Input.GetAxisRaw(a):a=="Mouse X"?lookX:a=="Mouse Y"?lookY:a=="Horizontal"?h:a=="Vertical"?v:0;
+  public static void Clear(){down.Clear();m0Down=m0Up=false;lookX=lookY=h=v=0;wheel=Vector2.zero;}
+ }
+ static bool robot;
+ IEnumerator Robot63(){
+  Application.runInBackground=true;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;Time.captureFramerate=20;Input.on=true;muted=true;
+  const float Beat=.05f;string dir=Path.Combine(Folder,"Robot");Directory.CreateDirectory(dir);UnityEngine.Random.InitState(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-seed2")?2:1);
+  float planAge=99,t=0,wait=1.2f,stuck=0,nextShot=0,nextPeek=70,press=0,watch=0,idle=0,lastChange=0;V last=eye;int shots=0,frames=0,buys=0,lastJack=0,lastReach=0,lastOpen=0;string log="";V detour=V.zero;float detourTime=0;long state0=0;
+  void Say(string s){log+=(t/60).ToString("0.0")+" min  "+s+"\n";Debug.Log("ROBOT "+(t/60).ToString("0.0")+" min "+s);}
+  void Key(KeyCode k){Input.down.Add(k);}
+  var avoid=new List<Vector4>();int chase=-1;float chased=0;
+  bool Aim63(V at,float speed){V to=at-roomCam.transform.position;float y=Atan2(to.x,to.z)*Rad2Deg,p=-Atan2(to.y,new Vector2(to.x,to.z).magnitude)*Rad2Deg,dy=DeltaAngle(yaw,y),dp=p-pitch,m=speed*Beat;
+   Input.lookX=Clamp(dy,-m,m)/(2*d.sense);Input.lookY=-Clamp(dp,-m,m)/(2*d.sense);return Abs(dy)<2.4f&&Abs(dp)<2.4f;}
+  // walk to a place; true when there
+  bool Walk(V to,float near){
+   V go=to-eye;go.y=0;if(go.magnitude<near)return true;
+   if(detourTime>0){detourTime-=Beat;go=detour;}
+   Aim63(eye+go.normalized*4+V.down*.25f,300);float off=Abs(DeltaAngle(yaw,Atan2(go.x,go.z)*Rad2Deg));if(off<45)Input.v=1;if(go.magnitude>4)Input.held.Add(KeyCode.LeftShift);else Input.held.Remove(KeyCode.LeftShift);
+   if((eye-last).magnitude<.02f&&off<45)stuck+=Beat;else stuck=Max(0,stuck-.03f);last=eye;
+   if(stuck>.6f){planAge=99;stuck=0;V side=V.Cross(V.up,go.normalized)*(UnityEngine.Random.value>.5f?1:-1);detour=(side*1.3f-go.normalized*.5f)*4;detourTime=.5f+.5f*UnityEngine.Random.value;}
+   return false;}
+  // the counter and the machine stand in a row: the way behind them is the aisle on the left
+  const float cell=.42f;const int gx=86,gz=112;var from=new int[gx*gz];V planned=P(999,0,0);var way=new List<V>();
+  bool Route(V to,float near){
+   V flat=eye;flat.y=0;to.y=0;if((to-flat).magnitude<near)return true;planAge+=Beat;
+   if((planned-to).sqrMagnitude>.4f||planAge>2.5f||way.Count==0){planned=to;planAge=0;way.Clear();
+    int Cell(V p)=>Clamp(RoundToInt((p.x+18)/cell),0,gx-1)+gx*Clamp(RoundToInt((p.z+8)/cell),0,gz-1);V At(int c)=>P(c%gx*cell-18,0,c/gx*cell-8);
+    for(int pass=0;pass<2;pass++){float fat=pass==0?.17f:0;way.Clear();
+    System.Array.Fill(from,-2);int a=Cell(flat),goal=-1;float bestLeft=float.MaxValue;var line=new Queue<int>();line.Enqueue(a);from[a]=-1;
+    while(line.Count>0){int c=line.Dequeue();V p=At(c);float left=(p-to).magnitude;if(left<bestLeft){bestLeft=left;goal=c;if(left<near*.7f||left<cell*.8f)break;}
+     for(int k=0;k<4;k++){int x=c%gx+(k==0?1:k==1?-1:0),z=c/gx+(k==2?1:k==3?-1:0);if(x<0||z<0||x>=gx||z>=gz)continue;int n=x+gx*z;if(from[n]!=-2)continue;V q=At(n);q.y=eye.y;if(Blocked(q)||fat>0&&(p-flat).magnitude>1&&(Blocked(q+V.right*fat)||Blocked(q+V.left*fat)||Blocked(q+V.forward*fat)||Blocked(q+V.back*fat))){from[n]=-3;continue;}from[n]=c;line.Enqueue(n);}}
+    for(int c=goal;c>=0;c=from[c])way.Add(At(c));way.Reverse();if(way.Count>1&&bestLeft<2.6f)break;}}
+   while(way.Count>1&&(way[0]-flat).magnitude<.75f)way.RemoveAt(0);if(way.Count==0)return false;
+   if(way.Count==1&&(way[0]-flat).magnitude<.45f){Walk(to,near);return (to-flat).magnitude<near+.25f;}Walk(way[Min(1,way.Count-1)],.1f);return false;}
+  Say("start on the roof: "+d.rooftop+", done "+d.done);
+  while(t<60*60&&frames<100000){
+   yield return null;frames++;t+=Beat;Input.Clear();if(press<=0)Input.held.Clear();press-=Beat;
+   if(frames%20==0){if(!SoundSave(d)||!Valid63(d)){Say("BROKEN SAVE STATE");Debug.Log("ROBOT FAIL state");break;}
+    long now=d.coins*7L+d.done*31L+d.bag.Count*17L+d.stored*13L+d.buys63*101L+d.floor*1009L+(menu==Page.None?0:5)+(AtDesk?3:0)+d.queue63+d.pot63*3L;if(now!=state0){state0=now;lastChange=t;}if(t-lastChange>45){Say("NOTHING CHANGES at "+eye+" menu "+menu+" desk "+AtDesk+" state "+state+" bag "+d.bag.Count+" loose "+Loose+" target "+target+" needed "+Needed);Capture();File.WriteAllBytes(Path.Combine(dir,"stuck.jpg"),capture.EncodeToJPG(88));Debug.Log("ROBOT FAIL stuck");break;}}
+   if(t>nextShot){nextShot=t+(t<90?6:25);Capture();File.WriteAllBytes(Path.Combine(dir,(shots++).ToString("000")+"-"+(int)t+"s.jpg"),capture.EncodeToJPG(82));}
+   if(d.jackpots63>lastJack){lastJack=d.jackpots63;Say("JACKPOT "+lastJack+": +"+jackpotPay63+" (coins "+d.coins+", shells returned so far "+(d.done-Skip63)+")");}
+   if(d.reaches63>lastReach){lastReach=d.reaches63;Say("third bowl "+lastReach);}
+   if(d.opens63>0&&lastOpen==0){lastOpen=1;Say("first capsule opened");}
+   if(wait>0){wait-=Beat;if(!AtDesk)Input.m0=false;continue;}
+   if(letter>=0){Key(KeyCode.Escape);wait=.4f;continue;}
+   if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
+   if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
+   if(menu==Page.Up){int best=-1;for(int i=0;i<6;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
+   if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
+   if(riding||opening!=0)continue;
+   if(Pip63&&reach63==2&&UnityEngine.Random.value<.02f){Key(KeyCode.T);watch=0;continue;}
+   if(AtDesk){
+    if(prize>=0||leave63>=0){Input.m0=false;if(memory63>=0&&wait63>end63-.5f&&UnityEngine.Random.value<.05f)Input.m0Down=true;continue;}
+    if(enter63<.2f){Input.m0=false;Input.pos=P(sw*.42f,sh*.36f);continue;}
+    if(!Input.m0){Input.m0=true;Input.m0Down=true;Input.pos=state==PeelStudio.Step.Open||state==PeelStudio.Step.Reveal?P(sw*.5f,sh*.30f):P(sw*.40f,sh*.40f);continue;}
+    if(state==PeelStudio.Step.Turn||state==PeelStudio.Step.Peel){Input.pos.x+=sw*1.05f*Beat;if(Input.pos.x>sw*.9f){Input.m0=false;Input.m0Up=true;}}
+    else{Input.pos.y+=sh*.62f*Beat;if(Input.pos.y>sh*.97f){Input.m0=false;Input.m0Up=true;}}
+    continue;}
+   Input.m0=false;
+   if(d.rooftop){if(Walk(P(6.5f,eye.y,6.4f),.8f)){Key(KeyCode.E);wait=.8f;Say("down the stairs to the 8th floor");}continue;}
+   if(t>nextPeek){nextPeek=t+80+60*UnityEngine.Random.value;KeyCode[] peek={KeyCode.Escape,KeyCode.B,KeyCode.Tab,KeyCode.M};Key(peek[(int)(UnityEngine.Random.value*3.99f)]);wait=1.4f;continue;}
+   if(ReadyGate&&d.bag.Count==0&&Loose==0){Key(KeyCode.L);wait=.5f;Say("floor "+(d.floor+1)+" cleared, coins "+d.coins+", things "+Items63+", ups "+string.Join("/",d.up63));continue;}
+   if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
+   bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
+   if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}
+   if(Loose>0){V spot=HutAt+P(-.1f,0,-2.1f);spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(HutAt+P(0,1.3f,-.4f),260)&&target==7){Key(KeyCode.E);watch=0;wait=.5f;}}continue;}
+   if(d.coins>=Cheapest63()){Key(KeyCode.U);wait=.6f;continue;}
+   // the pile: nearest one that can be reached from here
+   {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f);if(q<best){best=q;id=i;}}
+    if(id<0){idle+=Beat;if(idle>8){Say("no capsule can be seen");idle=0;Walk(P(-4.4f,0,3),.4f);}continue;}
+    if(exposed[id].key!=chase){chase=exposed[id].key;}chased+=Beat;if(chased>9){V bad=Visible(exposed[id]);avoid.Add(new Vector4(bad.x,bad.y,bad.z,t+60));chased=0;}
+    V aim=Visible(exposed[id]);V feet=eye;feet.y=0;V flat=aim;flat.y=0;
+    if(target==6&&(aim-eye).magnitude<4.5f){chased=0;Input.m0Down=true;Input.m0=true;wait=.30f;continue;}
+    if((aim-eye).magnitude<3.4f&&chased>2){Aim63(aim,320);if(UnityEngine.Random.value<.9f)continue;}
+    if(eye.z<.4f&&aim.z>.4f||(aim-eye).magnitude>2.5f){Route(flat,.6f);continue;}
+    if(Aim63(aim,320)||target==6){if(target==6){chased=0;Input.m0Down=true;Input.m0=true;wait=.30f;}else{stuck+=Beat;if(stuck>.8f){stuck=0;detour=P(UnityEngine.Random.value-.5f,0,UnityEngine.Random.value-.5f)*6;detourTime=.4f;}if(detourTime>0)Walk(flat,.2f);}}
+   }
+  }
+  Say("played "+(t/60).ToString("0.0")+" min, opened "+(d.done-Skip63)+", jackpots "+d.jackpots63+", third bowl "+d.reaches63+", coins earned "+d.earned63+" + "+d.board63+", bought "+d.buys63);
+  File.WriteAllText(Path.Combine(dir,"log.txt"),log);Debug.Log("ROBOT COMPLETE");proof=true;Application.Quit(0);
+ }
+}

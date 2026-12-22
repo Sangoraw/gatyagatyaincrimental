@@ -30,7 +30,7 @@ public partial class PeelStudio {
  float Speed63=>1+.06f*d.up63[2];
  int Price63(int i)=>RoundToInt(upBase63[i]*Pow(upGrow63[i],d.up63[i]));
  bool Open63(int i)=>i==4?Core63(6)>0:i!=5||d.jackpots63>0||d.up63[5]>0;
- float Pot63=>1+.25f*d.up63[5];
+ float Pot63=>1+.20f*d.up63[5];
  bool Full63(int i)=>d.up63[i]>=upMax63[i];
  string Effect63(int i){
   int l=d.up63[i];
@@ -39,7 +39,7 @@ public partial class PeelStudio {
    case 1:return BagAt63(l)+" 個"+(Full63(i)?"":"　→　"+BagAt63(l+1)+" 個");
    case 2:return "開ける速さ ＋"+6*l+"%"+(Full63(i)?"":"　→　＋"+6*(l+1)+"%");
    case 3:return "一度に "+Scoop63+" 個"+(Full63(i)?"":"　→　"+(Scoop63+1)+" 個");
-   case 5:return Open63(5)?"貯まる賞金 ＋"+25*l+"%"+(Full63(i)?"":"　→　＋"+25*(l+1)+"%"):"屋上の台で大当たりを出すと使えます";
+   case 5:return Open63(5)?"貯まる賞金 ＋"+20*l+"%"+(Full63(i)?"":"　→　＋"+20*(l+1)+"%"):"屋上の台で大当たりを出すと使えます";
    default:return Open63(4)?"一度に "+Batch63+" 個"+(Full63(i)?"":"　→　"+(Batch63+1)+" 個"):"7階の思い出を見つけると使えます";
   }
  }
@@ -62,7 +62,7 @@ public partial class PeelStudio {
  bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==6&&a.item63!=null&&a.item63.Length==12&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
-  saveFile=where??Path.Combine(Application.persistentDataPath,"trial63.json");
+  saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
   bool broken=false;
   foreach(string path in new[]{saveFile,saveFile+".tmp",saveFile+".bak"}){
    if(!File.Exists(path))continue;
