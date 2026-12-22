@@ -198,8 +198,8 @@ public partial class PeelStudio {
    Txt("8月31日　"+times62[d.floor]+"　"+scenes62[d.floor]+(Restored?"　復元済み":""),x-280,144,560,38,19);
   }
   if(!tour&&news>0&&(!AtDesk||prize<0||age>Unlatch+ReleaseDelay+.13f)){
-   Pad(20,H-214,352,105,"173834",.98f,5);PrintAt(prints[notice],new Rect(27,H-196,134,67));
-   Txt(keepsake[notice],163,H-203,206,40,17,Sun);Txt("M で思い出帳へ",163,H-161,206,32,15);
+   float nx=trial&&!AtDesk&&Pip63?(reach63==2||jackpot63>=0?418:306)*Smooth(pipOpen63):0;Pad(20+nx,H-214,352,105,"173834",.98f,5);PrintAt(prints[notice],new Rect(27+nx,H-196,134,67));
+   Txt(keepsake[notice],163+nx,H-203,206,40,17,Sun);Txt("M で思い出帳へ",163+nx,H-161,206,32,15);
   }
  }
 }

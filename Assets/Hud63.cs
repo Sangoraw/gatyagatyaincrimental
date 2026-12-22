@@ -20,7 +20,7 @@ public partial class PeelStudio {
   else if(ReadyGate)s=f==6?"L　明かりを戻す":"L　シャッターを開ける";
   else s="片付け　"+now+" / "+all+" 個";
   Txt(s,x+16,y+55,w-32,26,RoundToInt(15+3*doneBump63),ReadyGate||CanDown?BoardLemon:Paper,true);
-  if(!ReadyGate&&!CanDown)Txt(f==7?"9 屋上　M 思い出帳":"M 思い出帳",x+w-148,y+55,142,26,14,Dim);
+  if(!ReadyGate&&!CanDown)Txt(f==7?"9 屋上へ":"M 思い出帳",x+w-114,y+55,108,26,14,Dim);
  }
  // While the ring runs over the floor nothing covers it; the words come when the lights are back.
  bool Healing63Hud(){

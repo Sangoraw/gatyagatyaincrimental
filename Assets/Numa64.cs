@@ -124,7 +124,7 @@ public partial class PeelStudio {
  void Hut63Look(){
   float beat=jackpot63>=0?13:reach63==2?7:reach63==1?4:1.5f;
   for(int i=0;i<3;i++){bool lit=wake63>.5f&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*15)%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
-  string pot="貯まった賞金　"+PotShown63.ToString("N0")+" コイン";if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
+  LeftSign63();string pot="貯まった賞金　"+PotShown63.ToString("N0")+" コイン";if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
  }
  int PotShown63=>jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:RoundToInt(d.potCoin63);
 
@@ -287,6 +287,15 @@ public partial class PeelStudio {
   if(!trial)return;V gap=numa.position-eye;gap.y=0;float far=gap.magnitude;
   if(far<17&&jackpot63<0){PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(RoundToInt(d.potCoin63).ToString("N0")+" コイン",W/2-200,41,400,42,27,Paper);float full=Tilt63;Pad(W/2-150,94,300,16,"102B2C",.85f,8);if(full>.02f)Pad(W/2-147,97,294*full,10,full>=1?"FF5A3C":"FFCB33",1,5);}
   if(far<26)Reach63Band(0,H*.42f,W,1);if(jackpot63>=0&&far<26)BigWin63();
+ }
+ // the little board by the counter counts down what is left on this floor
+ TextMesh leftText63;int leftShown63=-1;
+ void LeftSign63(){
+  if(!leftText63){
+   Transform label=null;foreach(var t in still.GetComponentsInChildren<Transform>(true))if(t.name=="残数")label=t;if(!label)return;
+   label.localPosition+=V.up*.082f;label.localScale=V.one*.62f;Word(still,"0",pc+P(0,-.028f,-.061f),.112f,"96FFE7");foreach(Transform t in still)if(t.name=="0"&&(t.localPosition-pc).magnitude<.1f)leftText63=t.GetComponent<TextMesh>();if(!leftText63)return;
+  }
+  int left=d.finish||Restored&&!d.rooftop?0:Min(9999,Needed);if(left==leftShown63)return;leftShown63=left;leftText63.text=left==0?"済":left.ToString();float size=.112f*(left>999?.62f:left>99?.8f:1);leftText63.characterSize=size/5.8f;
  }
  float pipOpen63;
  void SendShells63(){int n=d.stored;if(n==0)return;Lift63(n);d.returns63++;if(d.returns63==1){d.dryReach63=99;wake63=0;launch63=2.4f;Voice63("wake",.9f);}Send63(n);Tell("殻 "+n+" 個を屋上へ　＋"+sendPaid63.ToString("N0")+" コイン");}
