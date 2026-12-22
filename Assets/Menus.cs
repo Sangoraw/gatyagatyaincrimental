@@ -215,6 +215,7 @@ public partial class PeelStudio {
     Txt("感度 "+d.sense.ToString("0.0"),x+209,y+87,156,53,18,BoardInk);
     if(Btn("視点 ＋",x+380,y+87,201,53)){d.sense=Min(3,d.sense+.2f);dirty=true;}
     if(trial&&Btn(d.calm63?"演出 ひかえめ":"演出 ふつう",x+609,y+87,178,53)){d.calm63=!d.calm63;dirty=true;}
+    if(trial&&Btn("開け方："+motionName63[d.motion63],x+676,y+266,267,50)){d.motion63=(d.motion63+1)%4;dirty=true;}
     Txt(trial?"拾う、開ける、殻を返す、強くする。急がなくて大丈夫です。":"自分のペースで手動開封。合計10回で次の３回はフィーバー！",x,y+164,949,46,19,BoardInk,true);
     Txt(trial?"思い出の品は、見つけるほどもらえるコインが増えます。":"コインかメダルでガチャ。メダルで設備を強化。収集品は初入手ごとに速度アップ！",x,y+211,949,46,19,BoardInk,true);
     Txt(confirmNext?"新しいシフトでは所持通貨・能力・設備がリセットされます。":"進行は自動保存。メニュー中は自動ラインも一時停止します。",x,y+266,949,42,16,BoardInk,true);

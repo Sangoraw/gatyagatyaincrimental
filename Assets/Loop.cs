@@ -169,6 +169,7 @@ public partial class PeelStudio {
   if(d.pending>0){found="";earn=0;state=Step.Reveal;age=Again+1;prize=4;cat=toys[prize];amount=1;angle=anchor;}
   if(d.bag.Count>0&&d.pending==0){tint=C(colors[d.bag[0]]);selectedPlastic.SetColor("_Tint",tint);selectedInside.SetColor("_Tint",tint*.59f+Color.black*.41f);}
   if(trial&&d.opens63>=2){state=Step.Peel;angle=anchor;}
+  if(trial)Ready63();
   SetBatch();View();DeskPose();
  }
  void Leave(){

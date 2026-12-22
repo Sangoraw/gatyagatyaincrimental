@@ -26,7 +26,7 @@ public partial class PeelStudio {
  int Star63=>Max(1,RoundToInt(Base63*Mult63*.055f));   // what one point on the board is worth
  static int BagAt63(int l)=>l<4?3+l:Min(30,6+(l-3)*2);
  int Scoop63=>1+(Core63(7)>0?1:0)+d.up63[3];
- int Batch63=>Core63(6)>0?2+d.up63[4]:1;
+ int Batch63=>reelBatch63>0?reelBatch63:Core63(6)>0?2+d.up63[4]:1;
  float Speed63=>1+.06f*d.up63[2];
  int Price63(int i)=>RoundToInt(upBase63[i]*Pow(upGrow63[i],d.up63[i]));
  bool Open63(int i)=>i!=4||Core63(6)>0;
@@ -156,7 +156,7 @@ public partial class PeelStudio {
  void RefreshShelf63(){for(int i=0;i<12;i++)if(shelfItem63[i])shelfItem63[i].gameObject.SetActive(d.item63[i]>0);}
 
  // ---------------------------------------------------------------- the opening
- struct Coin63{public Transform t;public V pos,vel,spin,from;public float rest,go;public bool still;public int hops;}
+ struct Coin63{public Transform t;public V pos,vel,spin,from;public float rest,go;public bool still;public int hops,ca,cb;}
  struct Half63{public Transform t;public MeshRenderer dye;public V vel,spin;public float age,life,size;}
  readonly Coin63[] coin63=new Coin63[380];readonly Half63[] top63=new Half63[24],low63=new Half63[24];
  int coins63,half63;
@@ -194,7 +194,7 @@ public partial class PeelStudio {
    t=Group(transform,"Thrown bowl");low63[i].dye=Form(t,b,shell,V.zero,V.one).GetComponent<MeshRenderer>();Form(t,inb,liner,V.zero,V.one);Rim(t,liner,.99f,0,.024f);low63[i].t=t;t.gameObject.SetActive(false);
   }
   for(int i=0;i<12;i++){item63[i]=MakeItem63(catRoll,i);item63[i].gameObject.SetActive(false);}
-  tray63.gameObject.SetActive(false);
+  MakeGlow63();tray63.gameObject.SetActive(false);
  }
  // The latch has given way: decide everything at once, then only play it back.
  void OpenReward63(){
@@ -242,13 +242,13 @@ public partial class PeelStudio {
   }
  }
  float R63=>UnityEngine.Random.value;
- void Spill63(V at,float wide){
+ void Spill63(V at,float wide,int way=0){
   int id=-1;for(int k=0;k<coin63.Length;k++)if(!coin63[k].t.gameObject.activeSelf){id=k;break;}
   if(id<0)return;
   ref Coin63 c=ref coin63[id];
   c.pos=at+P((R63-.5f)*wide,(R63-.3f)*.2f,-.15f-.2f*R63);
-  float vy=1.3f+2.9f*R63,g=9.4f,fly=(vy+Sqrt(vy*vy+2*g*Max(.1f,c.pos.y-TrayY)))/g;
-  float tx=Clamp(at.x*.8f+(R63-.5f)*2.7f,-TrayX+.12f,TrayX-.12f),tz=Lerp(TrayFront+.12f,TrayBack-.12f,R63);
+  bool low=way>0&&R63<(way==2?.5f:.34f);float vy=low?1.1f+1.4f*R63:way==1?2.8f+3.4f*R63:way==2?2.2f+3f*R63:way==3?2.2f+2.8f*R63:1.3f+2.9f*R63,g=9.4f,fly=(vy+Sqrt(vy*vy+2*g*Max(.1f,c.pos.y-TrayY)))/g;
+  float tx=Clamp(at.x*.8f+(R63-.5f)*(low?3.3f:2.7f),-TrayX+.12f,TrayX-.12f),tz=Lerp(TrayFront+.12f,TrayBack-.12f,R63);
   c.vel=P((tx-c.pos.x)/fly,vy,(tz-c.pos.z)/fly);c.spin=P(R63*1400-700,R63*300,R63*1400-700);
   c.still=false;c.hops=0;c.go=-1;c.rest=0;c.t.localEulerAngles=P(R63*360,R63*360,R63*360);c.t.localScale=V.one;c.t.gameObject.SetActive(true);coins63++;
  }
@@ -260,6 +260,7 @@ public partial class PeelStudio {
  }
  IEnumerator Later63(float t,int k){if(proof)yield break;yield return new WaitForSeconds(t);Pitch63(chimes[k],.2f,1);}
  void CoinTick63(float dt){
+  Tray63(dt);if(d.motion63>0&&prize>=0)Pour63(dt);
   if(sweep63>=0){
    float before=sweep63;sweep63+=dt;
    if(sweep63>=.86f){sweep63=-1;unswept63=0;System.Array.Clear(level63,0,level63.Length);foreach(var c in coin63)c.t.gameObject.SetActive(false);coins63=0;Pitch63(bell,.32f,1.2f);return;}
@@ -284,16 +285,17 @@ public partial class PeelStudio {
    if(c.pos.y<floor&&c.vel.y<0){
     c.pos.y=floor;
     if(c.hops++<2&&c.vel.y<-1){c.vel=P(c.vel.x*.5f,-c.vel.y*.34f,c.vel.z*.5f);c.spin*=.6f;}
-    else{c.still=true;level63[a,b]+=.019f;c.t.localEulerAngles=P((R63-.5f)*22,R63*360,(R63-.5f)*22);}
+    else{c.still=true;c.ca=a;c.cb=b;level63[a,b]+=.019f;c.t.localEulerAngles=P((R63-.5f)*22,R63*360,(R63-.5f)*22);}
    }
    c.t.localPosition=c.pos;
   }
  }
- void Throw63(Transform from,bool lidPart,int color){
+ void Throw63(Transform from,bool lidPart,int color,V? go=null,V? turn=null){
   int i=half63++%24;ref Half63 h=ref (lidPart?ref top63[i]:ref low63[i]);
   h.t.position=from.position;h.t.rotation=from.rotation;h.size=Max(.05f,from.lossyScale.x);h.t.localScale=V.one*h.size;h.age=0;h.life=.8f;
   float side=from.position.x+(lidPart?.2f:-.2f)>0?1:-1;
   h.vel=P(side*(1.5f+1.5f*R63),lidPart?3.6f+R63:1.4f+R63,-.4f+1.6f*R63);h.spin=P(300*(R63-.5f),200*(R63-.5f),-side*(260+260*R63));
+  if(go!=null)h.vel=go.Value;if(turn!=null)h.spin=turn.Value;
   if(!lidPart)h.dye.sharedMaterial=Paint(colors[color],.89f);
   h.t.gameObject.SetActive(true);
  }
@@ -307,7 +309,7 @@ public partial class PeelStudio {
  void Clear63(){
   sweep63=leave63=-1;unswept63=coins63=sinceSweep63=0;hold63=0;memory63=-1;System.Array.Clear(level63,0,level63.Length);
   foreach(var c in coin63)c.t.gameObject.SetActive(false);foreach(var h in top63)h.t.gameObject.SetActive(false);foreach(var h in low63)h.t.gameObject.SetActive(false);
-  foreach(var t in item63)t.gameObject.SetActive(false);
+  foreach(var t in item63)t.gameObject.SetActive(false);foreach(var g in glow63)g.gameObject.SetActive(false);
   tray63.gameObject.SetActive(false);
  }
  // Letting go gives back everything up to the last catch, so holding on means something.
@@ -328,28 +330,35 @@ public partial class PeelStudio {
    if(leave63>.5f&&sweep63<0&&coins63==0&&unswept63==0){leave63=-1;Leave();return;}
    Eye63();return;
   }
-  if(prize<0){Spring63(dt,real);Advance(dt);if(real&&enter63>.06f)InputStep(dt);DeskPose();return;}
+  if(real&&prize<0&&leave63<0)for(int k=0;k<4;k++)if(Input.GetKeyDown(KeyCode.Alpha1+k)){int m=k==3?0:k+1;if(m!=d.motion63){d.motion63=m;dirty=true;Tell("開け方："+motionName63[m]);EnterDesk();return;}}
+  if(prize<0){Spring63(dt,real);Advance(dt);if(real&&enter63>.06f)Input63(dt);DeskPose();return;}
   wait63+=dt;clink=0;
   if(hold63>0){hold63-=dt;if(hold63<=0)age=Unlatch;}else Advance(dt);
   DeskPose();
   int order=0;
-  for(int i=memory63>=0?1:0;i<laidOut;i++,order++)if(!popped63[i]&&Side63>=at63[i])Pop63(i,order);
-  if(memory63>=0&&!popped63[0]&&Side63>=at63[0])Pop63(0,order);
+  for(int i=memory63>=0?1:0;i<laidOut;i++,order++)if(!popped63[i]&&Side63>=at63[i]){if(d.motion63>0)Burst63(i,order);else Pop63(i,order);}
+  if(memory63>=0&&!popped63[0]&&Side63>=at63[0]){if(d.motion63>0)Burst63(0,order);else Pop63(0,order);}
   if(real&&memory63>=0&&Side63>at63[0]+.8f&&(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space)))end63=Min(end63,wait63);
   if(wait63<end63)return;
+  if(d.motion63>0){
+   for(int i=0;i<laidOut;i++){float side=Abs(Seat63(i).x)>.1f?Sign(Seat63(i).x):R63>.5f?1:-1;Throw63(i==0?baseShell:cups[i-1].bottom,false,openingColors[Min(i,take-1)],P(side*(5.4f+1.4f*R63),1.8f+R63,3.6f),P(0,0,-side*(420+200*R63)));}
+  }else{
   Throw63(lid,true,0);Throw63(baseShell,false,openingColors[0]);
   for(int i=1;i<laidOut;i++){Throw63(cups[i-1].top,true,0);Throw63(cups[i-1].bottom,false,openingColors[Min(i,take-1)]);}
+  }
   foreach(var t in item63)t.gameObject.SetActive(false);
   Stow();memory63=-1;found="";
   if(d.bag.Count>0){
    if(sinceSweep63>=6||coins63>230)StartSweep63();
    EnterDesk();return;
   }
-  leave63=0;stage.gameObject.SetActive(false);foreach(var c in cups)if(c!=null)c.pivot.gameObject.SetActive(false);
+  leave63=0;stage.gameObject.SetActive(false);foreach(var g in glow63)g.gameObject.SetActive(false);foreach(var g in under63)g.gameObject.SetActive(false);foreach(var c in cups)if(c!=null)c.pivot.gameObject.SetActive(false);
   Save();
  }
  // Called at the end of every desk pose: lift the scene off the tray and add the push of the burst.
  void Frame63(){
+  if(d.motion63>0){Motion63();return;}
+  lid.gameObject.SetActive(true);foreach(var g in glow63)g.gameObject.SetActive(false);foreach(var g in under63)g.gameObject.SetActive(false);
   if(!tray63.gameObject.activeSelf)tray63.gameObject.SetActive(true);
   float grow=Smooth(enter63/.15f),fill=state==Step.Reveal&&prize<0?1+.035f*Clamp01(age/Unlatch):1;
   float k=.78f*grow*fill;V up=P(0,.37f,0);
@@ -409,9 +418,9 @@ public partial class PeelStudio {
  }
  void DeskHud63(){
   if(prize<0&&leave63<0){
-   string s=state==Step.Turn?"左右に回して、黄色い端を探す":state==Step.Peel?"横に引いて、テープを剥がす":dragging||age>0&&state==Step.Reveal?"そのまま上へ！　離すと少し戻る":"上に引いて開ける";
+   string s=state==Step.Turn?"左右に回して、黄色い端を探す":state==Step.Peel?"横に引いて、テープを剥がす":d.motion63==2?"押したまま、ぎゅっとにぎる":d.motion63==3?"押したまま、左右にひねる":dragging||age>0&&state==Step.Reveal?"そのまま上へ！　離すと少し戻る":"上に引いて開ける";
    PatchAt(ticketBlue,new Rect(W/2-215,14,430,50));Txt(s,W/2-210,17,420,42,20,Paper);
-   if(d.opens63<6)Txt("Space を押し続けても開きます　／　Esc 台を離れる",W/2-260,H-42,520,28,14,Paper);
+   if(d.opens63<6)Txt("Space を押し続けても開きます　／　1〜4 開け方を変える　／　Esc 台を離れる",W/2-260,H-42,520,28,14,Paper);
   }
   if(memory63<0||prize<0||Side63<at63[0]+.22f)return;
   int id=memory63,e=Entry63(id);float a=Clamp01((Side63-at63[0]-.22f)/.25f);bool core=id%6==0;
@@ -473,6 +482,9 @@ public partial class PeelStudio {
 
  // ---------------------------------------------------------------- the check: play both floors by itself
  IEnumerator Play63(){
+  if(Arg63("-reel")){yield return Reel63();yield break;}
+  if(Arg63("-mock63")){yield return Mock63();yield break;}
+  for(int m=0;m<4;m++)if(Arg63("-motion"+m))d.motion63=m;
   yield return null;var end=new WaitForEndOfFrame();yield return end;
   float clock=0,deskTime=0,walk=0;int frames=0,trips=0,snaps=0;string dir=Path.Combine(Folder,"Trial63");Directory.CreateDirectory(dir);
   void Shot(string n){Capture();File.WriteAllBytes(Path.Combine(dir,n+".jpg"),capture.EncodeToJPG(90));snaps++;}
@@ -542,7 +554,7 @@ public partial class PeelStudio {
   var done=d;noticeTime63=0;File.WriteAllText(saveFile,"{broken");File.WriteAllText(saveFile+".bak","{broken");if(File.Exists(saveFile+".tmp"))File.Delete(saveFile+".tmp");
   d=Fresh();Load63(saveFile);Check(d.done==Skip63&&noticeTime63>0,"nothing readable: a fresh start that says so");
   // the hand: letting go returns to the last catch, Space opens by itself
-  BuildPile();for(int i=0;i<3;i++)d.bag.Add(i);d.opens63=5;EnterDesk();
+  BuildPile();int kind=d.motion63=1;for(int i=0;i<3;i++)d.bag.Add(i);d.opens63=5;EnterDesk();
   for(int i=0;i<200&&state==Step.Peel;i++)DeskInput52(1f/60,i==0,true,false,200+i*14,300,false);
   Check(state==Step.Open,"the tape comes off sideways");float y=300;
   for(int i=0;i<400&&age<.95f;i++){y+=3;DeskInput52(1f/60,false,true,false,900,y,false);}
@@ -551,7 +563,15 @@ public partial class PeelStudio {
   Check(Abs(age-CatchPoint)<.01f&&prize<0,"let go: back to the catch, not to the start");
   DeskInput52(1f/60,true,true,false,900,300,false);DeskInput52(1f/60,false,false,true,900,300,false);
   for(int i=0;i<400&&prize<0;i++){DeskInput52(1f/60,false,false,false,900,300,true);Advance(1f/60);}
-  Check(prize>=0&&d.bag.Count==2,"Space opens it");for(int i=0;i<900&&prize>=0;i++)Desk63(1f/60,false);Leave();
+  Check(prize>=0&&d.bag.Count==2,"Space opens it");for(int i=0;i<900&&prize>=0;i++)Desk63(1f/60,false);
+  for(int m=2;m<4;m++){
+   d.motion63=m;EnterDesk();Check(state==Step.Reveal&&age==0&&prize<0,motionName63[m]+": ready without the tape");
+   for(int i=0;i<600&&age<.9f;i++)Hand63(1f/60,true,.004f,false);Check(age>=.9f&&prize<0,motionName63[m]+": the hand moves it");
+   for(int i=0;i<90;i++){Hand63(1f/60,false,0,false);Desk63(1f/60,false);}Check(Abs(age-CatchPoint)<.01f,motionName63[m]+": let go, back to the catch");
+   int had=d.bag.Count;for(int i=0;i<900&&prize<0;i++){Hand63(1f/60,true,.004f,false);Desk63(1f/60,false);}Check(prize>=0&&d.bag.Count==had-1,motionName63[m]+": opens by hand");
+   for(int i=0;i<900&&prize>=0;i++)Desk63(1f/60,false);if(AtDesk&&d.bag.Count==0)for(int i=0;i<200&&AtDesk;i++)Desk63(1f/60,false);
+  }
+  d.motion63=1;if(!AtDesk){d.bag.Add(1);EnterDesk();}Leave();d.bag.Clear();
   Check(!AtDesk&&d.pending==0&&!tray63.gameObject.activeSelf,"leaving half way keeps the shells");d=done;
   for(int i=0;i<4;i++)d.bag.Add(i);BuildPile();EnterDesk();tray63.gameObject.SetActive(true);for(int i=0;i<380;i++)Spill63(V.zero,1);
   Application.targetFrameRate=-1;float worst=0,sum=0;for(int i=0;i<200;i++){CoinTick63(1f/60);DeskPose();yield return null;if(i>40){sum+=Time.unscaledDeltaTime;worst=Max(worst,Time.unscaledDeltaTime);}}
