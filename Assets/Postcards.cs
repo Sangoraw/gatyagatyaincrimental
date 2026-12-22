@@ -1,0 +1,81 @@
+using UnityEngine;
+using static UnityEngine.Mathf;
+public partial class PeelStudio {
+ readonly RenderTexture[] snapshots=new RenderTexture[4];
+ const int FinalTicket=6,FinalNote=7;
+ int letter=-1;
+ readonly string[][] messages={
+  new[]{"八月三十一日　取り壊しの前日","妻が亡くなって、家を片づけていたら、","財布の小銭入れから観覧車の半券が出てきた。","裏には、春子の字で「十時に、いつもの席」。","","明日、八花百貨店は取り壊される。","頼まれたのは、売り場を埋めたガチャの片づけ。","ひとつずつ開けて、中身と殻を分けるだけだ。"},
+  new[]{"八月三十一日　午前十時","赤いかごが下りてくる。隣の席には麦わら帽子。","帽子の下に、小さく畳んだ手紙があった。","","『もし私が先に来てても、探さないでね。","  あなた、すぐ迷子になるから。","  今度はあの子を乗せてあげて。　春子』",""},
+  new[]{"九月一日　町の写真館","孫が僕の袖を引いた。「ばあば、どっち？」","「帽子の子。隣で泣いてるのが、じいじ」","","町のみんなの写真でいっぱいの店先に、ガチャが一台。","帰りぎわ、僕は孫の目の高さまでしゃがんだ。","「ねえ、これ、一緒に回さない？」","来年の八月三十一日も、十時に、ここで。"},
+  new[]{"一階　伝言板の裏書き","迷子を預かると、いつもこの時計を指さした。","ここで待っていれば、きっと会えるから、と。","","今日、板を裏返したら小さな鉛筆の字があった。","「まいごのおじさんへ。あのとき、ありがとう」","","僕はこの仕事が、ほんとうに好きだった。"},
+  new[]{"三階　写真に写らなかった人","写真を撮ったのは、隣の帽子売り場の青年だった。","翌週、焼き増しした写真を取りに行くと、","靴売り場のレジの横にも一枚、飾ってあった。","","「七歩も歩いた子ですよ」と青年は、","僕らの娘のことを、来る人みんなに話していた。",""},
+  new[]{"七階　もう一本の旗","閉店の日、料理長が僕らに旗を二本くれた。","夕飯のあと、春子はその日の旗を弁当箱にしまった。","","台所の戸棚を開けたら、輪ゴムで束ねた旗の中に","見覚えのない国がひとつ。","","黄色い紙に、娘が描いた家族三人の顔。"},
+  new[]{"正面玄関　開店一分前","「ねえ、これ、一緒に回さない？」","迷子の僕に、春子が初めてかけてくれた言葉だ。","あのときのガチャは、小さな赤い観覧車だった。","","妻の財布の半券と、僕の引き出しの半券。","折り目を伸ばして合わせると、裏に春子の字。","「忘れ物係さんへ」"},
+  new[]{"春子の字","『同じのが出ても、日付は違うでしょ。","　だから私、ひとつも捨てられなかったの。","　閉店の日、みんなにもひとつずつお願いしたよ。","　いつか、ここを片づける人のために。』","","あれは、町のみんなが僕に残してくれた、","一万個のタイムカプセルだった。"}
+ };
+ void FamilyPrints(){
+  var src=Resources.Load<Texture2D>("Family32");
+  var target=RenderTexture.active;
+  for(int i=0;i<4;i++){
+   snapshots[i]=new RenderTexture(612,612,0);
+   Graphics.Blit(src,snapshots[i],new Vector2(.49f,.49f),new Vector2(i%2*.5f+.005f,(1-i/2)*.5f+.005f));
+  }
+  RenderTexture.active=target;
+ }
+ int NearbyLetter(){
+  if(AtDesk||menu!=Page.None||album||paused||riding||opening!=0)return -1;
+  if(d.rooftop)return (tour?previewDay:d.finish)?1:0;
+  if(d.floor==0&&Abs(eye.x+12)<5.8f&&eye.z>20)return 3;
+  if(eye.x>18&&d.floor==2)return 4;
+  if(eye.x>18&&d.floor==6)return 5;
+  return -1;
+ }
+ void TurnLetter(int id){
+  letter=id;
+  if(id>=0)Play(id==2?grandChime:tears[4],.42f);
+ }
+ void NextLetter(){
+  if(letter==FinalTicket){TurnLetter(FinalNote);return;}
+  if(letter==FinalNote){
+   TurnLetter(-1);
+   if(!tour){
+    d.finish=true;d.visited=0;Discover(false);dirty=true;
+    Show(Page.Clear);BeginDay();Save();
+   }
+   return;
+  }
+  TurnLetter(letter==1?2:-1);
+ }
+ bool LetterInput(){
+  if(letter>=0){
+   if(Input.GetKeyDown(KeyCode.Escape))TurnLetter(-1);
+   else if(Input.GetKeyDown(KeyCode.T)||Input.GetKeyDown(KeyCode.Space)||Input.GetMouseButtonDown(0))NextLetter();
+   return true;
+  }
+  if(!Input.GetKeyDown(KeyCode.T))return false;
+  int id=NearbyLetter();if(id<0)return false;
+  TurnLetter(id);return true;
+ }
+ void LetterHUD(){
+  if(letter<0){
+   int id=NearbyLetter();if(id<0||clean)return;
+   float y=d.rooftop?H-136:H-176;
+   Pad(W/2-151,y,302,37,"432A21",.9f,4);
+   Txt("T　"+(id==0?"ポケットの半券を見る":id==1?"帽子の下の手紙を読む":id==3?"町の伝言板を読む":"売り場の写真を見る"),W/2-151,y,302,37,17,Sun);
+   return;
+  }
+  float x=W/2-541,y0=H/2-244;
+  Pad(0,0,W,H,"18100A",.68f);
+  Pad(x,y0,1082,488,"F7EBCD",1,6);
+  Pad(x+25,y0+26,432,436,"FFFDF4");
+  if(letter==FinalTicket){
+   PrintAt(prints[7],new Rect(x+38,y0+127,406,203));
+   Txt("十時に、いつもの席",x+26,y0+342,430,45,21,"673E29");
+  }else PrintAt(snapshots[letter==FinalNote?0:letter==0?1:letter==1?0:letter==4?2:letter==3?1:3],new Rect(x+38,y0+38,406,406));
+  var msg=messages[letter];
+  Txt(msg[0],x+488,y0+28,575,60,27,"843428",true);
+  for(int i=1;i<8;i++)Txt(msg[i],x+488,y0+70+40*i,580,38,19,"412D22",true);
+  Txt(letter==FinalTicket?"T　裏を読む":letter==FinalNote?"T　扉を開ける":letter==1?"T　翌日へ":"T　しまう",x+786,y0+407,269,53,18,"8A3827");
+ }
+}
