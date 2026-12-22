@@ -428,7 +428,7 @@ public partial class PeelStudio {
  void Gain63Draw(){
   if(gainAge63>1.5f||gain63<1)return;float a=gainAge63,pop=1+.42f*Exp(-a*13)*Cos(a*34),out63=Clamp01((a-1.15f)/.35f);
   int size=RoundToInt(Min(78,38+5*gainPops63+3.2f*Log(1+gain63,2))*pop*(1-.3f*out63));if(size<8||out63>=1)return;
-  float x=W*.5f,y=H*.255f-14*Smooth(a*3)-30*out63;InkLabel("＋"+RoundToInt(gain63).ToString("N0"),x-400,y-60,800,120,size,"3A1610",0);InkLabel("＋"+RoundToInt(gain63).ToString("N0"),x-403,y-65,800,120,size,gainPops63>=3?"FFE45A":"FFF3C4",0);
+  float x=W*.5f,y=H*.255f-14*Smooth(a*3)-30*out63;string say="＋"+RoundToInt(gain63).ToString("N0");Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
   if(gainPops63>1)InkLabel(gainPops63+" 個",x+size*(1.1f+.36f*RoundToInt(gain63).ToString("N0").Length),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){

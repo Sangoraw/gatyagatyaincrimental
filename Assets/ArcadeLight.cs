@@ -27,7 +27,7 @@ public partial class PeelStudio {
   Shader.SetGlobalMatrix("_FloorVP",mirrorCam.projectionMatrix*mirrorCam.worldToCameraMatrix);
   mirrorCam.Render();
  }
- void LateUpdate(){if(!proof&&handCart)Carry(0);if(!proof&&townTracks[0])ListenToTown(Time.unscaledDeltaTime);if(!proof&&roomCam.enabled&&(menu==Page.None||menu==Page.Bingo))ReflectFloor();}
+ void LateUpdate(){Finish63.Mark("late");if(!proof&&handCart)Carry(0);if(!proof&&townTracks[0])ListenToTown(Time.unscaledDeltaTime);if(!proof&&roomCam.enabled&&(menu==Page.None||menu==Page.Bingo))ReflectFloor();}
  void OnDestroy(){foreach(var image in snapshots)if(image)image.Release();if(sunMap)sunMap.Release();foreach(var photo in prints)if(photo)photo.Release();if(reflection)reflection.Release();if(backdrop)backdrop.Release();}
  void SetSurfaces(){
   Shader.SetGlobalTexture("_ArcadeRoom",Resources.Load<Texture2D>("Room"));

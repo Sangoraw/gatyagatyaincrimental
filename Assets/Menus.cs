@@ -105,9 +105,11 @@ public partial class PeelStudio {
   Txt("カゴ    "+ShownBag+" / "+BagMax+(ShownBatch>1?"     "+(AtDesk&&!Shell?laidOut+"個開封":"最大 ×"+ShownBatch):""),34,H-93,218,31,17,Paper,true);
   DrawBasket();
  }
- void OnGUI(){
+ bool inked63;   // the big letters are cut out once while nothing is happening
+ void OnGUI(){if(Finish63.probe)Finish63.Mark("gui "+Event.current.type);
   if(!font||d==null||!cam||proof)return;
   float k=Min(Screen.width/1280f,Screen.height/720f)*Ui63;GUI.matrix=Matrix4x4.Scale(V.one*k);W=Screen.width/k;H=Screen.height/k;
+  if(trial&&!inked63&&Event.current.type==EventType.Repaint&&Time.frameCount>4){inked63=true;Swell63("大 当 た り",W/2,-300,54,54,"FFFFFF");Swell63("＋0123456789,",W/2,-300,68,68,"FFFFFF");}
   DrawUI();
  }
  void DrawUI(){

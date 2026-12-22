@@ -568,7 +568,14 @@ public partial class PeelStudio : MonoBehaviour {
  void Label(string msg,Rect rect,int size,string color,TextAnchor align=TextAnchor.MiddleCenter){
   msg=Say63(msg);
   if(filmingUI){FilmText(msg,rect,size,color,align);return;}
-  GUIStyle style=new GUIStyle(GUI.skin.label);style.font=FaceFor(size);style.fontSize=size;style.fontStyle=FontStyle.Normal;style.padding=new RectOffset();style.wordWrap=false;style.alignment=align;style.normal.textColor=C(color);var old=GUI.matrix;if(slant!=0)GUIUtility.RotateAroundPivot(slant,rect.center);GUI.Label(rect,msg,style);GUI.matrix=old;
+  var plain=GUI.matrix;if(swell63!=1)GUI.matrix=plain*Matrix4x4.Translate(rect.center)*Matrix4x4.Scale(new V(swell63,swell63,1))*Matrix4x4.Translate(-rect.center);
+  LabelAt63(msg,rect,size,color,align);if(swell63!=1)GUI.matrix=plain;
+ }
+ // letters that grow and shrink are drawn at one size and stretched: a new size each frame would rebuild the whole letter sheet
+ float swell63=1;GUIStyle style63;
+ void Swell63(string s,float cx,float cy,float size,int drawn,string color){swell63=size/drawn;Txt(s,cx-500,cy-60,1000,120,drawn,color);swell63=1;}
+ void LabelAt63(string msg,Rect rect,int size,string color,TextAnchor align){
+  GUIStyle style=style63??=new GUIStyle(GUI.skin.label);style.font=FaceFor(size);style.fontSize=size;style.fontStyle=FontStyle.Normal;style.padding=new RectOffset();style.wordWrap=false;style.alignment=align;style.normal.textColor=C(color);var old=GUI.matrix;if(slant!=0)GUIUtility.RotateAroundPivot(slant,rect.center);GUI.Label(rect,msg,style);GUI.matrix=old;
  }
  bool movie;float stamp;float[] mix;
  void Mix(AudioClip clip,float volume,float at){

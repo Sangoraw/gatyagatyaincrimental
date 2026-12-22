@@ -252,7 +252,7 @@ public partial class PeelStudio {
   int last=FloorToInt(rollTime*15);rollTime=Max(0,rollTime-dt);
   if(rollTime<=0)Play(bell,.62f);else if(FloorToInt(rollTime*15)!=last)Play(tap,.23f);
  }
- void Update(){
+ void Update(){Finish63.Mark("update");
   if(proof)return;
   float dt=Min(.06f,Time.deltaTime);Update63(dt);
   if(MachinesActive){

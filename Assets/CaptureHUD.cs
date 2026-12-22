@@ -34,7 +34,7 @@ public partial class PeelStudio {
   var m=words[wordNum++];m.gameObject.SetActive(true);
   m.transform.localPosition=P((align==TextAnchor.MiddleLeft?r.x+3:r.center.x)-W*.5f,H*.5f-r.center.y,20-order++*.05f);
   m.font=FaceFor(size);m.GetComponent<MeshRenderer>().sharedMaterial=m.font.material;
-  m.transform.localRotation=Q.Euler(0,0,-slant);m.characterSize=10;m.fontSize=size;m.fontStyle=FontStyle.Normal;m.anchor=align;m.text=msg;m.color=C(color);
+  m.transform.localRotation=Q.Euler(0,0,-slant);m.transform.localScale=V.one*swell63;m.characterSize=10;m.fontSize=size;m.fontStyle=FontStyle.Normal;m.anchor=align;m.text=msg;m.color=C(color);
  }
  void FrameHUD(){
   if(!overlay){

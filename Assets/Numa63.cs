@@ -120,14 +120,17 @@ public partial class PeelStudio {
   float j=Sin(i*12.9f)*.05f;return P((k-(row%2==0?7.5f:7))*.555f+j,1.42f+row*.40f,-.78f+.34f*((i*7%5)/4f-.5f)*2);
  }
  void Swamp63(int count){
-  count=Clamp(count,0,SwampMax);if(swampShown==count)return;swampShown=count;
+  // every ball is made once; how many are there is only how much of the mesh is drawn
+  count=Clamp(count,0,SwampMax);if(swampShown==count)return;swampShown=count;int shown=count;
+  if(swampMesh.vertexCount==0){count=SwampMax;
   int n=lv.Length;var vs=new V[count*n];var ns=new V[count*n];var us=new Vector2[count*n];var cs=new Color32[count*n];var ts=new int[count*lt.Length];
   for(int i=0;i<count;i++){
    V at=SwampSeat(i);Q q=Q.Euler(i*47%360,i*91%360,i*29%360);Color c=swatch[(i*5+i/7)%6];c.a=.58f+.34f*Clamp01(i/60f);Color32 ink=c;
    for(int j=0;j<n;j++){int m=i*n+j;vs[m]=at+q*(lv[j]*BallR);ns[m]=q*ln[j];us[m]=lu[j];cs[m]=ink;}
    for(int j=0;j<lt.Length;j++)ts[i*lt.Length+j]=lt[j]+i*n;
   }
-  swampMesh.Clear();swampMesh.vertices=vs;swampMesh.normals=ns;swampMesh.uv=us;swampMesh.uv2=new Vector2[vs.Length];swampMesh.colors32=cs;swampMesh.triangles=ts;swampMesh.RecalculateBounds();
+  swampMesh.Clear();swampMesh.vertices=vs;swampMesh.normals=ns;swampMesh.uv=us;swampMesh.uv2=new Vector2[vs.Length];swampMesh.colors32=cs;swampMesh.triangles=ts;swampMesh.RecalculateBounds();swampMesh.UploadMeshData(false);}
+  swampMesh.SetSubMesh(0,new UnityEngine.Rendering.SubMeshDescriptor(0,shown*lt.Length),UnityEngine.Rendering.MeshUpdateFlags.DontRecalculateBounds|UnityEngine.Rendering.MeshUpdateFlags.DontValidateIndices);
  }
 
  // ---- play

@@ -243,8 +243,8 @@ public partial class PeelStudio {
   float show=Clamp01((j-1.0f)*5)*(1-Clamp01((j-7.4f)/.5f));if(show<=0)return;
   float size=WatchBig63||d.rooftop?1:.72f,pop=size*(1+.35f*Exp(-(j-1)*7)*Cos((j-1)*16)),w=760*pop,h=188*pop,x=W/2-w/2,y=(size<1?H*.17f:H*.24f+50)-h/2;
   Pad(x-7,y-7,w+14,h+14,"FFD54A",show,30);Pad(x,y,w,h,"A3160F",show,26);if(show<.6f)return;
-  Txt("大 当 た り",x,y+8*pop,w,74*pop,Max(8,RoundToInt(54*pop)),"FFE98A");
-  Txt("＋"+jackpotShown63.ToString("N0"),x,y+80*pop,w,92*pop,Max(8,RoundToInt((j<5.6f?62+3*Sin(j*40)*(d.calm63?0:1):72)*pop)),"FFFFFF");
+  Swell63("大 当 た り",W/2,y+45*pop,54*pop,54,"FFE98A");
+  Swell63("＋"+jackpotShown63.ToString("N0"),W/2,y+126*pop,(j<5.6f?62+3*Sin(j*40)*(d.calm63?0:1):74)*pop,68,"FFFFFF");
  }
  void Reach63Band(float x,float y,float w,float scale){
   if(callAge63>1.7f||jackpot63>=0)return;float t=callAge63,a=Clamp01(t*8)*(1-Clamp01((t-1.35f)/.35f)),slide=(1-Smooth(t/.18f))*w*.5f;

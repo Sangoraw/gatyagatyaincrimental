@@ -29,11 +29,12 @@ public partial class PeelStudio {
   d.up63[0]=9;RoofVisit(false);titleClock=news=0;BuildPile();d.returns63=5;d.pot63=34;d.potCoin63=1840;lean63=Tilt63;yield return end;
   void Stand(V at,V to){eye=at;Face(to);WalkCamera();}
   if(Arg63("-numa4")){
+   Font.textureRebuilt+=f=>Debug.Log("NUMA sheet "+f.name+" "+f.material.mainTexture.width+"x"+f.material.mainTexture.height+" at jackpot "+jackpot63.ToString("0.00"));
    var shots=new[]{"shop, set in view","shop, looking away","whole screen","desk with the little picture","jackpot in the shop"};string all="";
    for(int k=0;k<5;k++){
     menu=Page.None;View();Stand(k==1?P(-3f,1.64f,2.5f):HutAt+P(-.5f,1.64f,-4f),k==1?P(-3,1.6f,8):HutAt+P(0,1.5f,0));if(k==2)Show(Page.Bingo);if(k==3){for(int i=0;i<4;i++)d.bag.Add(i);d.opens63=9;EnterDesk();}if(k==4){if(AtDesk)Leave();d.bag.Clear();Stand(HutAt+P(-.5f,1.64f,-4f),HutAt+P(0,1.5f,0));StartJackpot63();}
     d.stored=30;Send63(30);if(k==3){reach63=2;sinceEnd63=0;}proof=false;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;float sum=0,worst=0;int n=0;
-    for(int i=0;i<260;i++){yield return null;if(i>40){sum+=Time.unscaledDeltaTime;worst=Max(worst,Time.unscaledDeltaTime);n++;}}proof=true;all+=" | "+shots[k]+" "+(n/sum).ToString("0")+" fps, slowest "+(worst*1000).ToString("0.0")+" ms";
+    for(int i=0;i<(k==4?900:260);i++){Finish63.probe=k==4;yield return null;string seen=Finish63.marks;Finish63.marks="";Finish63.Mark("after update");if(i>40){sum+=Time.unscaledDeltaTime;worst=Max(worst,Time.unscaledDeltaTime);n++;if(Time.unscaledDeltaTime>.016f)Debug.Log(seen+"\nNUMA slow "+shots[k]+" frame "+i+" "+(Time.unscaledDeltaTime*1000).ToString("0")+" ms at jackpot "+jackpot63.ToString("0.00")+" gc "+System.GC.CollectionCount(0));}}proof=true;all+=" | "+shots[k]+" "+(n/sum).ToString("0")+" fps, slowest "+(worst*1000).ToString("0.0")+" ms";
    }
    Debug.Log("NUMA speed"+all);
   }
