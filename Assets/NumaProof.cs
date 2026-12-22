@@ -73,7 +73,7 @@ public partial class PeelStudio {
    for(int i=0;i<3;i++)d.bag.Add(i);d.opens63=9;d.pot63=48;d.potCoin63=3000;EnterDesk();
    for(int g=0;g<9000&&reach63<2;g++){foreach(var b in rolls63)if(b.phase<3)b.slot=1;if(d.queue63==0){d.stored=8;Send63(8);}NumaStep(1f/30);}for(int i=0;i<60;i++){NumaStep(1f/30);Desk63(1f/30,false);pipOpen63=1;}Shot("j-desk");
    StartJackpot63();for(int i=0;i<4;i++){for(int k=0;k<26;k++){NumaStep(1f/30);Desk63(1f/30,false);}pipOpen63=1;Shot("j-deskwin"+i);}Leave();while(jackpot63>=0)NumaStep(.05f);
-   RoofVisit(true);d.pot63=60;Stand(P(6.2f,7.64f,10),P(9.5f,14,25));for(int i=0;i<40;i++)NumaStep(1f/30);Shot("k-roof");Stand(P(8.4f,7.64f,18.6f),P(9.6f,12f,25));NumaStep(.03f);Shot("k-roofnear");
+   RoofVisit(true);d.pot63=60;Stand(P(6.2f,7.64f,10),P(9.5f,14,25));for(int i=0;i<40;i++)NumaStep(1f/30);Shot("k-roof");Stand(P(8.4f,7.64f,18.6f),P(9.6f,12f,25));NumaStep(.03f);Shot("k-roofnear");Stand(P(9.2f,7.64f,16.4f),P(9.6f,14f,25));StartJackpot63();for(int i=0;i<4;i++){for(int k=0;k<34;k++)NumaStep(1f/30);Shot("l-roofwin"+i);}
   }
   Debug.Log("NUMA COMPLETE");Application.Quit(0);
  }

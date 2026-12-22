@@ -61,7 +61,7 @@ public partial class PeelStudio {
   for(int i=0;i<floor63.Length;i++){var t=Group(world,"Floor coin");Form(t,drum,rim,V.zero,P(.23f,.0145f,.23f));Form(t,drum,gold2,V.zero,P(.176f,.017f,.176f));t.gameObject.SetActive(false);floor63[i].t=t;}
   for(int i=0;i<roofCoin63.Length;i++){var t=Group(roofRoot,"Roof coin");Form(t,drum,rim,V.zero,P(.55f,.04f,.55f));Form(t,drum,gold2,V.zero,P(.42f,.045f,.42f));foreach(var q in t.GetComponentsInChildren<Transform>(true))q.gameObject.layer=11;t.gameObject.SetActive(false);roofCoin63[i].t=t;}
   for(int i=0;i<lift63.Length;i++){var t=Form(world,ballMesh63[i%6],ballPaint63,V.zero,V.one*.155f);t.gameObject.SetActive(false);lift63[i].t=t;lift63[i].u=-1;}
-  foreach(string s in new[]{"jackpot","flood","suck","reach2","reach3","miss","coins","nail","launch","pocket","pass","swallow","ding","open","spill","roll","wake"}){var c=Clip63(s);if(c)c.LoadAudioData();}
+  foreach(string s in new[]{"jackpot","flood","suck","reach2","reach3","miss","coins","nail","launch","pocket","pass","swallow","ding","open","spill","roll","wake","heal","gold"}){var c=Clip63(s);if(c)c.LoadAudioData();}
   // the boards these replace
   world.Find("八花 スマートボール").gameObject.SetActive(false);big59.gameObject.SetActive(false);
  }
@@ -197,7 +197,7 @@ public partial class PeelStudio {
   if(jackpot63>.95f&&jackpot63<6.0f){
    float k=1-Clamp01((jackpot63-4.4f)/1.6f);
    if(!d.rooftop&&!AtDesk)Gush63(dt,112*k+4,.8f+.5f*k);
-   if(AtDesk&&menu==Page.None){coinRain63+=dt*62*k;while(coinRain63>1){coinRain63--;Spill63(P((R63-.5f)*2.4f,2.1f,-.2f+.6f*R63),1.4f,3);}}
+   if(AtDesk&&menu==Page.None){coinRain63+=dt*105*k;while(coinRain63>1){coinRain63--;Spill63(P((R63-.5f)*2.4f,2.1f,-.2f+.6f*R63),1.4f,3);}}
    jackpotShown63=RoundToInt(jackpotPay63*Smooth((jackpot63-.95f)/4.6f));
    int step=(int)((jackpot63-.95f)*13);if(step!=(int)((was-.95f)*13)&&jackpot63<5.4f)Voice63("ding",.22f,1+.011f*step);
   }
@@ -216,7 +216,7 @@ public partial class PeelStudio {
  void Hear63Note(AudioClip c,float volume,float pitch){if(!c)return;if(!cut63.TryGetValue(c,out var n)){n=cut63[c]="c"+cut63.Count;var s=new float[c.samples*c.channels];c.GetData(s,0);using(var w=new BinaryWriter(File.Create(Path.Combine(Folder,"Film",n+".f32")))){w.Write(c.frequency);w.Write(c.channels);foreach(float v in s)w.Write(v);}}heard63.Append(filmAt63.ToString("0.0000")+" "+n+" "+volume.ToString("0.000")+" "+pitch.ToString("0.000")+"\n");}
  void Voice63(string name,float volume,float pitch=1){
   if(muted||voices63==null||proof&&!film63)return;var c=Clip63(name);if(!c)return;
-  float near=d.rooftop||WatchBig63?1:Pip63?Max(.55f,relayNear63):relayNear63;if(name=="suck"||name=="jackpot"||name=="coins"||name=="ding"||name=="bell"||name=="reach3")near=Max(near,.8f);
+  float near=d.rooftop||WatchBig63?1:Pip63?Max(.55f,relayNear63):relayNear63;if(name=="heal"||name=="suck"||name=="jackpot"||name=="coins"||name=="ding"||name=="bell"||name=="reach3")near=Max(near,.8f);
   if(volume*near<.01f)return;if(film63){Hear63Note(c,volume*near,pitch);return;}var v=voices63[voice63++%voices63.Length];v.Stop();v.clip=c;v.volume=volume*near*Loud63;v.pitch=pitch;v.Play();
  }
  AudioSource roll63;float hush63=1;
@@ -247,7 +247,7 @@ public partial class PeelStudio {
   if(!d.calm63)GuiCoins63(Clamp01((j-1)*2)*(1-Clamp01((j-5.6f)/1.2f))*(WatchBig63||d.rooftop?1:.3f));
   float show=Clamp01((j-1.0f)*5)*(1-Clamp01((j-7.4f)/.5f));if(show<=0)return;
   float size=WatchBig63||d.rooftop?1:.72f,pop=size*(1+.35f*Exp(-(j-1)*7)*Cos((j-1)*16)),w=760*pop,h=204*pop,x=W/2-w/2,y=(size<1?H*.17f:H*.24f+50)-h/2;
-  if(!d.calm63){float r=(WatchBig63||d.rooftop?1500:900)*(1-.4f*Exp(-(j-1)*6));PatchAt(Wheel63,new Rect(W/2-r/2,y+h/2-r/2,r,r),j*26,(WatchBig63||d.rooftop?.40f:.30f)*show);}
+  if(!d.calm63&&!AtDesk){float r=(WatchBig63||d.rooftop?1500:900)*(1-.4f*Exp(-(j-1)*6));PatchAt(Wheel63,new Rect(W/2-r/2,y+h/2-r/2,r,r),j*26,(WatchBig63||d.rooftop?.40f:.30f)*show);}
   float beat=j<5.6f?.5f+.5f*Sin(j*22):1;Pad(x-9,y-9,w+18,h+18,beat>.5f?"FFD54A":"FFF3B0",show,32);Pad(x,y,w,h,"A3160F",show,26);Pad(x+8,y+8,w-16,h-16,"C4241A",show*.8f,20);if(show<.6f)return;
   // the letters come down one by one like a stamp
   string[] big=full63?new[]{"超","大","当","た","り"}:new[]{"大","当","た","り"};
@@ -281,6 +281,12 @@ public partial class PeelStudio {
   bool blink=high&&(int)(Time.time*6)%2==0;Pad(x-8,y-8,w+16,h+16,blink?"FFD54A":"7A2A1A",1,14);PrintAt(tvPicture63,new Rect(x,y,w,h));
   if(pipOpen63<1)return;Reach63Band(x,y+h*.45f,w,.62f);
   Pad(x,y+h-28,w,28,"102B2C",.82f,0);Txt(jackpot63>=0?"屋上中継　大当たり！":"屋上中継　　賞金 "+PotShown63.ToString("N0"),x+8,y+h-28,w-100,28,15,Sun,true);Txt("T  大きく",x+w-94,y+h-28,88,28,14,Paper);
+ }
+ // standing in front of it on the roof
+ void Roof63Hud(){
+  if(!trial)return;V gap=numa.position-eye;gap.y=0;float far=gap.magnitude;
+  if(far<17&&jackpot63<0){PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(RoundToInt(d.potCoin63).ToString("N0")+" コイン",W/2-200,41,400,42,27,Paper);float full=Tilt63;Pad(W/2-150,94,300,16,"102B2C",.85f,8);if(full>.02f)Pad(W/2-147,97,294*full,10,full>=1?"FF5A3C":"FFCB33",1,5);}
+  if(far<26)Reach63Band(0,H*.42f,W,1);if(jackpot63>=0&&far<26)BigWin63();
  }
  float pipOpen63;
  void SendShells63(){int n=d.stored;if(n==0)return;Lift63(n);d.returns63++;if(d.returns63==1){d.dryReach63=99;wake63=0;launch63=2.4f;Voice63("wake",.9f);}Send63(n);Tell("殻 "+n+" 個を屋上へ　＋"+sendPaid63.ToString("N0")+" コイン");}

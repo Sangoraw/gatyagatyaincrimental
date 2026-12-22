@@ -165,7 +165,7 @@ public partial class PeelStudio {
   Pad(25,24,295,53,"16463F",.94f,4);
   Txt("2026 年　 屋上遊園地",25,24,295,53,21,Paper);
   Pad(25,77,295,36,"16463F",.9f,4);Txt(Restored?"13:00　復元された屋上":"13:00　夏休み最後の日",25,77,295,36,16,Sun);
-  if(movie)return;
+  if(movie)return;if(!tour)Roof63Hud();
   Pad(W/2-270,H-74,540,48,"16463F",.92f,5);
   if(Restored){Pad(W/2-151,H-179,302,37,"8B3526",.93f,4);Txt("F　赤い観覧車に乗る",W/2-151,H-179,302,37,18,Paper);}
   Txt(AtStairs?"E  ／  クリック　　8階へ降りる":tour?"WASD  歩く　 V  展望　 赤いひさしから 8階へ":"WASD  で歩く　　赤いひさしの入口から 8階へ",W/2-270,H-74,540,48,19,Sun);

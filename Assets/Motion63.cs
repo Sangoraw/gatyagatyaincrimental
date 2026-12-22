@@ -46,7 +46,7 @@ public partial class PeelStudio {
  void Burst63(int i,int order){
   popped63[i]=true;
   if(i==0&&memory63>=0){Pitch63(airPop,.5f,.62f);Pitch63(sparkle,.5f,1);Throw63(lid,true,0,P(-1.5f,4.6f,2.6f),P(-160,0,130));return;}
-  gain63+=worth63[i];gainPops63++;gainAge63=0;flare63[i]=1;if(goldCup63[i]){goldAge63=0;Open63Voice("coins",.85f,1.1f);Open63Voice("reach2",.8f,1.35f);Pitch63(bell,.7f,1.05f);hitV63-=2.5f;}
+  gain63+=worth63[i];gainPops63++;gainAge63=0;flare63[i]=1;if(goldCup63[i]){goldAge63=0;Open63Voice("coins",.85f,1.1f);Open63Voice("gold",1,1);Pitch63(bell,.7f,1.05f);hitV63-=2.5f;}
   int[] scale={0,2,4,7,9,12,14,16,19,21,24};float pitch=Pow(2,scale[Min(order,10)]/24f);
   Pitch63(pop,.68f+.03f*order,pitch);Pitch63(airPop,.6f+.04f*order,.9f+.05f*order);Open63Voice("open",.75f,Pow(2,scale[Min(order,10)]/36f));
   Transform top=i==0?lid:cups[i-1].top;V seat=Seat63(i);float side=laidOut>1&&Abs(seat.x)>.1f?Sign(seat.x):R63>.5f?1:-1;

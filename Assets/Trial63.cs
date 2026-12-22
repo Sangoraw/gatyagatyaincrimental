@@ -416,7 +416,7 @@ public partial class PeelStudio {
  }
  void DeskHud63(){
   Gain63Draw();Gold63Hud();
-  if(prize<0&&leave63<0){
+  if(prize<0&&leave63<0&&(jackpot63<.9f||jackpot63>7.4f)){
    string s=state==Step.Turn?"左右に回して、黄色い端を探す":state==Step.Peel?"横に引いて、テープを剥がす":d.motion63==2?"押したまま、ぎゅっとにぎる":d.motion63==3?"押したまま、左右にひねる":dragging||age>0&&state==Step.Reveal?"そのまま上へ！　離すと少し戻る":"上に引いて開ける";
    PatchAt(ticketBlue,new Rect(W/2-215,14,430,50));Txt(s,W/2-210,17,420,42,20,Paper);
    if(d.opens63<6)Txt("Space を押し続けても開きます　／　1〜4 開け方を変える　／　Esc 台を離れる",W/2-260,H-42,520,28,14,Paper);
@@ -459,7 +459,7 @@ public partial class PeelStudio {
  }
  bool Gate63(){
   if(!ReadyGate)return false;
-  if(d.floor==7){d.bottom--;d.memories|=1<<7;dirty=true;OpenPartition(7);Save();Show(Page.None);return true;}
+  if(d.floor==7){d.bottom--;d.memories|=1<<7;dirty=true;OpenPartition(7);Voice63("heal",1);Save();Show(Page.None);return true;}
   Show(Page.Gate);return true;
  }
  void Result63(){
