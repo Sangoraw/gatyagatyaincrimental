@@ -16,29 +16,30 @@ public partial class PeelStudio {
   if(text!="")Word(p,text,at+P(0,0,-.09f),word,"FFF0B8");
  }
  // 1: one board through all eight floors, on the far side of the well
- Transform Great63(){
-  var p=Group(tower,"Great board",P(0,0,17.6f));
+ Transform Great63()=>Board63(tower,P(0,0,17.6f),8);
+ Transform Board63(Transform home,V place,int floors){
+  var p=Group(home,"Great board",place);
   Material red=Paint("A62A19",.65f,12),cream=Paint("FFE1A0",.45f,12),felt=Paint("14524A",.2f,12),bulb=Paint("FFE7A0",0,3);
-  const float half=5.7f,high=33.5f;
+  const float half=5.7f;float high=floors*4+1.5f;
   Box(p,felt,0,high/2,0,2*half,high,.2f);
   for(int s=-1;s<=1;s+=2){Box(p,red,(half+.35f)*s,high/2,-.1f,.8f,high,.7f);Box(p,cream,(half-.02f)*s,high/2,-.25f,.2f,high,.4f);Box(p,brass,(half+.35f)*s,high/2,-.47f,.12f,high,.05f);
-   for(int i=0;i<44;i++)Ball(p,i%3==0?brass:bulb,(half+.62f)*s,.5f+i*.72f,-.46f,.075f);}
-  var rng=new System.Random(9);V[] holes=new V[24];int n=0;
+   for(int i=0;i<(int)(high/.76f);i++)Ball(p,i%3==0?brass:bulb,(half+.62f)*s,.5f+i*.72f,-.46f,.075f);}
+  var rng=new System.Random(9);V[] holes=new V[32];int n=0;
   string[] ring={"D8362A","2A6FD0","E8B020","26A070","9A55D0","E8B020","D8362A","2A6FD0"};
-  for(int f=0;f<8;f++){
+  for(int f=0;f<floors;f++){
    float y=4*f+1.9f;
    Box(p,red,0,4*f+.05f,-.14f,2*half,.16f,.12f);
    Hole63(p,holes[n++]=P(-3.3f+.5f*(f%3),y,-.12f),.42f,ring[f],(f%3+3).ToString(),.42f);Hole63(p,holes[n++]=P(3.1f-.4f*(f%2),y+.5f,-.12f),.42f,ring[(f+3)%8],(5-f%3).ToString(),.42f);
    if(f%3!=1)Hole63(p,holes[n++]=P(f%2==0?.6f:-.7f,y+1.1f,-.12f),.42f,ring[(f+5)%8],"2",.42f);
    if(f%3==1){var w=Group(p,"wheel",P(0,y+.2f,-.2f));Cyl(w,brass,0,0,0,1.35f,.08f,true);for(int k=0;k<8;k++){var a=Group(w,"spoke");a.localEulerAngles=P(0,0,45*k+12);Box(a,k%2==0?red:cream,0,.68f,-.07f,.62f,1.02f,.06f);}Cyl(w,brass,0,0,-.13f,.5f,.1f,true);Word(w,"福",P(0,0,-.22f),.66f,"8E1F14");holes[n++]=P(0,y+.2f,0);}
   }
-  for(int j=0;j<38;j++)for(int i=0;i<11;i++){
+  for(int j=0;j<(int)(floors*4.8f);j++)for(int i=0;i<11;i++){
    var at=P((i-5)*.98f+(j%2)*.49f,.7f+j*.82f,-.24f);if(Abs(at.x)>5.4f)continue;bool near=false;
    for(int h=0;h<n;h++){float room=holes[h].x==0&&holes[h].z==0?1.7f:.72f;if((P(at.x,at.y)-P(holes[h].x,holes[h].y)).magnitude<room)near=true;}
    if(!near){Cyl(p,brass,at.x,at.y,at.z,.045f,.3f,true);Ball(p,brass,at.x,at.y,-.4f,.07f);}
   }
-  for(int i=0;i<46;i++)Shell63(p,i,P((float)(rng.NextDouble()*10-5),(float)(rng.NextDouble()*30+1),-.52f),.3f,i);
-  Round(p,red,0,32.35f,-.5f,9.6f,1.7f,.4f,.3f);Round(p,cream,0,32.35f,-.66f,9.1f,1.3f,.2f,.25f);Word(p,"八 花  福 の 大 台",P(0,32.35f,-.8f),.98f,"A62A19");for(int i=0;i<27;i++)Ball(p,i%3==0?brass:bulb,(i-13)*.35f,31.42f,-.74f,.07f);
+  for(int i=0;i<floors*6;i++)Shell63(p,i,P((float)(rng.NextDouble()*10-5),(float)(rng.NextDouble()*(floors*4-2)+1),-.52f),.3f,i);
+  Round(p,red,0,high-1.15f,-.5f,9.6f,1.7f,.4f,.3f);Round(p,cream,0,high-1.15f,-.66f,9.1f,1.3f,.2f,.25f);Word(p,"八 花  福 の 大 台",P(0,high-1.15f,-.8f),.98f,"A62A19");for(int i=0;i<27;i++)Ball(p,i%3==0?brass:bulb,(i-13)*.35f,high-2.08f,-.74f,.07f);
   return p;
  }
  // 2: a real smart ball table lies down; the holes themselves are the bingo card

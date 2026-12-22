@@ -483,6 +483,7 @@ public partial class PeelStudio {
  // ---------------------------------------------------------------- the check: play both floors by itself
  IEnumerator Play63(){
   if(Arg63("-reel")){yield return Reel63();yield break;}
+  if(Arg63("-mock64")){yield return Mock64();yield break;}
   if(Arg63("-mock63")){yield return Mock63();yield break;}
   for(int m=0;m<4;m++)if(Arg63("-motion"+m))d.motion63=m;
   yield return null;var end=new WaitForEndOfFrame();yield return end;
