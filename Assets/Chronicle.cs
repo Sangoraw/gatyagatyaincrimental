@@ -119,7 +119,7 @@ public partial class PeelStudio {
   bool city=!d.rooftop&&deckY>26;
   if(cityShell.gameObject.activeSelf!=city)cityShell.gameObject.SetActive(city);
   if(firstFamilies.gameObject.activeSelf!=crowd)firstFamilies.gameObject.SetActive(crowd);
-  Heal63Set();Shader.SetGlobalFloat("_Patina",patina);
+  Heal63Set();Shader.SetGlobalFloat("_Lamp63",trial&&!tour?1:0);Shader.SetGlobalFloat("_Patina",patina);
   Shader.SetGlobalFloat("_SummerDeck",d.rooftop?1:0);
   Shader.SetGlobalFloat("_RoofAge",d.rooftop?patina:0);
   if(weathered&&weathered.gameObject.activeSelf==restored)weathered.gameObject.SetActive(!restored);

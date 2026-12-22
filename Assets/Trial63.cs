@@ -364,7 +364,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);
+  EasePicture63(Time.unscaledDeltaTime);Rest63(dt);
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();
@@ -396,8 +396,8 @@ public partial class PeelStudio {
   if(!AtDesk&&menu==Page.None&&d.coins>=Cheapest63()){Pad(W-262,82,245,34,"9C2A1E",.95f,8);Txt("U  強化できます",W-262,82,245,34,16,Sun);}
  }
  string Guide63(){
-  if(d.floor==6&&Needed==0)return "7階も片付いた！　 L で試作の結果を見る";
-  if(ReadyGate)return "目標達成！　 L でシャッターを開けよう";
+  if(d.floor==6&&Lit63&&opening==0)return d.ended63?"L で試作の結果を見る　　このまま続けてもかまいません":"7階にも、あの日の明かりが戻った";
+  if(ReadyGate)return d.floor==6?"7階も片付いた！　 L で明かりを戻そう":"目標達成！　 L でシャッターを開けて、明かりを戻そう";
   if(opening!=0)return "シャッターが開いています";
   if(riding)return departments[d.floor+direction]+"へ移動中";
   if(CanDown&&d.bag.Count==0&&Loose==0)return "通路が開通！　 下り口に近づき、階段に照準を合わせて E";
@@ -460,7 +460,15 @@ public partial class PeelStudio {
  bool Gate63(){
   if(!ReadyGate)return false;
   if(d.floor==7){d.bottom--;d.memories|=1<<7;dirty=true;OpenPartition(7);Voice63("heal",1);Save();Show(Page.None);return true;}
+  if(d.bottom==6){d.bottom--;d.memories|=1<<6;dirty=true;OpenPartition(6);Voice63("heal",1);Save();Show(Page.None);return true;}
   Show(Page.Gate);return true;
+ }
+ // Both floors have their lights back. The page of results waits until the floor has been seen like that.
+ bool Lit63=>trial&&d.bottom<6;float rest63;
+ int Deep63=>trial?Max(6,d.bottom):d.bottom;
+ void Rest63(float dt){
+  if(!Lit63||d.ended63||opening!=0||riding||AtDesk||menu!=Page.None||jackpot63>=0||letter>=0)return;
+  rest63+=dt;if(rest63>11){d.ended63=true;dirty=true;Save();Show(Page.Gate);}
  }
  void Result63(){
   float x=W/2-330,y=H/2-222;
@@ -544,7 +552,7 @@ public partial class PeelStudio {
    if(trips%6==0)yield return null;
   }
   if(reel){Application.Quit(0);yield break;}
-  toastTime=0;Check(Gate63()&&menu==Page.Gate,"result page");Shot("30-result");Show(Page.None);
+  toastTime=0;Check(Gate63()&&opening==6,"7th floor shutter opens");for(int i=0;i<170;i++){SlideDoor(1f/30);if(i==70||i==110)Shot("29-heal7-"+i);}Check(Restored&&Lit63&&HasPhoto(6)&&d.bottom==5,"7th floor lit");Face(P(6,1.4f,6));Shot("29-lit7");for(int i=0;i<400&&menu==Page.None;i++)Rest63(1f/30);Check(menu==Page.Gate&&d.ended63,"result page");StartRide(-1);Check(!riding,"6th floor stays shut");Shot("30-result");Show(Page.None);
   eye=wheel+P(-.6f,.29f,-3.6f);Face(wheel);Shot("31-shelf-end");
   Check(Core63(6)>0&&Core63(7)>0&&Kinds63>=8,"both memories and most things found: "+Kinds63);
   // saving: a broken main file goes back one step and says so; both broken starts over and keeps the pieces

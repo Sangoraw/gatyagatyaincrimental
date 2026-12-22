@@ -78,7 +78,7 @@ SubShader {
   return lerp(sky,lerp(float3(.31,.33,.34),float3(.24,.13,.068),_FestivalView),1-smoothstep(-.04,.065,v));
  }
  float4x4 _SunLocal;
- float4 _Years; float _Patina; float4 _Heal; static float mend=1,edge63=0;
+ float4 _Years; float _Patina; float4 _Heal; float _Lamp63; static float mend=1,edge63=0;
  // The day a floor comes back: what the ring has passed is as it used to be.
  void Mend63(float3 w){mend=1;edge63=0;if(_Heal.w<.5)return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
  float3 PeriodLight(float3 c,float3 w,float2 uv,float nv){
@@ -105,7 +105,14 @@ SubShader {
     c+=float3(.13,.108,.083)*age*smoothstep(.6,.67,dirt);
     if(_Kind==3)c*=1-age*.9*step(.35,hash21(floor(w.xz)));
   }
-  c*=lerp(float3(1,1,1),float3(.87,.965,1.06),rain);
+  float lamp63=_Lamp63*rain*(1-outside)*(1-smoothstep(.0,.12,_Patina*mend));
+  c*=lerp(float3(1,1,1),float3(.87,.965,1.06),rain*(1-lamp63));
+  if(lamp63>.001){
+   float2 cell=(frac((w.xz-float2(0,11))/float2(5.2,4.6)+.5)-.5)*float2(5.2,4.6);float pool=exp(-dot(cell,cell)*.34),low=smoothstep(3.6,.2,w.y);
+   float g63=dot(c,float3(.299,.587,.114));float3 cosy=lerp(c,g63*float3(1.08,1.0,.90),.14)*float3(1.17,1.045,.89);
+   cosy*=1.02+.26*pool*low;cosy+=float3(.045,.024,.004)*(.35+pool*low);
+   c=lerp(c,cosy,lamp63);
+  }
   c*=lerp(float3(1,1,1),float3(1.081,.904,.774),dusk);
   c+=float3(.138,.054,.012)*dusk*(1-smoothstep(-17,4,w.x));
   c*=lerp(float3(1,1,1),float3(.81,.843,.951),night);

@@ -15,8 +15,9 @@ public partial class PeelStudio {
   Txt((f+1)+"階　"+departments[f],x+16,y+6,w-90,28,17,Paper,true);Txt(times62[f],x+w-82,y+6,68,28,15,Dim);
   float u=all>0?(float)now/all:1;Pad(x+16,y+40,w-32,13,"0C1B33",1,6);if(u>.03f)Pad(x+18,y+42,(w-36)*u,9,ReadyGate||CanDown?"FF6A45":"FFCB33",1,4);
   string s;
-  if(CanDown){V to=P(Lift,eye.y,2.25f)-eye;float a=DeltaAngle(yaw,Atan2(to.x,to.z)*Rad2Deg);s=(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+"　"+f+"階への階段　"+CeilToInt(to.magnitude)+" m";}
-  else if(ReadyGate)s=f==6?"L　試作の結果を見る":"L　シャッターを開ける";
+  if(Lit63&&f==6)s="L　試作の結果を見る";
+  else if(CanDown){V to=P(Lift,eye.y,2.25f)-eye;float a=DeltaAngle(yaw,Atan2(to.x,to.z)*Rad2Deg);s=(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+"　"+f+"階への階段　"+CeilToInt(to.magnitude)+" m";}
+  else if(ReadyGate)s=f==6?"L　明かりを戻す":"L　シャッターを開ける";
   else s="片付け　"+now+" / "+all+" 個";
   Txt(s,x+16,y+55,w-32,26,RoundToInt(15+3*doneBump63),ReadyGate||CanDown?BoardLemon:Paper,true);
   if(!ReadyGate&&!CanDown)Txt(f==7?"9 屋上　M 思い出帳":"M 思い出帳",x+w-148,y+55,142,26,14,Dim);

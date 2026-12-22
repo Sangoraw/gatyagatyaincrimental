@@ -199,7 +199,7 @@ public partial class PeelStudio {
    if(s<0)continue;t-=Sqrt(s);
    if(t<dist){
     V hit=r.GetPoint(t);
-    if(d.bottom>0&&hit.y+deckY<4*d.bottom-.08f)continue;
+    if(d.bottom>0&&hit.y+deckY<4*Deep63-.08f)continue;
     if(hit.y<0&&d.floor>0){
      V cross=r.GetPoint(-r.origin.y/r.direction.y);
      if(Abs(cross.x)>7.2f||Abs(cross.z-11)>7.2f)continue;

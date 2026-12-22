@@ -79,6 +79,7 @@ public partial class PeelStudio {
    if(d.rooftop){if(Walk(P(6.5f,eye.y,6.4f),.8f)){Key(KeyCode.E);wait=.8f;Say("down the stairs to the 8th floor");}continue;}
    if(t>nextPeek){nextPeek=t+80+60*UnityEngine.Random.value;KeyCode[] peek={KeyCode.Escape,KeyCode.B,KeyCode.Tab,KeyCode.M};Key(peek[(int)(UnityEngine.Random.value*3.99f)]);wait=1.4f;continue;}
    if(ReadyGate&&d.bag.Count==0&&Loose==0){Key(KeyCode.L);wait=.5f;Say("floor "+(d.floor+1)+" cleared, coins "+d.coins+", things "+Items63+", ups "+string.Join("/",d.up63));continue;}
+   if(Lit63&&d.floor==6)continue;
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
    if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}

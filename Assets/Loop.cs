@@ -127,7 +127,7 @@ public partial class PeelStudio {
   Test(7,trial?HutAt+P(.22f,1.45f,-.05f):bingoPos+P(.02f,1.38f,-.68f),trial?P(3.1f,2.9f,1.15f):P(1.97f,2.76f,2.31f),trial?Loose>0?"殻 "+Loose+" 個を屋上へ送る":"屋上の中継を大きく見る":Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
   Test(4,wheel,P(1.9f,3.55f,1.72f),trial?"思い出の棚を見る":"アビリティガチャ");
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
-  if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
+  if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),Lit63&&d.floor==6?"6階は工事中　試作の結果を見る":CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
   if(d.floor<7)Test(9,P(Lift,1.44f,11.84f),P(2.7f,4,1.37f),(d.floor+2)+"階へ戻る");
   if(d.floor==0)Test(10,P(0,1.5f,-7.8f),P(5,3,.5f),"正面玄関");
   if(big59&&big59.gameObject.activeInHierarchy){
@@ -145,6 +145,7 @@ public partial class PeelStudio {
   halo.gameObject.SetActive(target==6);
  }
  void Use(){
+  if(Lit63&&d.floor==6&&target==8&&opening==0){Show(Page.Gate);return;}
   if(trial&&target==8&&!CanDown&&opening==0){if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
   if(target==8&&!CanDown&&opening==0){Show(Page.Gate);return;}
   if(target==8||target==9){StartRide(target==8?-1:1);return;}
@@ -291,6 +292,7 @@ public partial class PeelStudio {
   if(RoofControls(dt))return;
   if(Input.GetKeyDown(KeyCode.Tab)){Show(AtDesk?Page.Options:Page.Bag);return;}
   if(!AtDesk){
+   if(Lit63&&d.floor==6&&opening==0&&Input.GetKeyDown(KeyCode.L)){Show(Page.Gate);return;}
    if(d.floor>0&&!CanDown&&opening==0&&Input.GetKeyDown(KeyCode.L)){if(!trial)Show(Page.Gate);else if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
    if(Input.GetKeyDown(KeyCode.B)){Show(Page.Book);return;}
    if(Input.GetKeyDown(KeyCode.U)){Show(Page.Up);return;}

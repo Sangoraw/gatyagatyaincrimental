@@ -28,7 +28,7 @@ public partial class PeelStudio {
  }
  readonly bool[] goldDyed63=new bool[11];
  void Gold63Hud(){
-  if(goldOpen63&&goldAge63<2.2f&&prize>=0){
+  if(goldOpen63&&goldAge63<2.2f&&prize>=0&&(jackpot63<0||jackpot63>7.4f)){
    float a=goldAge63,s=1+1.2f*Exp(-a*13),fade=Clamp01((a-1.8f)/.4f);if(fade<1){Swell63("金のカプセル！",W/2+3,H*.13f+4,46*s*(1-fade),54,"5A2608");Swell63("金のカプセル！",W/2,H*.13f,46*s*(1-fade),54,"FFE45A");}
   }else if(prize<0&&goldShow63<1.6f){float a=goldShow63,s=1+.8f*Exp(-a*14);Swell63("おや……？",W/2+3,H*.17f+3,34*s,54,"5A2608");Swell63("おや……？",W/2,H*.17f,34*s,54,"FFF0B0");}
  }
