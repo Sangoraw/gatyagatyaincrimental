@@ -208,7 +208,7 @@ public partial class PeelStudio {
  // ---- sounds: one file per name in Resources/Voice63, so that any of them can be replaced
  readonly Dictionary<string,AudioClip> clips63=new Dictionary<string,AudioClip>();
  AudioClip Clip63(string name){
-  if(clips63.TryGetValue(name,out var c))return c;c=Resources.Load<AudioClip>("Voice63/"+name);
+  if(clips63.TryGetValue(name,out var c))return c;c=OwnSound63.Load(name);if(!c)c=Resources.Load<AudioClip>("Voice63/"+name);
   if(!c)c=name=="nail"||name=="launch"?tap:name=="ding"||name=="pocket"||name=="pass"||name=="bell"?bell:name=="swallow"?pop:null;
   clips63[name]=c;return c;
  }

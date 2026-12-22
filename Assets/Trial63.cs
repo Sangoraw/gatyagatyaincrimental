@@ -500,6 +500,11 @@ public partial class PeelStudio {
   float roofClock=0,lastWin=0;string winGaps="";
   void Roof(float t){while(t>0){float s=Min(.05f,t);int j=d.jackpots63;Numa63(s);roofClock+=s;if(d.jackpots63>j){winGaps+=" "+((roofClock-lastWin)/60).ToString("0.0");lastWin=roofClock;}t-=s;}}
   Check(trial&&SoundSave(d)&&Valid63(d)&&d.done==Skip63,"trial start");
+  {string own=Path.Combine(OwnSound63.Folder,"proof63.wav");Directory.CreateDirectory(OwnSound63.Folder);
+   foreach(int bits in new[]{16,24,32,99}){int size=bits==99?4:bits/8;var m=new MemoryStream();var w=new BinaryWriter(m);w.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));w.Write(36+300*size);w.Write(System.Text.Encoding.ASCII.GetBytes("WAVEfmt "));w.Write(16);w.Write((short)(bits==99?3:1));w.Write((short)1);w.Write(44100);w.Write(44100*size);w.Write((short)size);w.Write((short)(size*8));w.Write(System.Text.Encoding.ASCII.GetBytes("data"));w.Write(300*size);
+    for(int i=0;i<300;i++){float v=-.5f;if(bits==99)w.Write(v);else if(bits==16)w.Write((short)(v*32768));else if(bits==24){int q=(int)(v*8388608);w.Write((byte)q);w.Write((byte)(q>>8));w.Write((byte)(q>>16));}else w.Write((int)(v*2147483648f));}
+    File.WriteAllBytes(own,m.ToArray());var c=OwnSound63.Load("proof63");var s=new float[300];if(c)c.GetData(s,0);Check(c&&c.samples==300&&c.frequency==44100&&Abs(s[150]+.5f)<.001f,"own sound "+bits);}
+   File.WriteAllText(own,"not a sound");Check(OwnSound63.Load("proof63")==null&&OwnSound63.Load("nothing63")==null,"a broken own sound is left alone");File.Delete(own);}
   Shot("00-roof");RoofVisit(false);titleClock=0;BuildPile();yield return end;Shot("01-floor8");
   eye=wheel+P(-.6f,.29f,-3.6f);Face(wheel);Shot("02-shelf-empty");
   bool reel=Arg63("-film63");int reelTrip=0,reelFrames=0;bool filmed=false,filmedBatch=false,filmedMemory=false;string report="";
