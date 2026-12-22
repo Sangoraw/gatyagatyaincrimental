@@ -23,7 +23,7 @@ public partial class PeelStudio {
  static bool robot;
  IEnumerator Robot63(){
   Application.runInBackground=true;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;Time.captureFramerate=20;Input.on=true;muted=true;
-  const float Beat=.05f;string dir=Path.Combine(Folder,"Robot");Directory.CreateDirectory(dir);UnityEngine.Random.InitState(System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-seed2")?2:1);
+  const float Beat=.05f;string dir=Path.Combine(Folder,"Robot");Directory.CreateDirectory(dir);{int seed=1;foreach(string s in System.Environment.GetCommandLineArgs())if(s.StartsWith("-seed"))int.TryParse(s.Substring(5),out seed);UnityEngine.Random.InitState(seed);}
   float planAge=99,t=0,wait=1.2f,stuck=0,nextShot=0,nextPeek=70,press=0,watch=0,idle=0,lastChange=0;V last=eye;int shots=0,frames=0,buys=0,lastJack=0,lastReach=0,lastOpen=0;string log="";V detour=V.zero;float detourTime=0;long state0=0;
   void Say(string s){log+=(t/60).ToString("0.0")+" min  "+s+"\n";Debug.Log("ROBOT "+(t/60).ToString("0.0")+" min "+s);}
   void Key(KeyCode k){Input.down.Add(k);}
@@ -51,11 +51,20 @@ public partial class PeelStudio {
     for(int c=goal;c>=0;c=from[c])way.Add(At(c));way.Reverse();if(way.Count>1&&bestLeft<2.6f)break;}}
    while(way.Count>1&&(way[0]-flat).magnitude<.75f)way.RemoveAt(0);if(way.Count==0)return false;
    if(way.Count==1&&(way[0]-flat).magnitude<.45f){Walk(to,near);return (to-flat).magnitude<near+.25f;}Walk(way[Min(1,way.Count-1)],.1f);return false;}
+  bool wild=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wild");float wildClock=0;string wildKeys="";int wildDone=d.done;
+  KeyCode[] all63={KeyCode.W,KeyCode.A,KeyCode.S,KeyCode.D,KeyCode.W,KeyCode.LeftShift,KeyCode.E,KeyCode.E,KeyCode.F,KeyCode.T,KeyCode.L,KeyCode.U,KeyCode.B,KeyCode.M,KeyCode.Tab,KeyCode.Escape,KeyCode.Escape,KeyCode.Space,KeyCode.Return,KeyCode.Q,KeyCode.R,KeyCode.C,KeyCode.V,KeyCode.G,KeyCode.H,KeyCode.P,KeyCode.Alpha1,KeyCode.Alpha2,KeyCode.Alpha3,KeyCode.Alpha7,KeyCode.Alpha8,KeyCode.Alpha9,KeyCode.LeftArrow,KeyCode.RightArrow,KeyCode.UpArrow,KeyCode.DownArrow,KeyCode.J,KeyCode.K,KeyCode.X,KeyCode.Z,KeyCode.Keypad1,KeyCode.F1,KeyCode.F3,KeyCode.F11};
   Say("start on the roof: "+d.rooftop+", done "+d.done);
   while(t<60*60&&frames<100000){
    yield return null;frames++;t+=Beat;Input.Clear();if(press<=0)Input.held.Clear();press-=Beat;
    if(frames%20==0){if(!SoundSave(d)||!Valid63(d)){Say("BROKEN SAVE STATE");Debug.Log("ROBOT FAIL state");break;}
     long now=d.coins*7L+d.done*31L+d.bag.Count*17L+d.stored*13L+d.buys63*101L+d.floor*1009L+(menu==Page.None?0:5)+(AtDesk?3:0)+d.queue63+d.pot63*3L;if(now!=state0){state0=now;lastChange=t;}if(t-lastChange>45){Say("NOTHING CHANGES at "+eye+" menu "+menu+" desk "+AtDesk+" state "+state+" bag "+d.bag.Count+" loose "+Loose+" target "+target+" needed "+Needed);Capture();File.WriteAllBytes(Path.Combine(dir,"stuck.jpg"),capture.EncodeToJPG(88));Debug.Log("ROBOT FAIL stuck");break;}}
+   // "-wild": every so often a stretch of pressing anything at all
+   if(wild){wildClock+=Beat;if(wildClock>34){if(wildClock>46){wildClock=0;Input.held.Clear();Input.m0=false;}else{
+     KeyCode Any()=>all63[(int)(UnityEngine.Random.value*(all63.Length-.01f))];if(UnityEngine.Random.value<.16f){var k=Any();Key(k);wildKeys+=" "+k;}
+     if(UnityEngine.Random.value<.10f)Input.held.Add(Any());if(UnityEngine.Random.value<.10f)Input.held.Clear();Input.v=Input.held.Contains(KeyCode.W)?1:Input.held.Contains(KeyCode.S)?-1:0;Input.h=Input.held.Contains(KeyCode.D)?1:Input.held.Contains(KeyCode.A)?-1:0;
+     Input.lookX=(UnityEngine.Random.value-.5f)*30;Input.lookY=(UnityEngine.Random.value-.5f)*12;Input.pos=UnityEngine.Random.value<.15f?P(UnityEngine.Random.value*sw,UnityEngine.Random.value*sh,0):Input.pos+P((UnityEngine.Random.value-.4f)*140,(UnityEngine.Random.value-.4f)*140,0);
+     if(UnityEngine.Random.value<.12f){bool was=Input.m0;Input.m0=!was;Input.m0Down=!was;Input.m0Up=was;}Input.wheel=new Vector2(0,UnityEngine.Random.value<.05f?1:0);
+     if(d.done<wildDone){Say("started over");}wildDone=d.done;lastChange=t;press=wait=0;continue;}}wildDone=d.done;}
    if(t>nextShot){nextShot=t+(t<90?6:25);Capture();File.WriteAllBytes(Path.Combine(dir,(shots++).ToString("000")+"-"+(int)t+"s.jpg"),capture.EncodeToJPG(82));}
    if(d.jackpots63>lastJack){lastJack=d.jackpots63;Say("JACKPOT "+lastJack+": +"+jackpotPay63+" (coins "+d.coins+", shells returned so far "+(d.done-Skip63)+")");}
    if(d.reaches63>lastReach){lastReach=d.reaches63;Say("third bowl "+lastReach);}
@@ -79,7 +88,7 @@ public partial class PeelStudio {
    if(d.rooftop){if(Walk(P(6.5f,eye.y,6.4f),.8f)){Key(KeyCode.E);wait=.8f;Say("down the stairs to the 8th floor");}continue;}
    if(t>nextPeek){nextPeek=t+80+60*UnityEngine.Random.value;KeyCode[] peek={KeyCode.Escape,KeyCode.B,KeyCode.Tab,KeyCode.M};Key(peek[(int)(UnityEngine.Random.value*3.99f)]);wait=1.4f;continue;}
    if(ReadyGate&&d.bag.Count==0&&Loose==0){Key(KeyCode.L);wait=.5f;Say("floor "+(d.floor+1)+" cleared, coins "+d.coins+", things "+Items63+", ups "+string.Join("/",d.up63));continue;}
-   if(Lit63&&d.floor==6)continue;
+   if(Lit63&&d.floor==6){if(d.ended63){Key(KeyCode.L);wait=.5f;}continue;}
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
    if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}
