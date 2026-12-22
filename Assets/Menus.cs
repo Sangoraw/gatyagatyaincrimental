@@ -109,7 +109,7 @@ public partial class PeelStudio {
  void OnGUI(){if(Finish63.probe)Finish63.Mark("gui "+Event.current.type);
   if(!font||d==null||!cam||proof)return;
   float k=Min(Screen.width/1280f,Screen.height/720f)*Ui63;GUI.matrix=Matrix4x4.Scale(V.one*k);W=Screen.width/k;H=Screen.height/k;
-  if(trial&&!inked63&&Event.current.type==EventType.Repaint&&Time.frameCount>4){inked63=true;Swell63("大 当 た り",W/2,-300,54,54,"FFFFFF");Swell63("＋0123456789,",W/2,-300,68,68,"FFFFFF");}
+  if(trial&&!inked63&&Event.current.type==EventType.Repaint&&Time.frameCount>4){inked63=true;var warm=Wheel63;Swell63("超大当たり",W/2,-300,54,54,"FFFFFF");Swell63("+＋0123456789,",W/2,-300,68,68,"FFFFFF");}
   DrawUI();
  }
  void DrawUI(){
@@ -118,6 +118,7 @@ public partial class PeelStudio {
   if(aboard){CabinHUD();return;}
   if(letter>=0){LetterHUD();return;}
   if(!tour&&Healing63Hud())return;
+  if(trial&&menu==Page.None&&!AtDesk&&!d.rooftop&&!riding&&jackpot63>.95f&&jackpot63<7.3f&&HutSeen63&&(HutAt-eye).magnitude<6.5f){Cash();BigWin63();return;}   // nothing between the eye and the coins
   LetterHUD();if(tour){TourHUD();return;}
   CatalogArt();
   if(menu==Page.Diary){ReadAlbum();return;}

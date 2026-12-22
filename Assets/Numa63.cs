@@ -16,14 +16,14 @@ public partial class PeelStudio {
  Transform numa,numaBody;readonly Transform[] bowl63=new Transform[3];Transform gate63,potWord63;
  Mesh swampMesh;MeshFilter swamp63;int swampShown=-1;Material ballPaint63;readonly Mesh[] ballMesh63=new Mesh[6];
  readonly Material[] lamps63=new Material[3];Material fuku63,reachLamp63;
- class Roll63{public Transform t;public int phase,bowl,tone,lip,hole,slot;public float u,len,turn0,span,late;public V a,b,c;public float[] path;public bool win,prize,on;public float spin;}
+ class Roll63{public Transform t;public int phase,bowl,tone,lip,hole,slot;public float u,len,turn0,span,late;public V a,b,c;public float[] path;public bool win,prize,on,hope;public float spin;}
  readonly List<Roll63> rolls63=new List<Roll63>();readonly Stack<Transform> spare63=new Stack<Transform>();
  float launch63,lean63,swampKick;int flying63;
  // what the floors below should be told
  int reach63=-1;float reachAge63,sinceEnd63=99;string call63="";float callAge63=99;Roll63 star63;
  float jackpot63=-1;int jackpotPay63,jackpotShown63;
  struct Fly63{public Transform t;public V p,v,s;public float life;}
- readonly Fly63[] spill63=new Fly63[150];
+ readonly Fly63[] spill63=new Fly63[260];
  int SwampFull63=>d.floor==7?75:130;
  float Tilt63=>Clamp01((float)d.pot63/SwampFull63);
  float Chance63=>d.pot63>=SwampFull63?1:Tilt63<Lean63Start?0:.05f+.22f*Pow(Tilt63,2);
@@ -136,7 +136,7 @@ public partial class PeelStudio {
  // ---- play
  void Send63(int n){
   n=Clamp(n,0,d.stored);if(n==0)return;
-  d.stored-=n;d.queue63+=n;int paid=Max(1,RoundToInt(n*.18f*Shell63Worth));d.coins+=paid;d.board63+=paid;lastSend63=n;sendAge63=0;sendPaid63=paid;dirty=true;Save();
+  d.stored-=n;d.queue63+=n;int paid=Max(1,RoundToInt(n*.12f*Shell63Worth));d.coins+=paid;d.board63+=paid;lastSend63=n;sendAge63=0;sendPaid63=paid;dirty=true;Save();
  }
  int lastSend63,sendPaid63;float sendAge63=99;
  float Pace63=>1+Clamp01((d.queue63-10)/50f)*.9f;
@@ -157,10 +157,10 @@ public partial class PeelStudio {
   int next=k%2==0?1:n-1;               // the hole just past the winning one, the way the ball rolls
   bool scare=pass?DrawBoard(100)<50:DrawBoard(100)<(k==2?82:60);
   if(pass){b.hole=0;b.lip=scare?n-next==0?0:(n-next)%n:0;}else{b.hole=scare?next:1+DrawBoard(n-1);b.lip=scare?0:b.hole;}
-  float dir=k%2==0?1:-1,turns=k==2?3:2;b.spin=dir;
+  b.hope=k==2&&Chance63>0;float dir=k%2==0?1:-1,turns=b.hope?3:2;   // the long look at the hole is kept for a ball that can go inb.spin=dir;
   float lip=HoleAngle(k,b.lip)-dir*(HoleR*.92f/HoleRing(k));float whole=Repeat((lip-b.turn0)*dir,2*PI)+2*PI*turns;b.span=dir*whole;
-  b.len=k==0?2.7f:k==1?3.6f:7.4f;
-  if(k>0&&k>=reach63){reach63=k;reachAge63=0;star63=b;d.dryReach63=0;int pay=Max(1,RoundToInt((k==2?5:2)*Shell63Worth));d.coins+=pay;d.board63+=pay;Drip63(k==2?9:4);if(k==2){d.reaches63++;Call63("三段目！　＋"+pay.ToString("N0"),3);}else Call63("二段目へ　＋"+pay.ToString("N0"),2);}
+  b.len=k==0?2.7f:k==1?3.6f:b.hope?7.4f:4.4f;
+  if(k>0&&k>=reach63){reach63=k;reachAge63=0;star63=b;d.dryReach63=0;int pay=Max(1,RoundToInt((k==2?3.5f:1.5f)*Shell63Worth));d.coins+=pay;d.board63+=pay;Drip63(k==2?9:4);if(k==2){d.reaches63++;Call63("三段目！　＋"+pay.ToString("N0"),3);}else Call63("二段目へ　＋"+pay.ToString("N0"),2);}
  }
  void Call63(string words,int level){call63=words;callAge63=0;callLevel63=level;Voice63(level==3?"reach3":"reach2",level==3?.9f:.6f);}
  int callLevel63;
@@ -243,22 +243,22 @@ public partial class PeelStudio {
  }
  // ---- everything pours out
  void StartJackpot63(){
-  jackpot63=0;jackpotPay63=Max(1,RoundToInt(d.potCoin63+6*Shell63Worth*Pot63));jackpotShown63=0;d.coins+=jackpotPay63;d.board63+=jackpotPay63;d.potCoin63=0;jackpotBalls63=d.pot63;d.pot63=0;d.jackpots63++;d.dryReach63=0;swampOnWay=0;
+  jackpot63=0;jackpotPay63=Max(1,RoundToInt(d.potCoin63+6*Shell63Worth*Pot63));jackpotShown63=0;d.coins+=jackpotPay63;d.board63+=jackpotPay63;d.potCoin63=0;full63=d.pot63>=.9f*SwampFull63;jackpotBalls63=d.pot63;d.pot63=0;d.jackpots63++;d.dryReach63=0;swampOnWay=0;
   reach63=-1;star63=null;dirty=true;Save();Voice63("jackpot",1);rained63=0;
  }
- int jackpotBalls63;float rained63,poured63;
+ bool full63;int jackpotBalls63;float rained63,poured63;
  void JackpotTick63(float dt){
   float was=jackpot63;jackpot63+=dt;
   if(was<.9f&&jackpot63>=.9f){Voice63("flood",.9f);poured63=0;}
   float open=Smooth((jackpot63-.75f)/.35f)*(1-Smooth((jackpot63-5.2f)/.4f));gate63.localPosition=P(0,2.62f-3.1f*open,-1.58f);
   if(jackpot63>.9f&&jackpot63<5.0f){
    float left=1-Clamp01((jackpot63-.9f)/3.6f);Swamp63(RoundToInt(Min(jackpotBalls63,SwampMax)*left));
-   poured63+=dt*42;while(poured63>1){poured63--;for(int i=0;i<spill63.Length;i++){ref Fly63 f=ref spill63[i];if(f.t.gameObject.activeSelf)continue;
+   poured63+=dt*(d.calm63?42:86);while(poured63>1){poured63--;for(int i=0;i<spill63.Length;i++){ref Fly63 f=ref spill63[i];if(f.t.gameObject.activeSelf)continue;
     f.p=NumaAt+P((R63-.5f)*7.6f,1.5f+2.3f*R63*left,-1.9f);f.v=P((R63-.5f)*4.6f,2.6f+3.4f*R63,-4.4f-4.2f*R63);f.s=P(R63*700,R63*500,R63*700);f.life=2.6f+R63;f.t.gameObject.SetActive(true);f.t.localScale=V.one*BallR;break;}}
   }
   for(int i=0;i<spill63.Length;i++){
    ref Fly63 f=ref spill63[i];if(!f.t.gameObject.activeSelf)continue;
-   f.life-=dt;f.v.y-=13*dt;f.p+=f.v*dt;if(f.p.y<BallR){f.p.y=BallR;f.v=P(f.v.x*.72f,Abs(f.v.y)*.48f,f.v.z*.72f);}
+   f.life-=dt;f.v.y-=13*dt;f.p+=f.v*dt;if(f.p.z<NumaAt.z-10.5f){f.p.z=NumaAt.z-10.5f;f.v.z=Abs(f.v.z)*.3f;}if(f.p.y<BallR){f.p.y=BallR;f.v=P(f.v.x*.72f,Abs(f.v.y)*.48f,f.v.z*.72f);}
    f.t.localPosition=f.p;f.t.Rotate(f.s*dt);if(f.life<.3f)f.t.localScale=V.one*BallR*Max(.01f,f.life/.3f);if(f.life<=0)f.t.gameObject.SetActive(false);
   }
   JackpotFloor63(dt,was);

@@ -404,7 +404,7 @@ public partial class PeelStudio {
  float Progress63{get{int f=d.floor;float first=f==7?Skip63:Goal(f+1),last=Goal(f);return Clamp01((d.done-first)/Max(1,last-first));}}
  void Heal63Set(){bool on=trial&&opening!=0;float r=on?40*Pow(Clamp01((slide-.10f)/.88f),1.45f):0;Shader.SetGlobalVector("_Heal",new Vector4(healAt63.x,healAt63.z,r-.4f,on?1:0));}
  float gainAge63=99,gain63;int gainPops63;
- int Shown63=>Max(0,d.coins-(sweep63>=0?RoundToInt(unswept63*(1-Clamp01((sweep63-.25f)/.55f))):unswept63));
+ int Shown63=>Max(0,d.coins-(sweep63>=0?RoundToInt(unswept63*(1-Clamp01((sweep63-.25f)/.55f))):unswept63)-(jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:0));
  void Cash63(){
   PatchAt(ticketBlue,new Rect(W-262,15,245,61),1);
   float bump=sweep63>.3f?3*Abs(Sin(sweep63*26)):0;
@@ -428,7 +428,7 @@ public partial class PeelStudio {
  void Gain63Draw(){
   if(gainAge63>1.5f||gain63<1)return;float a=gainAge63,pop=1+.42f*Exp(-a*13)*Cos(a*34),out63=Clamp01((a-1.15f)/.35f);
   int size=RoundToInt(Min(78,38+5*gainPops63+3.2f*Log(1+gain63,2))*pop*(1-.3f*out63));if(size<8||out63>=1)return;
-  float x=W*.5f,y=H*.255f-14*Smooth(a*3)-30*out63;string say="＋"+RoundToInt(gain63).ToString("N0");Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
+  float x=W*.5f,y=H*.255f-14*Smooth(a*3)-30*out63;string say="+"+RoundToInt(gain63).ToString("N0");Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
   if(gainPops63>1)InkLabel(gainPops63+" 個",x+size*(1.1f+.36f*RoundToInt(gain63).ToString("N0").Length),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){
