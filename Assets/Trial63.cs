@@ -151,11 +151,17 @@ public partial class PeelStudio {
  void Pitch63(AudioClip clip,float volume,float pitch=1){
   if(movie||voices63==null){Play(clip,volume);return;}
   if(muted)return;if(film63){Hear63Note(clip,volume,pitch);return;}
-  var v=voices63[voice63++%voices63.Length];v.Stop();v.clip=clip;v.volume=volume*Loud63;v.pitch=pitch;v.Play();
+  var v=Free63Voice();v.Stop();v.clip=clip;v.volume=volume*Loud63;v.pitch=pitch;v.Play();
+ }
+ // one that is silent; when all are busy the quietest gives way, so that a fanfare is never cut off by a click
+ AudioSource Free63Voice(){
+  int n=voices63.Length,best=voice63%n;float low=9;
+  for(int i=0;i<n;i++){int k=(voice63+i)%n;if(!voices63[k].isPlaying){voice63=k+1;return voices63[k];}if(voices63[k].volume<low){low=voices63[k].volume;best=k;}}
+  voice63=best+1;return voices63[best];
  }
  float Calm63=>d.calm63?.3f:1;
  void Make63(){
-  voices63=new AudioSource[14];for(int i=0;i<voices63.Length;i++){voices63[i]=gameObject.AddComponent<AudioSource>();voices63[i].spatialBlend=0;voices63[i].playOnAwake=false;}
+  voices63=new AudioSource[26];for(int i=0;i<voices63.Length;i++){voices63[i]=gameObject.AddComponent<AudioSource>();voices63[i].spatialBlend=0;voices63[i].playOnAwake=false;}
   tray63=Group(transform,"Counter tray");
   Material edge=Paint("9C2A1E",.6f),inside=Paint("1D5A50",.12f),line=Paint("E0A63A",.9f);
   float mid=(TrayBack+TrayFront)*.5f,deep=TrayBack-TrayFront;

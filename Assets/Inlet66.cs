@@ -101,7 +101,7 @@ public partial class PeelStudio {
   if(At(.02f))Rig64Sound("launch",.14f,.9f);
   if(At(RollT))Rig64Sound("nail",.22f,1.15f+.1f*R63);
   if(At(RollT+RideT))Rig64Sound("pass",.20f,1.35f);
-  if(At(RollT+RideT+HopT+ChuteT)&&guru66>.40f){guru66=0;Rig64Sound("guru",.30f,.80f+.10f*R63);}
+  if(At(RollT+RideT+HopT+ChuteT)&&guru66>1.5f){guru66=0;Rig64Sound("guru",.34f,.96f+.08f*R63);}
   if(At(Pre66-SlideT))Rig64Sound("nail",.26f,.7f);
  }
 

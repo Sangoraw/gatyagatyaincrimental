@@ -142,7 +142,7 @@ public partial class PeelStudio {
   rush64=MoveTowards(rush64,Rush64,dt*1.2f);int beat=Beat64;float was=gear64;gear64+=dt*rush64;
   for(int i=0;i<cap64.Length;i++){
    ref Cap64 c=ref cap64[i];
-   if(c.way==Way64.Air){if(c.wait>0){c.wait-=dt;continue;}c.u+=dt/c.side;if(c.u>=1){c.way=Way64.Wait;c.age=0;hopperKick64=1;if(land66>.035f){land66=0;Rig64Sound("poko",.15f+.10f*R63,.85f+.5f*R63);}}}
+   if(c.way==Way64.Air){if(c.wait>0){c.wait-=dt;continue;}c.u+=dt/c.side;if(c.u>=1){c.way=Way64.Wait;c.age=0;hopperKick64=1;if(land66>.035f){land66=0;Rig64Sound("poko",.22f+.14f*R63,.88f+.35f*R63);}}}
    else if(c.way==Way64.Wait)c.age+=dt;
    else if(c.way==Way64.Run){
     float a=was-c.go,b=gear64-c.go;Meet66(a+Pre66,b+Pre66,c.tone);if(c.tone==6&&a<from64[5]&&b>=from64[5]){party66=0;Rig64Sound("omake",.55f,1);}Meet64Start(a,b,c.tone);Meet64(a,b,c.deck);

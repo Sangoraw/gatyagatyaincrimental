@@ -191,7 +191,7 @@ public partial class PeelStudio {
  void Voice63(string name,float volume,float pitch=1){
   if(muted||voices63==null||proof&&!film63)return;var c=Clip63(name);if(!c)return;
   float near=d.rooftop||WatchBig63?1:Pip63?Max(.55f,relayNear63):relayNear63;if(name=="heal"||name=="suck"||name=="jackpot"||name=="coins"||name=="ding"||name=="bell"||name=="reach3")near=Max(near,.8f);
-  if(volume*near<.01f)return;if(film63){Hear63Note(c,volume*near,pitch);return;}var v=voices63[voice63++%voices63.Length];v.Stop();v.clip=c;v.volume=volume*near*Loud63;v.pitch=pitch;v.Play();
+  if(volume*near<.01f)return;if(film63){Hear63Note(c,volume*near,pitch);return;}var v=Free63Voice();v.Stop();v.clip=c;v.volume=volume*near*Loud63;v.pitch=pitch;v.Play();
  }
  AudioSource roll63;float hush63=1;
  void RollSound63(){
