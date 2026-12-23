@@ -181,7 +181,7 @@ public partial class PeelStudio {
   SetBatch();View();DeskPose();
  }
  void Leave(){
-  if(trial&&d.motion63>0&&prize>=0&&d.pending>0)Tones64();Stow();AtDesk=false;dragging=holding=flight=false;if(trial)Clear63();ResetRound();Save();View();
+  if(trial&&d.motion63>0&&prize>=0&&d.pending>0)Tones64();Stow();AtDesk=false;dragging=holding=flight=false;if(trial)Clear63();ResetRound();if(trial)Post68();Save();View();
  }
  bool Shell=>AtDesk&&prize>=0&&age>Again;
  void DeskPose(){

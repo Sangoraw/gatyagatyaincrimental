@@ -31,8 +31,12 @@ public partial class PeelStudio {
   bool Aim63(V at,float speed){V to=at-roomCam.transform.position;float y=Atan2(to.x,to.z)*Rad2Deg,p=-Atan2(to.y,new Vector2(to.x,to.z).magnitude)*Rad2Deg,dy=DeltaAngle(yaw,y),dp=p-pitch,m=speed*Beat;
    Input.lookX=Clamp(dy,-m,m)/(2*d.sense);Input.lookY=-Clamp(dp,-m,m)/(2*d.sense);return Abs(dy)<2.4f&&Abs(dp)<2.4f;}
   // walk to a place; true when there
+  // standing in one spot for long: out along the freest way
+  V anchor=P(999,0,0);float anchored=0;
   bool Walk(V to,float near){
    V go=to-eye;go.y=0;if(go.magnitude<near)return true;
+   if((eye-anchor).magnitude>.6f){anchor=eye;anchored=0;}else anchored+=Beat;
+   if(anchored>7){anchored=0;float free=-1;for(int k=0;k<16;k++){V way16=Quaternion.Euler(0,k*22.5f,0)*V.forward;float r=.15f;while(r<5&&!Blocked(eye+way16*r))r+=.15f;r+=UnityEngine.Random.value;if(r>free){free=r;detour=way16*4;}}detourTime=1.4f;planAge=99;}
    if(detourTime>0){detourTime-=Beat;go=detour;}
    Aim63(eye+go.normalized*4+V.down*.25f,300);float off=Abs(DeltaAngle(yaw,Atan2(go.x,go.z)*Rad2Deg));if(off<45)Input.v=1;if(go.magnitude>4)Input.held.Add(KeyCode.LeftShift);else Input.held.Remove(KeyCode.LeftShift);
    if((eye-last).magnitude<.02f&&off<45)stuck+=Beat;else stuck=Max(0,stuck-.03f);last=eye;
@@ -54,7 +58,7 @@ public partial class PeelStudio {
   bool wild=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wild");float wildClock=0;string wildKeys="";int wildDone=d.done;
   KeyCode[] all63={KeyCode.W,KeyCode.A,KeyCode.S,KeyCode.D,KeyCode.W,KeyCode.LeftShift,KeyCode.E,KeyCode.E,KeyCode.F,KeyCode.T,KeyCode.L,KeyCode.U,KeyCode.B,KeyCode.M,KeyCode.Tab,KeyCode.Escape,KeyCode.Escape,KeyCode.Space,KeyCode.Return,KeyCode.Q,KeyCode.R,KeyCode.C,KeyCode.V,KeyCode.G,KeyCode.H,KeyCode.P,KeyCode.Alpha1,KeyCode.Alpha2,KeyCode.Alpha3,KeyCode.Alpha7,KeyCode.Alpha8,KeyCode.Alpha9,KeyCode.LeftArrow,KeyCode.RightArrow,KeyCode.UpArrow,KeyCode.DownArrow,KeyCode.J,KeyCode.K,KeyCode.X,KeyCode.Z,KeyCode.Keypad1,KeyCode.F1,KeyCode.F3,KeyCode.F11};
   Say("start on the roof: "+d.rooftop+", done "+d.done);
-  while(t<60*60&&frames<100000){
+  while(t<100*60&&frames<170000){
    yield return null;frames++;t+=Beat;Input.Clear();if(press<=0)Input.held.Clear();press-=Beat;
    if(frames%20==0){if(!SoundSave(d)||!Valid63(d)){Say("BROKEN SAVE STATE");Debug.Log("ROBOT FAIL state");break;}
     long now=d.coins*7L+d.done*31L+d.bag.Count*17L+d.stored*13L+d.buys63*101L+d.floor*1009L+(menu==Page.None?0:5)+(AtDesk?3:0)+d.queue63+d.pot63*3L;if(now!=state0){state0=now;lastChange=t;}if(t-lastChange>45){Say("NOTHING CHANGES at "+eye+" menu "+menu+" desk "+AtDesk+" state "+state+" bag "+d.bag.Count+" loose "+Loose+" target "+target+" needed "+Needed);Capture();File.WriteAllBytes(Path.Combine(dir,"stuck.jpg"),capture.EncodeToJPG(88));Debug.Log("ROBOT FAIL stuck");break;}}

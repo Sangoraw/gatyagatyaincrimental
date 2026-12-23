@@ -3,7 +3,7 @@ using static UnityEngine.Mathf;
 using V=UnityEngine.Vector3;
 // One capsule in every thirty is a golden one. It looks like any other in the basket; the shell turns while it is being pulled.
 public partial class PeelStudio {
- const int GoldEvery63=30,GoldTimes63=10;const string GoldInk63="F4B52E";
+ const int GoldTimes63=10;int GoldEvery63=>30-2*(d.up63!=null&&d.up63.Length>8?d.up63[8]:0);const string GoldInk63="F4B52E";
  readonly bool[] goldCup63=new bool[11];readonly float[] goldTurn63=new float[11];bool goldOpen63;float goldAge63=99,goldShow63=99;
  // exactly one in each thirty, at a place nobody can count to; the first comes early so that everybody learns of it
  bool GoldAt63(int number){

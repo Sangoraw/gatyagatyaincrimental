@@ -61,7 +61,7 @@ public partial class PeelStudio {
   for(int i=0;i<23;i++)if(row[start+i]==0)return false;
   return true;
  }
- float WalkFactor=>trial?1+.02f*d.up63[2]:1+(Master(0)?.1f:0)+.05f*(BonusSteps(0)+ExtraSteps(0,0));
+ float WalkFactor=>trial?(1+.02f*d.up63[2])*(Core63(2)>0?1.25f:1):1+(Master(0)?.1f:0)+.05f*(BonusSteps(0)+ExtraSteps(0,0));
  float Speed=>trial?Speed63:1+(Master(1)?.2f:0)+.25f*Hand(0)+ .04f*(BonusSteps(1)+ExtraSteps(0,1)+ExtraSteps(1,1))+.16f*d.skill[0]+.08f*d.powers[0]+.015f*Types+.01f*MemoryCount;
  bool Fever=>!trial&&d.tempo>=10;
  int Batch=>trial?Batch63:1+d.skill[3]+3*Hand(3)+(Fever?2:0);

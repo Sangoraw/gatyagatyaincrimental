@@ -6,7 +6,7 @@ public partial class PeelStudio {
  void Carry68(Ledger a){
   old67=a!=null&&a.rule67==0;if(a==null)return;
   if(a.up63!=null&&a.up63.Length>4&&a.up63.Length<Ups63)System.Array.Resize(ref a.up63,Ups63);
-  if(a.item63!=null&&a.item63.Length==12)System.Array.Resize(ref a.item63,ItemKinds63);
+  if(a.item63!=null&&a.item63.Length>=12&&a.item63.Length<ItemKinds63)System.Array.Resize(ref a.item63,ItemKinds63);
   tiltSaid68=-1;if(a.lastWin68==0&&a.jackpots63>0)a.lastWin68=a.play63;
   if(a.bottom<6)Settle68(a);if(a.bottom>=Last63)a.ended63=false;
  }

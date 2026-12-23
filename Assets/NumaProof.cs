@@ -107,7 +107,7 @@ public partial class PeelStudio {
   // -numaN: the things of those days from close by, the counter and the television in both ages
   if(Arg63("-numaN")){
    RoofVisit(false);int whole=d.done;hideUI=true;
-   foreach(int f in Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();
+   foreach(int f in Arg63("-deep")?new[]{3,2}:Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();
     for(int i=0;i<spots67.Length+3;i++)for(int m=0;m<(i==0||i>=spots67.Length?2:1);m++){d.bottom=f-1+m;titleClock=toastTime=news=0;hint="";target=0;
      if(i<spots67.Length){V s=spots67[i];bool back=s.z<-5;V at=P(s.x,1.0f,s.z);eye=at+P(back?.7f:-.7f,.62f,back?2.5f:-2.5f);Face(at);}else if(i==spots67.Length){eye=P(1.3f,1.64f,-2.6f);Face(P(.68f,1.5f,.4f));}else if(i==spots67.Length+1){eye=HutAt+P(.5f,1.64f,-3.4f);Face(HutAt+V.up*1.6f);}else{eye=P(13.3f,1.64f,15.2f);Face(P(16,1.3f,18.6f));}
      Era();WalkCamera();ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("n"+(f+1)+"-"+i+"-"+m);}}
@@ -117,7 +117,7 @@ public partial class PeelStudio {
   if(Arg63("-numaG")){
    RoofVisit(false);titleClock=toastTime=news=0;for(int i=0;i<ItemKinds63;i++)d.item63[i]=1+i%4;RefreshShelf63();
    eye=wheel+P(-.2f,.29f,-3.3f);Face(wheel+V.down*.1f);yield return null;yield return end;Shot("g-shelf");Show(Page.Up);yield return end;Shot("g-up");Show(Page.Book);selected63=13;Gallery();yield return end;Shot("g-book");Show(Page.None);
-   for(int i=12;i<ItemKinds63;i++){d.bag.Clear();d.bag.Add(i%6);d.opens63=9;EnterDesk();for(int k=0;k<12;k++){NumaStep(1f/30);Desk63(1f/30,false);}foreach(var q in cups)if(q!=null&&q.pivot)q.pivot.gameObject.SetActive(false);for(var q=catRoll;q;q=q.parent)q.gameObject.SetActive(true);var t=item63[i];t.gameObject.SetActive(true);for(var q=t.parent;q;q=q.parent)q.gameObject.SetActive(true);t.position=cam.ViewportToWorldPoint(P(.5f,.5f,2.0f));t.rotation=cam.transform.rotation*t.localRotation;yield return null;yield return end;Shot("g-item"+i);t.gameObject.SetActive(false);Leave();d.bag.Clear();}
+   for(int i=Arg63("-deep")?24:12;i<ItemKinds63;i++){d.bag.Clear();d.bag.Add(i%6);d.opens63=9;EnterDesk();for(int k=0;k<12;k++){NumaStep(1f/30);Desk63(1f/30,false);}foreach(var q in cups)if(q!=null&&q.pivot)q.pivot.gameObject.SetActive(false);for(var q=catRoll;q;q=q.parent)q.gameObject.SetActive(true);var t=item63[i];t.gameObject.SetActive(true);for(var q=t.parent;q;q=q.parent)q.gameObject.SetActive(true);t.position=cam.ViewportToWorldPoint(P(.5f,.5f,2.0f));t.rotation=cam.transform.rotation*t.localRotation;yield return null;yield return end;Shot("g-item"+i);t.gameObject.SetActive(false);Leave();d.bag.Clear();}
    d.floor=d.bottom=5;d.visited=5;trial=false;StageTower(Goal(6)+200,5);trial=true;d.bottom=5;d.up63[7]=3;d.item63[12]=1;SyncDeck();BuildPile();UpdateGates();Era();eye=P(5.6f,1.5f,-.4f);Face(P(3.0f,.75f,1.9f));for(int i=0;i<60*26;i++){NumaStep(1f/60);if(i%30==0)yield return null;if(i==90||i==200||i==330||i==430||i==560||i==760||i==1000||i==1500){titleClock=toastTime=news=0;Shot("g-robot"+i);}}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
@@ -127,7 +127,7 @@ public partial class PeelStudio {
     string name=Path.GetFileNameWithoutExtension(path),own=Path.Combine(dir,name+".json");File.Copy(path,own,true);noticeTime63=0;d=Fresh();Load63(own);
     Check(noticeTime63<=0&&SoundSave(d)&&Valid63(d),name+" is read: floor "+(d.floor+1)+" bottom "+(d.bottom+1)+" done "+d.done+" things "+Items63);
     d.rooftop=false;RoofVisit(false);SyncDeck();BuildPile();RefreshShelf63();UpdateGates();Era();HelperReset68();titleClock=toastTime=news=0;for(int i=0;i<20;i++)NumaStep(1f/30);
-    if(d.bottom==5&&d.floor==6){Check(!Lit63&&CanDown,name+": the way to the 6th floor is open");eye=P(Lift,1.64f,2);StartRide(-1);for(int i=0;i<160&&riding;i++)Ride(1f/30);Check(d.floor==5&&!riding&&Needed>0,name+": on the 6th floor, "+Needed+" to go");}
+    if(d.bottom==d.floor-1&&d.bottom>=Last63&&d.floor<7){int up=d.floor;Check(!Lit63&&CanDown,name+": the way down is open");eye=P(Lift,1.64f,2);StartRide(-1);for(int i=0;i<160&&riding;i++)Ride(1f/30);Check(d.floor==up-1&&!riding&&Needed>0,name+": one floor down, "+Needed+" to go");}
     if(d.floor==6&&d.bottom==6&&d.rule67==0){while(Needed>0){d.bag.Clear();for(int g=0;g<60&&Needed>0;g++)RushFill67();d.done+=d.bag.Count;d.bag.Clear();}Check(Gate63(),name+": an old 7th floor is finished");for(int i=0;i<170;i++)SlideDoor(1f/30);Check(d.done==Goal(6)&&SoundSave(d),name+": what was left above is gone, done "+d.done);}
     BuildPile();eye=P(-4.4f,1.64f,2.2f);Face(P(2,1,11));WalkCamera();toastTime=titleClock=news=0;yield return null;yield return end;Shot("L-"+name);Check(Store(own),name+" is stored again");
    }
@@ -203,7 +203,7 @@ public partial class PeelStudio {
   }
   // -numaR: the memories that come up with the lights
   if(Arg63("-numaR")){
-   RoofVisit(false);foreach(int f in Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();Era();StartRecall68(f);
+   RoofVisit(false);foreach(int f in Arg63("-deep")?new[]{3,2}:Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();Era();StartRecall68(f);
     foreach(float at in new[]{.12f,.7f,2.4f,3.6f,5.4f,6.4f,8.6f}){recallAge68=at-.001f;Recall68Tick(.001f);titleClock=toastTime=0;ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("r"+(f+1)+"-"+(int)(at*100));}
     recallAge68=99;Recall68Tick(.01f);}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
@@ -211,7 +211,7 @@ public partial class PeelStudio {
   // -numaM: where one can walk, and the shop from many places
   if(Arg63("-numaM")){
    RoofVisit(false);int whole=d.done;
-   foreach(int f in Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.bottom=f;d.visited=f;SyncDeck();BuildPile();UpdateGates();
+   foreach(int f in Arg63("-deep")?new[]{3,2}:Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.bottom=f;d.visited=f;SyncDeck();BuildPile();UpdateGates();
     var map="MAP "+(f+1)+"\n";for(float z=29;z>-8;z-=.5f){map+=z.ToString("00.0").PadLeft(5)+" ";for(float x=-18;x<36;x+=.5f)map+=Blocked(P(x,1.64f,z))?'#':'.';map+="\n";}Debug.Log(map);
     for(int m=0;m<2;m++){d.done=whole;d.bottom=f-m;V[] at={P(-7.5f,1.64f,-4.85f),P(9.5f,1.64f,-5.4f),P(0,1.64f,-6.2f),P(13.6f,1.64f,3),P(10,1.64f,-3),P(-13,1.64f,3),P(20,1.64f,-1),P(0,1.64f,24)};float[] y={30,-30,180,0,60,180,60,0};
      for(int i=0;i<8;i++){titleClock=toastTime=news=0;hint="";target=0;hideUI=true;eye=at[i];yaw=y[i];pitch=0;Era();WalkCamera();ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("m"+(f+1)+"-"+i+"-"+m);}}}
