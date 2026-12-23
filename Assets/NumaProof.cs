@@ -205,9 +205,17 @@ public partial class PeelStudio {
   }
   // -numaDesk: the counter tray on every floor
   if(Arg63("-numaDesk")){
-   for(int n=0;n<=8;n++){int f=Max(0,7-n);trial=false;StageTower(Goal(Min(7,f+1))+(n==0?0:200),f);trial=true;d.floor=d.visited=f;d.bottom=7-n;d.up63[4]=3;SyncDeck();BuildPile();UpdateGates();Era();for(int i=0;i<14;i++)d.bag.Add(i%6);d.opens63=31+n;
+   for(int n=0;n<=8;n++){int f=Max(0,7-n);trial=false;StageTower(Goal(Min(7,f+1))+(n==0?0:200),f);trial=true;d.floor=d.visited=f;d.bottom=7-n;d.up63[4]=n==8?8:n==6?6:3;d.item63[6]=1;if(n==8)d.up63[1]=25;SyncDeck();BuildPile();UpdateGates();Era();for(int i=0;i<(n==8?70:14);i++)d.bag.Add(i%6);d.opens63=31+n;
     EnterDesk();for(int i=0;i<60;i++){NumaStep(1f/60);Desk63(1f/60,false);}yield return end;Capture();File.WriteAllBytes(Path.Combine(dir,"t"+n+"a.jpg"),capture.EncodeToJPG(90));
     OpenReward();for(int i=0;i<48;i++){NumaStep(1f/60);Desk63(1f/60,false);}yield return end;Capture();File.WriteAllBytes(Path.Combine(dir,"t"+n+"b.jpg"),capture.EncodeToJPG(90));Leave();}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
+  // -numaMap: where one can walk on each floor
+  if(Arg63("-numaMap")){
+   for(int f=7;f>=0;f--){trial=false;StageTower(Goal(Min(7,f+1)),f);trial=true;d.floor=d.visited=d.bottom=f;d.rooftop=false;RoofVisit(false);SyncDeck();BuildPile();UpdateGates();Era();
+    const float s=.5f;int nx=88,nz=88;float x0=-22,z0=-14;var seen=new bool[nx,nz];var q=new System.Collections.Generic.Queue<(int,int)>();int sx=RoundToInt((-3-x0)/s),sz=RoundToInt((-4-z0)/s);q.Enqueue((sx,sz));seen[sx,sz]=true;
+    while(q.Count>0){var (a,b)=q.Dequeue();foreach(var (i,j) in new[]{(1,0),(-1,0),(0,1),(0,-1)}){int u=a+i,v=b+j;if(u<0||v<0||u>=nx||v>=nz||seen[u,v])continue;if(Blocked(P(x0+u*s,1.64f,z0+v*s)))continue;seen[u,v]=true;q.Enqueue((u,v));}}
+    var sb=new System.Text.StringBuilder("MAP "+(f+1)+"\n");for(int b=nz-1;b>=0;b--){sb.Append((z0+b*s).ToString("+00.0;-00.0")+" ");for(int a=0;a<nx;a++)sb.Append(seen[a,b]?'.':'#');sb.Append('\n');}File.WriteAllText(Path.Combine(dir,"map"+(f+1)+".txt"),sb.ToString());}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace

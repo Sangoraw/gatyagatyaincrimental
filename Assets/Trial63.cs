@@ -18,7 +18,7 @@ public partial class PeelStudio {
  // ---------------------------------------------------------------- economy
  static readonly string[] upName63={"もらえるコイン","大きなカゴ","手ぎわ","ひとつかみ","まとめ開封","沼の賞金","タイムサービス","お手伝いロボット","金のカプセル"};
  static readonly float[] upBase63={60,55,72,900,260,180,340,26000,600000},upGrow63={1.32f,1.62f,1.36f,5,4.2f,1.6f,1.85f,2.6f,2.1f};
- static readonly int[] upMax63={999,20,60,5,5,60,14,5,9},upIcon63={8,1,0,2,3,4,5,6,7};
+ static readonly int[] upMax63={999,25,60,7,8,60,14,5,9},upIcon63={8,1,0,2,3,4,5,6,7};
  const int Ups63=9;
  int Core63(int f)=>d.item63[First63(f)];
  int Items63{get{int n=0;foreach(int v in d.item63)n+=v;return n;}}
