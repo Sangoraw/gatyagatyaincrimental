@@ -167,6 +167,19 @@ public partial class PeelStudio {
     yield return null;}
    Debug.Log("ROOF CAMERA "+seen+" moments, shots "+string.Join(",",used)+", nearest over a plate "+close.ToString("0.00")+" ("+where+")");Check(close>.9f,"the roof camera never goes into or behind a plate");Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaZ: the real screen (not the film's) in the size the window was given
+  if(Arg63("-numaZ")){
+   realGui68=true;
+   IEnumerator Real(string n){for(int i=0;i<4;i++)yield return null;yield return end;var t=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(dir,n+".jpg"),t.EncodeToJPG(88));Destroy(t);}
+   StageTower(Goal(6)+300,5);trial=true;d.floor=d.bottom=d.visited=5;d.item63[12]=1;d.helperMet68=1;for(int i=0;i<Ups63;i++)d.up63[i]=2;for(int i=0;i<ItemKinds63;i++)d.item63[i]=i%4;d.coins=1234567;d.returns63=9;wake63=9;d.opens63=30;d.rushes67=2;d.memories=224;d.motion63=1;SyncDeck();RoofVisit(false);BuildPile();RefreshShelf63();UpdateGates();Era();roomCam.enabled=true;
+   for(int big=0;big<2;big++){d.bigText63=big==1;string z=big==1?"b":"a";titleClock=toastTime=news=0;for(int i=0;i<12;i++)d.bag.Add(i%6);BuildPile();
+    Stand(P(-3f,1.64f,2.5f),P(-3,1.6f,8));LookFor();for(int i=0;i<10;i++)NumaStep(1f/30);yield return Real(z+"1-walk");
+    Show(Page.Up);yield return Real(z+"2-up");Show(Page.Options);yield return Real(z+"3-options");Show(Page.Book);yield return Real(z+"4-book");Show(Page.Diary);yield return Real(z+"5-diary");Show(Page.None);
+    EnterDesk();for(int i=0;i<40;i++){NumaStep(1f/30);Desk63(1f/30,false);}yield return Real(z+"6-desk");Leave();d.bag.Clear();
+    d.queue63=12;Show(Page.Bingo);for(int i=0;i<150;i++)NumaStep(1f/30);yield return Real(z+"7-roof");Show(Page.None);
+    letter=9;yield return Real(z+"8-letter");letter=-1;Show(Page.Gate);yield return Real(z+"9-gate");Show(Page.None);}
+   Debug.Log("NUMA COMPLETE "+Screen.width+"x"+Screen.height);Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};
