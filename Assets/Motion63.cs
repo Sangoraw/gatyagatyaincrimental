@@ -52,7 +52,7 @@ public partial class PeelStudio {
   gain63+=worth63[i];gainPops63++;gainAge63=0;flare63[i]=1;if(goldCup63[i]){goldAge63=0;Open63Voice("coins",.85f,1.1f);Open63Voice("gold",1,1);Pitch63(bell,.7f,1.05f);hitV63-=2.5f;}
   int[] scale={0,2,4,7,9,12,14,16,19,21,24};float pitch=Pow(2,scale[Min(order,10)]/24f);
   Pitch63(pop,.68f+.03f*order,pitch);Pitch63(airPop,.6f+.04f*order,.9f+.05f*order);Open63Voice("open",.75f,Pow(2,scale[Min(order,10)]/36f));
-  pour63[i]=goldCup63[i]?120:rush67?9:laidOut==1?30:laidOut<4?21:16;
+  pour63[i]=goldCup63[i]?120:toughOpen68?46:rush67?9:laidOut==1?30:laidOut<4?21:16;
   kick63=.55f;
   if(d.motion63!=1){Bump63(laidOut==1?1.5f:1);landed63[i]=true;}
   if(order==(memory63>=0?laidOut-2:laidOut-1)){

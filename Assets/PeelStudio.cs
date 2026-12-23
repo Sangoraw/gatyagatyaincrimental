@@ -375,8 +375,8 @@ public partial class PeelStudio : MonoBehaviour {
   Strain(heldAtGrab+(dy-3)*Unlatch/Stroke);
  }
  void Strain(float target){
-  if(state==Step.Open){state=Step.Reveal;age=0;pulls=0;tooth=-1;}
-  if(state!=Step.Reveal||prize>=0||target<=age)return;
+  if(state==Step.Open){state=Step.Reveal;age=0;pulls=0;tooth=-1;if(trial)ToughStart68();}
+  if(state!=Step.Reveal||prize>=0||target<=age||ToughHolds68(target))return;
   float prev=age;
   age=Min(target,Unlatch);
   recentPull+= (age-prev)/Unlatch;

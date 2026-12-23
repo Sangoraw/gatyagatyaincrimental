@@ -176,12 +176,12 @@ public partial class PeelStudio {
   take=Min(Batch,d.bag.Count);if(take<1)throw new System.InvalidOperationException();
   d.bag.CopyTo(0,openingColors,0,take);d.shellColor57=openingColors[0];
   d.bag.RemoveRange(0,take);int before=d.done;d.done+=take;d.pending+=take;
-  earn=0;found="";prizeCode=4;bonusToys=featured=0;memory63=-1;new63=false;d.tempo=0;d.opens63++;best63=Max(best63,take);
+  earn=0;found="";prizeCode=4;bonusToys=featured=0;memory63=-1;new63=false;d.tempo=0;toughOpen68=toughOn68&&tough68==0&&ToughAt68(d.opens63);toughOn68=false;if(toughOpen68){goldAge63=0;hitV63-=3;shake63=1.2f;Open63Voice("coins",.9f,1);Open63Voice("reach2",.7f,1.3f);}d.opens63++;best63=Max(best63,take);
   float mult=Mult63;int at=-1;goldOpen63=false;for(int i=0;i<take;i++){goldCup63[i]=d.motion63>0&&GoldAt63(before-Skip63+i+1);goldOpen63|=goldCup63[i];}
   for(int i=0;i<take;i++){
    int id=Find63(before+i+1,memory63>=0||goldOpen63||rush67);results[i]=4;prizeDye[i]=0;worth63[i]=0;
    if(id>=0){memory63=id;at=i;continue;}
-   int v=Max(1,RoundToInt(Base63*mult*(.5f+Next(81)/100f)*(goldCup63[i]?GoldTimes63:1)));if(goldCup63[i])d.gold63++;worth63[i]=v;earn+=v;
+   int v=Max(1,RoundToInt(Base63*mult*(.5f+Next(81)/100f)*(goldCup63[i]?GoldTimes63:1)*(toughOpen68?ToughTimes68:1)));if(goldCup63[i])d.gold63++;worth63[i]=v;earn+=v;
   }
   if(at>0){worth63[at]=worth63[0];worth63[0]=0;}
   Earn68(earn,false);unswept63+=earn;
@@ -197,7 +197,7 @@ public partial class PeelStudio {
   hold63=0;Lids64Clear();
   if(memory63>=0){at63[0]=t+(order>0?.4f:.34f);hold63=at63[0];t=at63[0];}
   else{t=0;for(int i=0;i<laidOut;i++)t=Max(t,at63[i]);}
-  end63=ReleaseDelay+t+(memory63>=0?(d.item63[memory63]==1?3.1f:2.1f):laidOut>1?.4f:.27f)+(goldOpen63?1.15f:0);
+  end63=ReleaseDelay+t+(memory63>=0?(d.item63[memory63]==1?3.1f:2.1f):laidOut>1?.4f:.27f)+(goldOpen63?1.15f:toughOpen68?.75f:0);
   wait63=0;dirty=true;sinceSweep63++;
  }
  float Side63=>wait63-ReleaseDelay;
@@ -299,7 +299,7 @@ public partial class PeelStudio {
   if(before>stop+.02f&&age<=stop+.02f)Pitch63(tap,.3f,.8f);
  }
  void Desk63(float dt,bool real){
-  enter63+=dt;gainAge63+=dt;goldAge63+=dt;goldShow63+=dt;Look63Gold();for(int i=0;i<11;i++)flare63[i]=Max(0,flare63[i]-dt*3.6f);kick63*=Exp(-dt*6);shake63*=Exp(-dt*9);
+  enter63+=dt;gainAge63+=dt;goldAge63+=dt;goldShow63+=dt;toughAge68+=dt;Look63Gold();for(int i=0;i<11;i++)flare63[i]=Max(0,flare63[i]-dt*3.6f);kick63*=Exp(-dt*6);shake63*=Exp(-dt*9);
   CoinTick63(dt);HalfTick63(dt);Crate64Tick(dt);RushTick67(dt);
   if(leave63>=0){
    leave63+=dt;
@@ -409,7 +409,7 @@ public partial class PeelStudio {
   if(gainPops63>1)InkLabel(gainPops63+" 個",x+size*(1.1f+.36f*Coin68(RoundToInt(gain63)).Length),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){
-  if(!rush67&&rushOver67>2.5f||rush67&&rushAge67>1.1f)Gain63Draw();Gold63Hud();Rush67Hud();
+  if(!rush67&&rushOver67>2.5f||rush67&&rushAge67>1.1f)Gain63Draw();Gold63Hud();Tough68Hud();Rush67Hud();
   if(!rush67&&rushOver67>2.5f&&prize<0&&leave63<0&&(jackpot63<.9f||jackpot63>7.4f)){
    string s=state==Step.Turn?"左右に回して、黄色い端を探す":state==Step.Peel?"横に引いて、テープを剥がす":d.motion63==2?"押したまま、ぎゅっとにぎる":d.motion63==3?"押したまま、左右にひねる":dragging||age>0&&state==Step.Reveal?"そのまま上へ！　離すと少し戻る":"上に引いて開ける";
    PatchAt(ticketBlue,new Rect(W/2-215,14,430,50));Txt(s,W/2-210,17,420,42,20,Paper);
