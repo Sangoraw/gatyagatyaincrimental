@@ -233,7 +233,7 @@ public partial class PeelStudio {
   Swell63("+"+jackpotShown63.ToString("N0"),W/2+3,y+136*size+4,grow,68,"4A0A06");Swell63("+"+jackpotShown63.ToString("N0"),W/2,y+136*size,grow,68,"FFFFFF");
  }
  void Reach63Band(float x,float y,float w,float scale){
-  if(callAge63>1.7f||jackpot63>=0)return;float t=callAge63,a=Clamp01(t*8)*(1-Clamp01((t-1.35f)/.35f)),slide=(1-Smooth(t/.18f))*w*.5f;
+  if(callAge63>1.7f||jackpot63>=0)return;float t=callAge63,a=Clamp01(t*8)*(1-Clamp01((t-1.35f)/.35f)),slide=(1-Smooth(t/.18f))*w*(scale<.9f?.03f:.5f);
   float h=(callLevel63==3?96:66)*scale;Pad(x,y-h/2,w,h,callLevel63==3?heatInk68[Max(1,callHeat68)]:"15524C",.92f*a,0);Pad(x,y-h/2-5*scale,w,3*scale,"FFD54A",a,0);Pad(x,y+h/2+2*scale,w,3*scale,"FFD54A",a,0);
   if(a>.5f)Txt(call63,x+slide,y-h/2,w,h,Max(8,RoundToInt(Min((callLevel63==3?58:38)*scale,(w-14)/Max(1,call63.Length*.80f)))),callLevel63==3?"FFE98A":Paper);
  }

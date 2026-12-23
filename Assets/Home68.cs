@@ -44,9 +44,11 @@ public partial class PeelStudio {
   int id=-1;for(int i=0;i<ItemKinds63&&id<0;i++)if(d.home68[i]==1)id=i;
   d.home68[id]=2;d.mailAt68=d.opens63+MailAfter68;mailRest68=0;mailPay68=Thanks68;Earn68(mailPay68,false);mail68=id;mailAge68=0;PinRefresh68();dirty=true;Save();Voice63("ding",.7f,.9f);
  }
+ // under whatever stands at the top right, and clear of the cards in the middle
+ float Mail68Top=>Max(Order68&&d.floor<=d.bottom?OrderTop68+58:ShownLoose>0?168:132,!AtDesk&&(orderDone68<3.4f||Order68&&orderSay68<5.2f||giantSay68<3.4f&&giantIn68||giantBurst68>1.7f||lostAge68<4.6f)?206:0);
  void Mail68Hud(){
   if(mail68<0||menu!=Page.None||opening!=0||recall68>=0||letter>=0||d.rooftop&&!Restored)return;
-  float a=Smooth(mailAge68/.3f)*Smooth((8.5f-mailAge68)/.4f),w=452,h=158,x=W-w-18+40*(1-a),y=Order68&&d.floor<=d.bottom?OrderTop68+58:ShownLoose>0?168:132;if(a<=.02f)return;
+  float a=Smooth(mailAge68/.3f)*Smooth((8.5f-mailAge68)/.4f),w=452,h=158,x=W-w-18+40*(1-a),y=Mail68Top;if(a<=.02f)return;
   Pad(x+4,y+6,w,h,"2A1410",.4f*a,4);Pad(x,y,w,h,"FBF4DF",a,4);Pad(x,y,w,30,"B3261E",.92f*a,4);
   if(a<.6f)return;
   Txt("町から、はがきが届いた",x+14,y,w-28,30,16,"FFF3C4",true);
