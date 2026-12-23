@@ -62,7 +62,7 @@ public partial class PeelStudio {
    if(a>.6f){Txt(itemName63[id]+(lostNew68?"":"　 "+d.item63[id]+"つ目"),x+26,y+9,w-190,38,24,"843428",true);Txt(itemDate63[id][e],x+w-176,y+12,160,32,16,"7A5A48");Txt(itemLine63[id][e],x+26,y+48,w-46,34,19,"412D22",true);
     Txt("落とし物の中から　　もらえるコイン ＋5%　　＋"+Coin68(lostPay68)+" コイン",x+26,y+h-34,w-46,28,16,"1F6B66",true);}
   }
-  int have=LostFound68(d.floor);if(have>=LostEach68)return;bool lit=d.floor>d.bottom;if(!lit&&have==0&&LostAll68==0)return;
+  int have=LostFound68(d.floor);if(have>=LostEach68)return;bool lit=d.floor>d.bottom;if(!lit&&have==0)return;
   string way="";if(lit){int near=-1;float best=1e9f;for(int i=0;i<LostEach68;i++)if(Lost68Here(i)){V g=lostAt68[d.floor*LostEach68+i]-eye;g.y=0;if(g.magnitude<best){best=g.magnitude;near=i;}}if(near>=0){V g=lostAt68[d.floor*LostEach68+near]-eye;float a=DeltaAngle(yaw,Atan2(g.x,g.z)*Rad2Deg);way="　　"+(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+" "+CeilToInt(best)+" m";}}
   PatchAt(ticketBlue,new Rect(20,148,lit?262:176,34));Txt("落とし物　"+have+" / "+LostEach68+way,30,148,lit?242:156,34,16,lit?BoardLemon:Paper);
  }

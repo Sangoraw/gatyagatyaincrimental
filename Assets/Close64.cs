@@ -79,7 +79,7 @@ public partial class PeelStudio {
   if(rush67||prize<0||d.motion63==0||leave63>=0||jackpot63>.9f&&jackpot63<7.4f)return;
   int open=Open64;
   if(open>0&&Side63>LastPop63+LidTime63*.8f){float y=memory63>=0?H-66:14;PatchAt(ticketBlue,new Rect(W/2-215,y,430,50));Txt(open>1?"ふたを 1個ずつ 押し込んで閉める　　あと "+open+" 個":"ふたを下へ押し込んで閉める",W/2-210,y+3,420,42,20,Paper);
-   int n=near64>=0&&Ready64(near64)?near64:Next64;if(n>=0){V v=Lid64View(n);float up=Size63*.95f/(5.05f*Tan(cam.fieldOfView*Deg2Rad/2)*2),bob=9*Abs(Sin(Time.time*5));Txt("▼",v.x*W-30,(1-v.y-up)*H-88+bob,60,50,34,Sun);}}
+   int n=memory63>=0&&prize>=0?-1:near64>=0&&Ready64(near64)?near64:Next64;if(n>=0){V v=Lid64View(n);float up=Size63*.95f/(5.05f*Tan(cam.fieldOfView*Deg2Rad/2)*2),bob=9*Abs(Sin(Time.time*5));Txt("▼",v.x*W-30,(1-v.y-up)*H-88+bob,60,50,34,Sun);}}
   if(crateCount64>0){V at=cam.WorldToViewportPoint(crate64.position-V.up*.10f);Pad(at.x*W-52,(1-at.y)*H-17,104,34,"102B2C",.86f,8);Txt(crateCount64+" 個",at.x*W-52,(1-at.y)*H-17,104,34,20,Sun);}
  }
 

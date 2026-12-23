@@ -48,7 +48,7 @@ public partial class PeelStudio {
    case 3:return "一度に "+Scoop63+" 個"+(Full63(i)?"":"　→　"+(Scoop63+1)+" 個");
    case 5:return Open63(5)?"貯まる賞金 ＋"+12*l+"%"+(Full63(i)?"":"　→　＋"+12*(l+1)+"%"):"屋上の台で大当たりを出すと使えます";
    case 7:return Open63(7)?HelperText68(l)+(Full63(i)?"":"　→　"+HelperText68(l+1)):"6階で見つかる、青い腕のロボットが手伝います";
-   case 8:return Open63(8)?(GoldEvery63)+" 個に 1 個"+(Full63(i)?"":"　→　"+(GoldEvery63-2)+" 個に 1 個"):"4階へ降りると使えます";
+   case 8:return Open63(8)?(GoldEvery63)+" 個に 1 個"+(Full63(i)?"":"　→　"+(GoldEvery63-2)+" 個に 1 個"):"4階から、出る回数をふやせます";
    case 6:return Open63(6)?RushText67(d.up63[6])+(Full63(i)?"":"　→　"+RushText67(d.up63[6]+1)):"一度タイムサービスを迎えると使えます";
    default:return Open63(4)?"一度に "+Batch63+" 個"+(Full63(i)?"":"　→　"+(Batch63+1)+" 個"):"一つ開けると使えます";
   }
@@ -383,6 +383,7 @@ public partial class PeelStudio {
  float gainAge63=99,gain63;int gainPops63;
  long Shown63=>System.Math.Max(0L,d.coins-(sweep63>=0?RoundToInt(unswept63*(1-Clamp01((sweep63-.25f)/.55f))):unswept63)-(jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:0));
  void Cash63(){
+  if(rush67)return;
   PatchAt(ticketBlue,new Rect(W-262,15,245,61),1);
   float bump=sweep63>.3f?3*Abs(Sin(sweep63*26)):0;
   Pad(W-244,31-bump*.5f,28,28,"B35712",1,14);Pad(W-242,33-bump*.5f,24,24,"FFCB33",1,12);
@@ -406,7 +407,7 @@ public partial class PeelStudio {
  void Gain63Draw(){
   if(gainAge63>1.5f||gain63<1)return;float a=gainAge63,pop=1+.42f*Exp(-a*13)*Cos(a*34),out63=Clamp01((a-1.15f)/.35f);
   int size=RoundToInt(Min(78,38+5*gainPops63+3.2f*Log(1+gain63,2))*pop*(1-.3f*out63));if(size<8||out63>=1)return;
-  bool board63=jackpot63>=0&&jackpot63<7.4f;float x=W*.5f,y=H*(board63?.36f:.255f)-14*Smooth(a*3)-30*out63;string say="+"+Coin68(RoundToInt(gain63));Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
+  bool board63=jackpot63>=0&&jackpot63<7.4f;bool card=memory63>=0&&prize>=0;float x=W*(card?.80f:.5f),y=H*(board63?.36f:card?.30f:.255f)-14*Smooth(a*3)-30*out63;if(card)size=Min(size,46);string say="+"+Coin68(RoundToInt(gain63));Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
   if(gainPops63>1)InkLabel(gainPops63+" 個",x+size*(1.1f+.36f*Coin68(RoundToInt(gain63)).Length),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){

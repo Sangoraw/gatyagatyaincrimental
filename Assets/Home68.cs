@@ -36,7 +36,7 @@ public partial class PeelStudio {
  void Mail68Tick(float dt){
   if(!trial||d==null||d.home68==null)return;
   if(later68>=0&&!AtDesk&&menu==Page.None&&opening==0&&!riding){int f=later68;later68=-1;if(!d.rooftop&&f==d.floor)StartRecall68(f);return;}
-  if(mail68>=0){mailAge68+=dt;if(mailAge68>8.5f)mail68=-1;return;}
+  if(mail68>=0){if(rushOver67>=2.6f||rush67)mailAge68+=dt;if(mailAge68>8.5f)mail68=-1;return;}
   if(menu!=Page.None||opening!=0||recall68>=0||letter>=0||riding||aboard||jackpot63>=0||rush67||AtDesk&&prize>=0&&memory63>=0)return;
   mailRest68+=dt;
   if(!hinted68&&Waiting68>0&&Posted68==0&&Replied68==0&&!AtDesk&&toastTime<=0){hinted68=true;Tell("重なった品は、棚から持ち主に返せる　（B）");}
@@ -47,12 +47,12 @@ public partial class PeelStudio {
  // under whatever stands at the top right, and clear of the cards in the middle
  float Mail68Top=>Max(Order68&&d.floor<=d.bottom?OrderTop68+58:ShownLoose>0?168:132,!AtDesk&&(orderDone68<3.4f||Order68&&orderSay68<5.2f||giantSay68<3.4f&&giantIn68||giantBurst68>1.7f||lostAge68<4.6f)?206:0);
  void Mail68Hud(){
-  if(mail68<0||menu!=Page.None||opening!=0||recall68>=0||letter>=0||d.rooftop&&!Restored)return;
+  if(mail68<0||rushOver67<2.6f&&!rush67||menu!=Page.None||opening!=0||recall68>=0||letter>=0||d.rooftop&&!Restored)return;
   float a=Smooth(mailAge68/.3f)*Smooth((8.5f-mailAge68)/.4f),w=452,h=158,x=W-w-18+40*(1-a),y=Mail68Top;if(a<=.02f)return;
   Pad(x+4,y+6,w,h,"2A1410",.4f*a,4);Pad(x,y,w,h,"FBF4DF",a,4);Pad(x,y,w,30,"B3261E",.92f*a,4);
   if(a<.6f)return;
   Txt("町から、はがきが届いた",x+14,y,w-28,30,16,"FFF3C4",true);
-  Pad(x+w-50,y+35,34,38,"D8E4E0",1,2);PrintAt(stickers[8],new Rect(x+w-47,y+40,28,28));
+  Pad(x+w-52,y+36,36,42,"FFFFFF",1,2);Pad(x+w-50,y+38,32,38,giantTint68[7-mail68/6],1,1);Txt("八花",x+w-52,y+36,36,30,13,"FFF6D9");Txt((8-mail68/6)+"階",x+w-52,y+55,36,20,11,"FFF6D9");
   Txt(itemName63[mail68]+"を返した人より",x+18,y+40,w-96,26,15,"7A5A48",true);
   Txt(reply68[mail68],x+18,y+80,w-36,30,Min(19,FloorToInt((w-40f)/reply68[mail68].Length)),"412D22",true);
   Txt("＋"+Coin68(mailPay68)+" コイン　　もらえるコイン ＋10%",x+18,y+h-34,w-36,28,16,"1F6B66",true);

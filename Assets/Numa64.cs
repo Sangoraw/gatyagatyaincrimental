@@ -121,7 +121,7 @@ public partial class PeelStudio {
  void Hut63Look(){
   float beat=jackpot63>=0?13:reach63==2?7:reach63==1?4:1.5f;
   for(int i=0;i<3;i++){bool lit=wake63>.5f&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*15)%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
-  LeftSign63();string pot="貯まった賞金　"+Coin68(PotShown63)+" コイン";if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
+  LeftSign63();string pot="貯まった賞金　"+Coin68(PotShown63)+" コイン";potText64.gameObject.SetActive(menu!=Page.Bingo);if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
  }
  int PotShown63=>jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:RoundToInt(Min(1.9e9f,d.potCoin63));
 
@@ -253,8 +253,8 @@ public partial class PeelStudio {
   if(dim<.5f&&(jackpot63<0||jackpot63>6)){if(Btn("お店に戻る　E",W/2-135,H-76,270,52))Show(Page.None);}
  }
  void Pip63Draw(){
-  if(!Pip63){pipOpen63=0;return;}pipOpen63=Min(1,pipOpen63+Time.deltaTime*(Event.current.type==EventType.Repaint?5:0));
-  bool high=reach63==2||jackpot63>=0;float w=(high?404:292)*Smooth(pipOpen63),h=w*.75f,x=22,y=AtDesk?memory63>=0&&prize>=0?178:154:H-h-96;if(w<20)return;
+  if(!Pip63||rushOver67<2.6f&&!rush67){pipOpen63=0;return;}pipOpen63=Min(1,pipOpen63+Time.deltaTime*(Event.current.type==EventType.Repaint?5:0));
+  bool high=reach63==2||jackpot63>=0;float w=(high&&!(AtDesk&&Batch63>4)?404:292)*Smooth(pipOpen63),h=w*.75f,x=22,y=AtDesk?memory63>=0&&prize>=0?178:154:H-h-96;if(w<20)return;
   bool blink=high&&(int)(Time.time*6)%2==0;Pad(x-8,y-8,w+16,h+16,blink?"FFD54A":"7A2A1A",1,14);PrintAt(tvPicture63,new Rect(x,y,w,h));
   if(pipOpen63<1)return;Reach63Band(x,y+h*.45f,w,.62f);
   Pad(x,y+h-28,w,28,"102B2C",.82f,0);Txt(jackpot63>=0?"屋上中継　大当たり！":Fever68?"福タイム　あと "+d.fuku68+" 回":"屋上中継　　賞金 "+Coin68(PotShown63),x+8,y+h-28,w-100,28,15,Sun,true);Txt("T  大きく",x+w-94,y+h-28,88,28,14,Paper);

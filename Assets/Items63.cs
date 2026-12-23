@@ -109,13 +109,13 @@ public partial class PeelStudio {
    case 7:{ // a child's spoon with a little flower pressed in the handle
      g.localEulerAngles=P(-12,18,28);
      float Half(float t)=>t<.36f?.165f*Pow(Max(0,Sin(PI*Clamp01(t/.36f+.0f)*.93f)),.62f)*(1-.12f*t/.36f):Lerp(.030f,.062f,Smooth((t-.45f)/.5f))*(t>.955f?Sqrt(Max(0,1-Pow((t-.955f)/.045f,2))):1);
-     Part63(g,170,()=>Skin63(14,70,(u,v)=>{float w=v<.36f?Max(.03f*Smooth((v-.2f)/.16f),Half(v)):Half(v),x=(u*2-1),y=.46f-v*.96f,bowl=v<.37f?Sin(PI*Clamp01(v/.37f)):0;return P(x*w,y,-.055f*Sin(v*PI)+.12f*bowl*(1-x*x)+(v>.34f?.012f*x*x:0));},.022f),silver);
+     Part63(g,170,()=>Skin63(14,70,(u,v)=>{float w=v<.36f?Max(.03f*Smooth((v-.2f)/.16f),Half(v)):Half(v),x=(u*2-1),y=.46f-v*.96f,bowl=v<.37f?Sin(PI*Clamp01(v/.37f)):0;return P(x*w,y,-.055f*Sin(v*PI)+.12f*bowl*(1-x*x)+(v>.34f?.012f*x*x:0));},.022f),Paint("838C92",.93f));
      for(int i=0;i<5;i++)Ball(g,Paint("F0F6F6",1),.022f*Sin(i*1.2566f),-.40f+.022f*Cos(i*1.2566f),-.035f,.013f,.013f,.007f);Ball(g,gold,0,-.40f,-.038f,.010f,.010f,.007f);}break;
    case 8:{ // the last number of the day
      g.localEulerAngles=P(0,0,-8);Material pink=Paint("F3B8A0",.12f);
      Part63(g,180,()=>{var l=new List<Vector2>();for(int i=0;i<=10;i++)l.Add(new Vector2(.25f-.05f*i,.38f-(i%2==0?0:.028f)));for(int i=0;i<=16;i++)l.Add(new Vector2(-.25f+.5f*i/16f,-.36f-.03f*(((i*5)%7)/7f)));return Cut63(l.ToArray(),.02f,.005f);},pink);
      Part63(g,181,()=>Cut63(RoundRect63(.43f,.13f,.01f),.006f,.002f),red,P(0,.255f,-.012f));
-     Word(g,"食 券",P(0,.255f,-.022f),.13f,"FFF6D9");Word(g,"ファミリー食堂",P(0,.145f,-.016f),.064f,"8A3326");Word(g,"108",P(-.035f,-.03f,-.016f),.215f,"3E2A2A");Word(g,"番",P(.205f,-.09f,-.016f),.07f,"3E2A2A");Word(g,"お子様ランチ",P(0,-.215f,-.016f),.075f,"8A3326");Word(g,"一枚限り有効",P(0,-.3f,-.016f),.046f,"8A3326");
+     Word(g,"食 券",P(0,.255f,-.022f),.13f,"FFF6D9");Word(g,"ファミリー食堂",P(0,.145f,-.016f),.052f,"8A3326");Word(g,"108",P(-.035f,-.03f,-.016f),.215f,"3E2A2A");Word(g,"番",P(.205f,-.09f,-.016f),.07f,"3E2A2A");Word(g,"お子様ランチ",P(0,-.215f,-.016f),.062f,"8A3326");Word(g,"一枚限り有効",P(0,-.3f,-.016f),.046f,"8A3326");
      }break;
    case 9:{ // one is left; the other has already been eaten
      V a0=P(0,.40f,0),l1=P(-.20f,-.10f,0),r1=P(.19f,-.02f,.02f);

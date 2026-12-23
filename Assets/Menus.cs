@@ -68,7 +68,7 @@ public partial class PeelStudio {
    }
   }else{
    Pad(W/2-5,H/2-5,10,10,Dark,.95f,5);Pad(W/2-3,H/2-3,6,6,Paper,1,3);
-   if(!riding&&(d.bag.Count>0||Loose>0)){
+   if(!riding&&!(trial&&rushOver67<2.6f)&&(d.bag.Count>0||Loose>0)){
     bool recycle=d.bag.Count==0&&Loose>0;
     var at=roomCam.WorldToViewportPoint(recycle?trial?Mouth64+V.up*.45f:bingoPos+V.up*1.6f:desk+V.forward*Booth+V.up*.49f);
     float spotX=Clamp(at.x*W,91,W-91),spotY=Clamp(H-at.y*H,127,H-137);
@@ -80,6 +80,7 @@ public partial class PeelStudio {
     }
    }
    if(hint!=""&&!(trial&&rushOver67<2.4f)){float hy=trial&&target==20?H*.70f-52:trial&&target==4?H/2+168:trial&&(target==11||target>=13||lostAim68&&target<0)?H/2+112:H/2+29;PatchAt(ticketBlue,new Rect(W/2-146,hy,292,43));Txt((target>0?"E   /   ":"")+hint,W/2-146,hy,292,43,17,Mint);}
+   if(trial&&giantBurst68>1.7f)return;
    string guide=d.pending>0?"開封台の左にある回収機へ":d.bag.Count>0&&d.bag.Count>=BagMax?"カゴ満杯！  開封台へ":Hand(1)>0?"長押しで山をなぞって連続収集":d.bag.Count>0?"開封台へ運ぼう    Tab で開ける順番を変更":Piled>0?"山の好きなカプセルに照準を合わせてクリック":"片づけ完了！";
    if(d.bag.Count>=2&&d.pending==0)guide=(d.bag.Count>=BagMax?"満杯！ 開封台へ　":"")+"次は "+colorNames[d.bag[0]]+"　　ホイールで順番を変更";
    if(d.pending==0&&d.bag.Count==0&&Piled>0&&d.skill[1]>0&&d.tickets.Length>=3&&d.marked==0)guide="開封台の左にあるビンゴでカラーコインを使えます";
@@ -102,7 +103,7 @@ public partial class PeelStudio {
    if(lineClock>0)Pad(W-245,H-37,207*Clamp01(lineClock),5,d.auto?Mint:Dim,1,1);}
   }
   PatchAt(ShownBag>=BagMax?ticketRed:ticketBlue,new Rect(16,H-94,247,80),-1);
-  Txt(rush67?"山から　どんどん！":"カゴ    "+ShownBag+" / "+BagMax+(ShownBatch>1?"     "+(AtDesk&&!Shell?laidOut+"個開封":"最大 ×"+ShownBatch):""),34,H-93,218,31,17,Paper,true);
+  Txt(rush67?"山から　どんどん！":"カゴ    "+(trial&&ShownBag>BagMax?BagMax+" ＋"+(ShownBag-BagMax):ShownBag+" / "+BagMax)+(ShownBatch>1?"     "+(AtDesk&&!Shell?laidOut+"個開封":"最大 ×"+ShownBatch):""),34,H-93,218,31,17,Paper,true);
   DrawBasket();
  }
  bool realGui68;   // the check of other window sizes looks at the real screen

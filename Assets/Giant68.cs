@@ -113,10 +113,10 @@ public partial class PeelStudio {
   if(d.rooftop||riding||opening!=0||recall68>=0||AtDesk||menu!=Page.None)return;
   if(giantSay68<3.4f&&giantIn68&&giantBurst68<0){float a=Smooth(giantSay68/.25f)*Smooth((3.4f-giantSay68)/.3f);Pad(0,H*.17f,W,60,"8E2A1E",.92f*a,0);if(a>.6f)Txt("山の奥から、大玉が転がり出てきた！",0,H*.17f,W,60,28,"FFE9A8");}
   if(giantIn68&&giantBurst68<0&&giantAge68>2.6f){
-   int y=LostFound68(d.floor)<LostEach68&&(d.floor>d.bottom||LostAll68>0)?186:148;V g=GiantAt-eye;g.y=0;float a=DeltaAngle(yaw,Atan2(g.x,g.z)*Rad2Deg);PatchAt(ticketRed,new Rect(20,y,262,34));Txt("大玉カプセル　　"+(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+" "+CeilToInt(g.magnitude)+" m",30,y,242,34,16,"FFF0C0");
+   int y=LostFound68(d.floor)<LostEach68&&(d.floor>d.bottom||LostFound68(d.floor)>0)?186:148;V g=GiantAt-eye;g.y=0;float a=DeltaAngle(yaw,Atan2(g.x,g.z)*Rad2Deg);PatchAt(ticketRed,new Rect(20,y,262,34));Txt("大玉カプセル　　"+(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+" "+CeilToInt(g.magnitude)+" m",30,y,242,34,16,"FFF0C0");
    if(giantPull68>0){float w=360,x=W/2-w/2,yy=H*.70f;Pad(x,yy,w,18,"1A1512",.8f,8);Pad(x+3,yy+3,Max(8,(w-6)*giantPull68/GiantPulls68),12,"FFCB33",1,6);}
   }
   if(giantGain68<1.6f&&(giantPull68>0||giantBurst68>=0)){float a=giantGain68,big=giantBurst68>=0?1.7f:1,s=big*(1+.5f*Exp(-a*12)),fade=1-Smooth((a-(giantBurst68>=0?1.15f:1f))/.3f);string say="+"+Coin68(giantLast68);Swell63(say,W/2+3,H*.24f+4,40*s*Max(.01f,fade),68,"3A1610");Swell63(say,W/2,H*.24f,40*s*Max(.01f,fade),68,"FFE45A");}
-  if(giantBurst68>1.7f){float a=Smooth((giantBurst68-1.7f)/.3f);float w=CardW68,h=112,x=CardX68(w),y=84;Pad(x+4,y+6,w,h,"2A1410",.45f*a,6);Pad(x,y,w,h,"F7EBCD",a,6);Pad(x,y,9,h,"D8362A",a,3);if(a>.6f){Txt("店先の見本　"+giantName68[d.floor],x+26,y+8,w-50,38,24,"843428",true);Txt(giantLine68[d.floor],x+26,y+46,w-46,32,19,"412D22",true);Txt("この階に飾りました　　もらえるコイン ＋25%",x+26,y+h-32,w-46,26,16,"1F6B66",true);}}
+  if(giantBurst68>1.7f){float a=Smooth((giantBurst68-1.7f)/.3f);float w=CardW68,h=112,x=W/2-w/2,y=H-128;Pad(x+4,y+6,w,h,"2A1410",.45f*a,6);Pad(x,y,w,h,"F7EBCD",a,6);Pad(x,y,9,h,"D8362A",a,3);if(a>.6f){Txt("店先の見本　"+giantName68[d.floor],x+26,y+8,w-50,38,24,"843428",true);Txt(giantLine68[d.floor],x+26,y+46,w-46,32,19,"412D22",true);Txt("この階に飾りました　　もらえるコイン ＋25%",x+26,y+h-32,w-46,26,16,"1F6B66",true);}}
  }
 }

@@ -90,8 +90,9 @@ public partial class PeelStudio {
   var sign=Group(p,"Sign",Ring64(-101,1.72f,.34f));sign.localEulerAngles=P(0,40,0);
   Cyl(sign,red,-.20f,1.73f,.05f,.028f,3.29f);Cyl(sign,red,.20f,1.73f,.05f,.028f,3.29f);Round(sign,red,0,2.42f,0,.66f,1.92f,.12f,.09f);Round(sign,cream,0,2.52f,-.065f,.54f,1.62f,.03f,.07f);
   Word(sign,"屋\n上\nゆ\nき",P(.090f,2.535f,-.086f),.245f,"A62A19");Word(sign,"空\nカ\nプ\nセ\nル",P(-.150f,2.60f,-.086f),.140f,"A62A19");
-  Round(sign,dark,0,1.59f,-.080f,.54f,.21f,.03f,.03f);Word(sign,"屋上へ",P(-.135f,1.59f,-.099f),.075f,"FFE9A8");
+  Round(sign,dark,0,1.59f,-.080f,.54f,.21f,.03f,.03f);Word(sign,"屋上へ",P(-.165f,1.59f,-.099f),.058f,"FFE9A8");
  }
+ float size0_68;
  // the part that belongs to no floor: the spiral, its posts and bells, and the light at the top (h is measured on the lowest one)
  void Spiral64(Transform store){
   Inks64();float top=RoofY+4*(7-Floors64),turns=(top-EnterY+.06f)/Pitch64;var p=Group(store,"Spiral",P(RigAt.x,4*Floors64,RigAt.z));Material gold=gold64,red=red64,cream=cream64;
@@ -181,7 +182,7 @@ public partial class PeelStudio {
   for(int i=0;i<bells64.Count;i++){var b=bells64[i];if(b.age>4)continue;b.age+=dt;bells64[i]=b;b.t.localEulerAngles=P(30*Exp(-b.age*3.2f)*Sin(b.age*17),0,0);}
   Start64Look(dt);hopperKick64*=Exp(-dt*8);bool run=way64>0;
   for(int i=0;i<3;i++){bool lit=party66<3.2f?((int)(party66*16)+i)%2==0:run&&((int)(Time.time*7)+i)%3==0||!run&&(int)(Time.time*.8f)%3==i;rigLamp64[i].SetColor("_Tint",C(lit?"FFE34A":"8A5626"));}
-  if(countShown64!=d.sent64){countShown64=d.sent64;count64.text=d.sent64.ToString();}
+  if(countShown64!=d.sent64){countShown64=d.sent64;count64.text=d.sent64.ToString();if(size0_68==0)size0_68=count64.characterSize;count64.characterSize=size0_68*(d.sent64>999?.74f:1);}
   for(int i=0;i<cap64.Length;i++){
    ref Cap64 c=ref cap64[i];if(c.way==Way64.Off)continue;V at;float s=CapR;
    if(c.way==Way64.Air){if(c.wait>0){c.t.localScale=V.zero;c.last=c.from;continue;}float u=c.u;at=V.Lerp(c.from,SeatAt66(c.seat,i),u)+V.up*.42f*4*u*(1-u);s*=.25f+.75f*Smooth(u*1.7f);}
