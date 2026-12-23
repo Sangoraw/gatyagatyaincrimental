@@ -36,7 +36,7 @@ public partial class PeelStudio {
  }
  void Hud(){
   Cash();Counter();DrawRush();if(!AtDesk)FloorHud();
-  if(trial){Throw64Hud();Pip63Draw();BigWin63();}
+  if(trial){Pip63Draw();BigWin63();}
   if(!(trial&&AtDesk)&&(ShownLoose>0||ShownChips>0||Running||winTime>0)){
    float yy=trial?39:0;PatchAt(ticketBlue,new Rect(W-333,79+yy,317,44));
    string stock=(trial?"空カプセル ":"殻 ")+ShownLoose+" 個"+(trial?"":"　色玉 "+ShownChips+" 枚");
@@ -70,7 +70,7 @@ public partial class PeelStudio {
    Pad(W/2-5,H/2-5,10,10,Dark,.95f,5);Pad(W/2-3,H/2-3,6,6,Paper,1,3);
    if(!riding&&(d.bag.Count>0||Loose>0)){
     bool recycle=d.bag.Count==0&&Loose>0;
-    var at=roomCam.WorldToViewportPoint(recycle?trial?RigAt+V.up*1.6f:bingoPos+V.up*1.6f:desk+V.forward*Booth+V.up*.49f);
+    var at=roomCam.WorldToViewportPoint(recycle?trial?Mouth64+V.up*.45f:bingoPos+V.up*1.6f:desk+V.forward*Booth+V.up*.49f);
     float spotX=Clamp(at.x*W,91,W-91),spotY=Clamp(H-at.y*H,127,H-137);
     if(at.z<0){spotX=at.x>.5f?82:W-82;spotY=H*.52f;}
     if(target!=(recycle?trial?11:7:1)){
@@ -119,6 +119,7 @@ public partial class PeelStudio {
   if(letter>=0){LetterHUD();return;}
   if(!tour&&Healing63Hud())return;
   if(trial&&menu==Page.None&&!AtDesk&&!d.rooftop&&!riding&&jackpot63>.95f&&jackpot63<7.3f&&HutSeen63&&(HutAt-eye).magnitude<6.5f){Cash();BigWin63();return;}   // nothing between the eye and the coins
+  if(watch66&&menu==Page.None&&!paused){Watch66Hud();return;}
   LetterHUD();if(tour){TourHUD();return;}
   CatalogArt();
   if(menu==Page.Diary){ReadAlbum();return;}

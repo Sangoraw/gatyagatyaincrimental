@@ -363,7 +363,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);Rest63(dt);
+  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);Rest63(dt);
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();
@@ -402,7 +402,7 @@ public partial class PeelStudio {
   if(CanDown&&d.bag.Count==0&&Loose==0)return "通路が開通！　 下り口に近づき、階段に照準を合わせて E";
   if(d.bag.Count>=BagMax)return "カゴがいっぱい！　 開封台に近づいて E";
   if(d.bag.Count>0)return "あと "+(BagMax-d.bag.Count)+" 個持てます　　開けるなら開封台で E";
-  if(Loose>0)return "空カプセル "+Loose+" 個　　ふたが開いた時に「屋上ゆき」へ投げ入れよう";
+  if(Loose>0)return "空カプセル "+Loose+" 個　　「屋上ゆき」の木箱に入れよう";
   if(d.coins>=Cheapest63())return "U で強化できます　　次の山へ行く前にどうぞ";
   return d.opens63==0?"山に近づいて、好きなカプセルをクリック　　3 個まで持てます":"好きなカプセルを拾おう　　次の強化まで あと "+(Cheapest63()-d.coins).ToString("N0")+" コイン";
  }
@@ -548,7 +548,7 @@ public partial class PeelStudio {
     if(guard%200==0)yield return null;
    }
    Check(!AtDesk&&d.pending==0&&d.stored>0&&unswept63==0&&d.coins>=owed,"trip closes");
-   eye=Stand64(2.7f);Face(Mouth64);Check(target==11,"the hopper is in reach");int c0=d.coins;QuickDeposit();clock+=.6f;Roof(.6f);Check(d.queue63>0&&way64>0&&d.coins>c0&&d.stored==0,"capsules go into the contraption");
+   eye=Stand64(3.3f);Face(Mouth64);Check(target==11,"the hopper is in reach");int c0=d.coins;QuickDeposit();clock+=.6f;Roof(.6f);Check(d.queue63>0&&way64>0&&d.coins>c0&&d.stored==0,"capsules go into the contraption");
    if(trips==1){Check(menu==Page.None,"the first ones are watched on their way");for(int i=0;i<900&&menu==Page.None;i++)Roof(1f/30);Check(menu==Page.Bingo&&way64<d.queue63+1,"the first one up shows the board");for(int i=0;i<90;i++){Update63(1f/30);roofClock+=1f/30;}Shot("10-board");Show(Page.None);}
    while(true){int best=-1;for(int i=0;i<6;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best<0)break;
     if(d.buys63==0||d.buys63==20){Show(Page.Up);Shot("11-up"+d.buys63);Show(Page.None);}

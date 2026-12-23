@@ -58,7 +58,7 @@ public partial class PeelStudio {
  }
  void Carry(float dt){
   if(!handCart)return;
-  bool show=!cartHidden&&!tour&&!d.rooftop&&!AtDesk&&menu==Page.None&&!riding&&letter<0&&(d.bag.Count>0||trial&&Loose>0);
+  bool show=!cartHidden&&mix66<=0&&!tour&&!d.rooftop&&!AtDesk&&menu==Page.None&&!riding&&letter<0&&(d.bag.Count>0||trial&&Loose>0);
   if(handCart.gameObject.activeSelf!=show)handCart.gameObject.SetActive(show);
   if(!show)return;
   carrySpring=Max(0,carrySpring-dt);shiftAge=Max(0,shiftAge-dt);

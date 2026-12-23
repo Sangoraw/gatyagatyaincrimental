@@ -74,12 +74,12 @@ public partial class PeelStudio {
   Rev64(p,gold,0,360,72,new V2(WallR+.035f,WallH-.05f),new V2(WallR+.035f,WallH),new V2(WallR-.05f,WallH));Rev64(p,gold,0,360,72,new V2(WellR+.04f,WallH),new V2(WellR-.02f,WallH),new V2(WellR-.02f,WallH-.05f));Rev64(p,red,0,360,72,new V2(WallR-.05f,WallH),new V2(WellR+.04f,WallH));
   Rev64(p,red,0,360,72,new V2(WellR,WallH-.05f),new V2(WellR,f==7?-.27f:.0f));
   Rev64(p,cream,0,360,72,new V2(WallR+.012f,.10f),new V2(WallR+.012f,.33f));foreach(float y in new[]{.085f,.345f})Rim(p,gold,WallR+.006f,y,.012f);
-  string words="ここに入れた空カプセルは、ぐるぐるのぼって、屋上の台の玉になります";for(int i=0;i<words.Length;i++){float a=14+(i-(words.Length-1)*.5f)*3.05f;V at=Ring64(a,WallR+.022f,.215f);Word(p,words[i].ToString(),at,.098f,"A62A19",-a);}
+  string words="木箱に入れた空カプセルは、ぐるぐるのぼって、屋上の台の玉になります";for(int i=0;i<words.Length;i++){float a=-7+(i-(words.Length-1)*.5f)*3.05f;V at=Ring64(a,WallR+.022f,.215f);Word(p,words[i].ToString(),at,.098f,"A62A19",-a);}
   if(f==7){Rim(p,gold,WellR-.01f,-.27f,.03f);for(int i=0;i<24;i++){V at=Ring64(i*15+7,WellR-.03f,-.16f);Ball(p,rigLamp64[i%3],at.x,at.y,at.z,.028f);}}
   else{Rev64(p,dark,0,360,48,new V2(WellR,.012f),new V2(.02f,.012f));Rev64(p,gold,0,360,32,new V2(.42f,.012f),new V2(.42f,.12f),new V2(.20f,.16f));}
   // a thin dark-green glass behind, so that everything in front can be read
-  var film=new Material(Paint("0B2A2A",0,3,.80f)){renderQueue=2990};film.SetFloat("_Depth",1);Form(p,Grid(28,1,(u,v)=>Ring64(Lerp(120,246,u),WallR-.05f,Lerp(WallH,3.1f,v))),film,V.zero,V.one);
-  Tube64(p,gold,v=>Ring64(Lerp(120,246,v),WallR-.05f,3.1f),28,.022f,V.up);foreach(float a in new[]{120f,183f,246f}){V at=Ring64(a,WallR-.05f);Cyl(p,gold,at.x,(3.1f+WallH)/2,at.z,.022f,3.1f-WallH);}
+  var film=new Material(Paint("0B2A2A",0,3,.80f)){renderQueue=2990};film.SetFloat("_Depth",1);Form(p,Grid(28,1,(u,v)=>Ring64(Lerp(137,246,u),WallR-.05f,Lerp(WallH,3.1f,v))),film,V.zero,V.one);
+  Tube64(p,gold,v=>Ring64(Lerp(137,246,v),WallR-.05f,3.1f),28,.022f,V.up);foreach(float a in new[]{137f,191f,246f}){V at=Ring64(a,WallR-.05f);Cyl(p,gold,at.x,(3.1f+WallH)/2,at.z,.022f,3.1f-WallH);}
   // the rail: round the front, one loop, and in to the spiral
   Start64Still(p);Track64(p,gold,v=>Way64Of(2,v),v=>V.down,56,V.up);
   for(int i=0;i<6;i++){float s=.07f+.172f*i;V at=Way64Of(2,s);float y=at.y-CapR;V foot=Ring64(Lerp(RailA,LoopA,s),RailR-.03f);Cyl(p,red,foot.x,(y+WallH)/2-.01f,foot.z,.016f,y-WallH);Box(p,red,at.x,y-.012f,at.z,.03f,.022f,.17f).localEulerAngles=P(0,-Lerp(RailA,LoopA,s),0);}
@@ -129,7 +129,7 @@ public partial class PeelStudio {
 
  // ---------------------------------------------------------------- the capsules in it
  enum Way64{Off,Air,Wait,Run}
- struct Cap64{public Transform t;public MeshFilter mesh;public Way64 way;public float u,wait,go,end;public V from,last;public int load,seat,deck,tone,stage;public bool pour,aimed;public float side;}
+ struct Cap64{public Transform t;public MeshFilter mesh;public Way64 way;public float u,wait,go,end,age,side;public V from,last;public int load,seat,deck,tone;}
  readonly Cap64[] cap64=new Cap64[72];readonly List<int> line64=new List<int>();float gear64;int way64;bool firstUp64;
  const float Tick64=Turn64/Bars64;int Beat64=>(int)(gear64/Tick64);
  void Reset64(){Reset64Start();way64=0;line64.Clear();firstUp64=false;for(int i=0;i<cap64.Length;i++){cap64[i].way=Way64.Off;cap64[i].t.gameObject.SetActive(false);}}
@@ -137,20 +137,21 @@ public partial class PeelStudio {
  float rush64=1;
  // the clockwork; it also runs in the checks, where nothing is drawn
  void Climb64(float dt){
-  if(rig64==null)return;Crank66(dt);bool any=false;foreach(var c in cap64)if(c.way!=Way64.Off){any=true;break;}
+  if(rig64==null)return;bool any=false;foreach(var c in cap64)if(c.way!=Way64.Off){any=true;break;}
   if(!any){rush64=Max(0,rush64-dt*.8f);gear64+=dt*rush64*(rush64>.02f?1:0);way64=0;depart64+=dt;Domino64(dt);return;}
   rush64=MoveTowards(rush64,Rush64,dt*1.2f);int beat=Beat64;float was=gear64;gear64+=dt*rush64;
   for(int i=0;i<cap64.Length;i++){
    ref Cap64 c=ref cap64[i];
-   if(c.way==Way64.Air){if(c.wait>0){c.wait-=dt;continue;}c.u+=dt/(c.stage==2?(c.pour?.95f:1.15f):c.stage==1?.46f:.42f);if(c.u>=1){if(c.stage<2)Catch64(ref c);else{c.way=Way64.Wait;hopperKick64=1;Rig64Sound("nail",.20f,.9f+.4f*R63);}}}
+   if(c.way==Way64.Air){if(c.wait>0){c.wait-=dt;continue;}c.u+=dt/c.side;if(c.u>=1){c.way=Way64.Wait;c.age=0;hopperKick64=1;if(land66>.035f){land66=0;Rig64Sound("poko",.15f+.10f*R63,.85f+.5f*R63);}}}
+   else if(c.way==Way64.Wait)c.age+=dt;
    else if(c.way==Way64.Run){
-    float a=was-c.go,b=gear64-c.go;Meet64Start(a,b,c.tone);Meet64(a,b,c.deck);
+    float a=was-c.go,b=gear64-c.go;Meet66(a+Pre66,b+Pre66,c.tone);if(c.tone==6&&a<from64[5]&&b>=from64[5]){party66=0;Rig64Sound("omake",.55f,1);}Meet64Start(a,b,c.tone);Meet64(a,b,c.deck);
     if(b>=c.end){c.way=Way64.Off;c.t.gameObject.SetActive(false);way64=Max(0,way64-c.load);Up64();}
    }
   }
   Depart64(dt);Domino64(dt);
   // one is let go for every bar of the cage
-  if(Beat64!=beat&&going64&&depart64>.55f&&line64.Count>0&&cap64[line64[0]].way==Way64.Wait){ref Cap64 c=ref cap64[line64[0]];c.way=Way64.Run;c.go=Beat64*Tick64;c.end=Trip64Of(c.deck);c.u=0;line64.RemoveAt(0);hopperKick64=Max(hopperKick64,.6f);}
+  int first=who66[0];if(Beat64!=beat&&going64&&depart64>.35f&&first>=0&&cap64[first].way==Way64.Wait&&cap64[first].age>.10f){ref Cap64 c=ref cap64[first];c.way=Way64.Run;c.go=Beat64*Tick64+Pre66;c.end=Trip64Of(c.deck);c.u=0;line64.Remove(first);c.seat=-1;who66[0]=-1;Settle66(0);hopperKick64=Max(hopperKick64,.4f);}
  }
  void Up64(){
   if(d.returns63==1&&!firstUp64){firstUp64=true;wake63=0;launch63=2.4f;Voice63("wake",.9f);if(menu==Page.None&&!AtDesk&&!riding&&!d.rooftop&&opening==0)Show(Page.Bingo);}
@@ -179,17 +180,13 @@ public partial class PeelStudio {
   millSpin64*=Exp(-dt*1.9f);millTurn64+=millSpin64*dt;mill64.localEulerAngles=P(0,17,millTurn64);
   for(int i=0;i<bells64.Count;i++){var b=bells64[i];if(b.age>4)continue;b.age+=dt;bells64[i]=b;b.t.localEulerAngles=P(30*Exp(-b.age*3.2f)*Sin(b.age*17),0,0);}
   Start64Look(dt);hopperKick64*=Exp(-dt*8);bool run=way64>0;
-  for(int i=0;i<3;i++){bool lit=run&&((int)(Time.time*7)+i)%3==0||!run&&(int)(Time.time*.8f)%3==i;rigLamp64[i].SetColor("_Tint",C(lit?"FFE34A":"8A5626"));}
+  for(int i=0;i<3;i++){bool lit=party66<3.2f?((int)(party66*16)+i)%2==0:run&&((int)(Time.time*7)+i)%3==0||!run&&(int)(Time.time*.8f)%3==i;rigLamp64[i].SetColor("_Tint",C(lit?"FFE34A":"8A5626"));}
   if(countShown64!=d.sent64){countShown64=d.sent64;count64.text=d.sent64.ToString();}
-  for(int q=0;q<line64.Count;q++)cap64[line64[q]].seat=q;
   for(int i=0;i<cap64.Length;i++){
    ref Cap64 c=ref cap64[i];if(c.way==Way64.Off)continue;V at;float s=CapR;
-   if(c.way==Way64.Air){if(c.wait>0){c.t.localScale=V.zero;c.last=c.from;continue;}float u=c.u;V gap=In66(P(-.20f,RimY+.10f,-.12f)),top=In66(P(.02f,RimY+.36f,-.14f));
-    if(c.stage==0){V to=c.pour||c.aimed?gap:top+P(c.side,0,0);at=V.Lerp(c.from,to,u)+V.up*(c.pour?.42f:.55f)*4*u*(1-u);s*=Smooth(u*6)*(1-.25f*u);}
-    else if(c.stage==1){at=V.Lerp(c.from,gap,Smooth(u))+V.up*.55f*4*u*(1-u);s*=.75f;}
-    else{float o=Clamp01((u-.88f)/.12f);at=Swirl66(u/.88f>1?1:u/.88f,c.side);at=V.Lerp(at,c.seat<6?Tank64(c.seat):InBowl66(.17f,c.side),o*o);if(u<.10f)at=V.Lerp(c.from,at,u/.10f);s*=.75f+.25f*o*(c.seat<6?1:0);}}
-   else if(c.way==Way64.Wait){bool shown=c.seat<6;V to=shown?Tank64(c.seat)+V.up*.02f*hopperKick64*Abs(Sin(Time.time*37+i*2)):InBowl66(.17f+.023f*((c.seat-6)%8),clock64*Lerp(7,4,((c.seat-6)%8)/7f)+(c.seat-6)*2.4f);at=V.Lerp(c.t.localPosition,to,1-Exp(-dt*11));s*=MoveTowards(c.t.localScale.x/CapR,shown?1:.75f,dt*7);}   // no room in the tank yet: they go on running round
-   else{float go=gear64-c.go;at=Path64(go)+V.up*4*(c.deck-d.floor);if(go<.14f)at=V.Lerp(c.t.localPosition,at,.4f+go*4);}
+   if(c.way==Way64.Air){if(c.wait>0){c.t.localScale=V.zero;c.last=c.from;continue;}float u=c.u;at=V.Lerp(c.from,SeatAt66(c.seat,i),u)+V.up*.42f*4*u*(1-u);s*=.25f+.75f*Smooth(u*1.7f);}
+   else if(c.way==Way64.Wait){V to=SeatAt66(c.seat,i)+V.up*(.055f*Exp(-c.age*7)*Abs(Sin(c.age*15))+.012f*hopperKick64*Abs(Sin(clock64*31+i*2)));at=V.Lerp(c.t.localPosition,to,1-Exp(-dt*(c.age<.4f?30:9)));}
+   else{float go=gear64-c.go;at=(go<0?Start66(go+Pre66):Path64(go))+V.up*4*(c.deck-d.floor);if(go+Pre66<.14f)at=V.Lerp(c.t.localPosition,at,.4f+(go+Pre66)*4);}
    V move=at-c.last;if(move.sqrMagnitude>1e-7f&&move.sqrMagnitude<1)c.t.localRotation=Q.AngleAxis(move.magnitude/CapR*Rad2Deg*.8f,V.Cross(V.up,move).normalized+V.right*.0001f)*c.t.localRotation;
    c.last=at;c.t.localPosition=at;c.t.localScale=V.one*s;
   }

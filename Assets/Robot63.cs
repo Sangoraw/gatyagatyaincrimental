@@ -24,7 +24,7 @@ public partial class PeelStudio {
  IEnumerator Robot63(){
   Application.runInBackground=true;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;Time.captureFramerate=20;Input.on=true;muted=true;
   const float Beat=.05f;string dir=Path.Combine(Folder,"Robot");Directory.CreateDirectory(dir);{int seed=1;foreach(string s in System.Environment.GetCommandLineArgs())if(s.StartsWith("-seed"))int.TryParse(s.Substring(5),out seed);UnityEngine.Random.InitState(seed);}
-  float planAge=99,t=0,wait=1.2f,stuck=0,nextShot=0,nextPeek=70,press=0,watch=0,idle=0,lastChange=0;V last=eye;int shots=0,frames=0,buys=0,lastJack=0,lastReach=0,lastOpen=0;string log="";V detour=V.zero;float detourTime=0;long state0=0;
+  bool look66=false;int watched66=0;float planAge=99,t=0,wait=1.2f,stuck=0,nextShot=0,nextPeek=70,press=0,watch=0,idle=0,lastChange=0;V last=eye;int shots=0,frames=0,buys=0,lastJack=0,lastReach=0,lastOpen=0;string log="";V detour=V.zero;float detourTime=0;long state0=0;
   void Say(string s){log+=(t/60).ToString("0.0")+" min  "+s+"\n";Debug.Log("ROBOT "+(t/60).ToString("0.0")+" min "+s);}
   void Key(KeyCode k){Input.down.Add(k);}
   var avoid=new List<Vector4>();int chase=-1;float chased=0;
@@ -75,7 +75,7 @@ public partial class PeelStudio {
    if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
    if(menu==Page.Up){int best=-1;for(int i=0;i<6;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
    if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
-   if(riding||opening!=0)continue;
+   if(riding||opening!=0||watch66)continue;
    if(Pip63&&reach63==2&&UnityEngine.Random.value<.02f){Key(KeyCode.T);watch=0;continue;}
    if(AtDesk){
     if(prize>=0||leave63>=0){Input.m0=Input.m0Down=false;int k=Waiting63?Next64:-1;if(k>=0&&UnityEngine.Random.value<.35f){V v=Lid64View(k);Input.pos=P(v.x*sw,v.y*sh,0);Input.m0=Input.m0Down=true;}continue;}
@@ -92,9 +92,9 @@ public partial class PeelStudio {
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
    if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}
-   if(Loose>0){V spot=Stand64(2.75f);spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(Mouth64,260)&&target==11){
-     // a few by hand, the rest poured
-     if(Loose>5&&UnityEngine.Random.value<.5f){Input.held.Add(KeyCode.E);if(!throwing64)Key(KeyCode.E);press=1.2f;}else Key(KeyCode.E);watch=0;bool lastOne=Loose<=1;wait=lastOne?d.returns63<=1?18:.6f:press>0?0:.30f+.25f*UnityEngine.Random.value;}}continue;}
+   if(Loose>0){V spot=Stand64(3.3f);spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(Mouth64,260)&&target==11){
+     Key(KeyCode.E);watch=0;wait=.8f;look66=d.returns63<3||UnityEngine.Random.value<.12f;}}continue;}
+   if(look66){look66=false;if(target==12){Key(KeyCode.E);wait=.5f;watched66++;Say("watches the machine");continue;}}
    if(d.coins>=Cheapest63()){Key(KeyCode.U);wait=.6f;continue;}
    // the pile: nearest one that can be reached from here
    {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f);if(q<best){best=q;id=i;}}
