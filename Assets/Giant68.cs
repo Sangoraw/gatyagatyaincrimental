@@ -66,7 +66,7 @@ public partial class PeelStudio {
  void Giant68Tick(float dt){
   if(!trial||giant68==null)return;Shower68(dt);giantHit68+=dt;giantGain68+=dt;giantSay68+=dt;giantShake68*=Exp(-dt*7);
   if(giantFloor68!=d.floor){giantFloor68=d.floor;giantIn68=false;giantAge68=-1;giantBurst68=-1;giantPull68=0;for(int f=0;f<8;f++)giantShow68[f].gameObject.SetActive(false);giantDye68.SetColor("_Tint",C(giantTint68[d.floor]));if(giantPlate68)giantPlate68.text=giantName68[d.floor];}
-  bool here=!d.rooftop,got=GiantGot68(d.floor);
+  bool here=!d.rooftop&&!riding,got=GiantGot68(d.floor);
   if(here&&!giantIn68&&giantBurst68<0&&GiantDue68(d.floor)){
    if(AtDesk||menu!=Page.None||opening!=0||riding||recall68>=0||letter>=0||watch66||rushOver67<2.5f)return;
    V away=eye-GiantAt;away.y=0;if(away.magnitude<1.6f)return;giantIn68=true;giantAge68=0;giantBounce68=0;giantPull68=0;giantSay68=0;giantLid68.localPosition=V.zero;giantLid68.localRotation=giantLow68.localRotation=Q.identity;giantLow68.localScale=giantLid68.localScale=V.one;Voice63("gatan",.8f,.7f);
@@ -113,7 +113,7 @@ public partial class PeelStudio {
    int y=LostFound68(d.floor)<LostEach68&&(d.floor>d.bottom||LostAll68>0)?186:148;V g=GiantAt-eye;g.y=0;float a=DeltaAngle(yaw,Atan2(g.x,g.z)*Rad2Deg);PatchAt(ticketRed,new Rect(20,y,262,34));Txt("大玉カプセル　　"+(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+" "+CeilToInt(g.magnitude)+" m",30,y,242,34,16,"FFF0C0");
    if(giantPull68>0){float w=360,x=W/2-w/2,yy=H*.70f;Pad(x,yy,w,18,"1A1512",.8f,8);Pad(x+3,yy+3,Max(8,(w-6)*giantPull68/GiantPulls68),12,"FFCB33",1,6);}
   }
-  if(giantGain68<1.6f&&(giantPull68>0||giantBurst68>=0)){float a=giantGain68,big=giantBurst68>=0?1.7f:1,s=big*(1+.5f*Exp(-a*12)),fade=1-Smooth((a-(giantBurst68>=0?1.3f:1f))/.3f);string say="+"+Coin68(giantLast68);Swell63(say,W/2+3,H*.24f+4,40*s*Max(.01f,fade),68,"3A1610");Swell63(say,W/2,H*.24f,40*s*Max(.01f,fade),68,"FFE45A");}
-  if(giantBurst68>1.2f){float a=Smooth((giantBurst68-1.2f)/.3f);float w=640,h=112,x=W/2-w/2,y=H-250;Pad(x+4,y+6,w,h,"2A1410",.45f*a,6);Pad(x,y,w,h,"F7EBCD",a,6);Pad(x,y,9,h,"D8362A",a,3);if(a>.6f){Txt("店先の見本　"+giantName68[d.floor],x+26,y+8,w-50,38,24,"843428",true);Txt(giantLine68[d.floor],x+26,y+46,w-46,32,19,"412D22",true);Txt("この階に飾りました　　もらえるコイン ＋25%",x+26,y+h-32,w-46,26,16,"1F6B66",true);}}
+  if(giantGain68<1.6f&&(giantPull68>0||giantBurst68>=0)){float a=giantGain68,big=giantBurst68>=0?1.7f:1,s=big*(1+.5f*Exp(-a*12)),fade=1-Smooth((a-(giantBurst68>=0?1.15f:1f))/.3f);string say="+"+Coin68(giantLast68);Swell63(say,W/2+3,H*.24f+4,40*s*Max(.01f,fade),68,"3A1610");Swell63(say,W/2,H*.24f,40*s*Max(.01f,fade),68,"FFE45A");}
+  if(giantBurst68>1.7f){float a=Smooth((giantBurst68-1.7f)/.3f);float w=640,h=112,x=W/2-w/2,y=84;Pad(x+4,y+6,w,h,"2A1410",.45f*a,6);Pad(x,y,w,h,"F7EBCD",a,6);Pad(x,y,9,h,"D8362A",a,3);if(a>.6f){Txt("店先の見本　"+giantName68[d.floor],x+26,y+8,w-50,38,24,"843428",true);Txt(giantLine68[d.floor],x+26,y+46,w-46,32,19,"412D22",true);Txt("この階に飾りました　　もらえるコイン ＋25%",x+26,y+h-32,w-46,26,16,"1F6B66",true);}}
  }
 }
