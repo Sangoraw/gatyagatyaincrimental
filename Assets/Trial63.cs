@@ -176,7 +176,7 @@ public partial class PeelStudio {
    t=Group(transform,"Thrown bowl");low63[i].dye=Form(t,b,shell,V.zero,V.one).GetComponent<MeshRenderer>();Form(t,inb,liner,V.zero,V.one);Rim(t,liner,.99f,0,.024f);low63[i].t=t;t.gameObject.SetActive(false);
   }
   for(int i=0;i<12;i++){item63[i]=MakeItem63(catRoll,i);item63[i].gameObject.SetActive(false);}
-  MakeGlow63();tray63.gameObject.SetActive(false);
+  MakeGlow63();MakeCrate64();tray63.gameObject.SetActive(false);
  }
  // The latch has given way: decide everything at once, then only play it back.
  void OpenReward63(){
@@ -201,7 +201,7 @@ public partial class PeelStudio {
   for(int i=0;i<11;i++){popped63[i]=i>=laidOut;at63[i]=0;}
   for(int i=memory63>=0?1:0;i<laidOut;i++){if(goldCup63[i])continue;at63[i]=t;t+=gap;gap=Max(.035f,gap*.82f);order++;}
   for(int i=0;i<laidOut&&goldOpen63;i++)if(goldCup63[i]){if(order>0)t+=.30f;at63[i]=t;order++;}   // the golden one goes last, after a breath
-  hold63=0;
+  hold63=0;shut63=-1;want63=false;System.Array.Clear(click63,0,11);
   if(memory63>=0){at63[0]=t+(order>0?.4f:.34f);hold63=at63[0];t=at63[0];}
   else{t=0;for(int i=0;i<laidOut;i++)t=Max(t,at63[i]);}
   end63=ReleaseDelay+t+(memory63>=0?(d.item63[memory63]==1?3.1f:2.1f):laidOut>1?.4f:.27f)+(goldOpen63?1.15f:0);
@@ -294,7 +294,7 @@ public partial class PeelStudio {
   sweep63=leave63=-1;unswept63=coins63=sinceSweep63=0;hold63=0;memory63=-1;System.Array.Clear(level63,0,level63.Length);
   foreach(var c in coin63)c.t.gameObject.SetActive(false);foreach(var h in top63)h.t.gameObject.SetActive(false);foreach(var h in low63)h.t.gameObject.SetActive(false);
   foreach(var t in item63)t.gameObject.SetActive(false);foreach(var g in glow63)g.gameObject.SetActive(false);foreach(var g in halo63)g.gameObject.SetActive(false);foreach(var g in rays63)g.gameObject.SetActive(false);
-  tray63.gameObject.SetActive(false);
+  tray63.gameObject.SetActive(false);shut63=-1;want63=false;crate64.gameObject.SetActive(false);foreach(var h in hop64)h.t.gameObject.SetActive(false);
  }
  // Letting go gives back everything up to the last catch, so holding on means something.
  void Spring63(float dt,bool real){
@@ -307,11 +307,11 @@ public partial class PeelStudio {
  }
  void Desk63(float dt,bool real){
   enter63+=dt;gainAge63+=dt;goldAge63+=dt;goldShow63+=dt;Look63Gold();for(int i=0;i<11;i++)flare63[i]=Max(0,flare63[i]-dt*3.6f);kick63*=Exp(-dt*6);shake63*=Exp(-dt*9);
-  CoinTick63(dt);HalfTick63(dt);
+  CoinTick63(dt);HalfTick63(dt);Crate64Tick(dt);
   if(leave63>=0){
    leave63+=dt;
    if(leave63>.5f&&sweep63<0&&(coins63>0||unswept63>0))StartSweep63();
-   if(leave63>.5f&&sweep63<0&&coins63==0&&unswept63==0){leave63=-1;Leave();return;}
+   if(leave63>.62f&&sweep63<0&&coins63==0&&unswept63==0){leave63=-1;Leave();return;}
    Eye63();return;
   }
   if(real&&prize<0&&leave63<0)for(int k=0;k<4;k++)if(Input.GetKeyDown(KeyCode.Alpha1+k)){int m=k==3?0:k+1;if(m!=d.motion63){d.motion63=m;dirty=true;Tell("開け方："+motionName63[m]);EnterDesk();return;}}
@@ -322,11 +322,10 @@ public partial class PeelStudio {
   int order=0;
   for(int i=memory63>=0?1:0;i<laidOut;i++,order++)if(!popped63[i]&&Side63>=at63[i]){if(d.motion63>0)Burst63(i,order);else Pop63(i,order);}
   if(memory63>=0&&!popped63[0]&&Side63>=at63[0]){if(d.motion63>0)Burst63(0,order);else Pop63(0,order);}
-  if(real&&memory63>=0&&Side63>at63[0]+.8f&&(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space)))end63=Min(end63,wait63);
-  if(wait63<end63)return;
-  if(d.motion63>0){
-   for(int i=0;i<laidOut;i++){float side=Abs(Seat63(i).x)>.1f?Sign(Seat63(i).x):R63>.5f?1:-1;goldThrow63=goldCup63[i];Throw63(i==0?baseShell:cups[i-1].bottom,false,openingColors[Min(i,take-1)],P(side*(5.4f+1.4f*R63),1.8f+R63,3.6f),P(0,0,-side*(420+200*R63)));goldThrow63=false;}
-  }else{
+  if(real&&d.motion63==0&&memory63>=0&&Side63>at63[0]+.8f&&(Input.GetMouseButtonDown(0)||Input.GetKeyDown(KeyCode.Space)))end63=Min(end63,wait63);
+  for(int i=0;i<11;i++)click63[i]=Max(0,click63[i]-dt*4.2f);
+  if(d.motion63>0){if(!Shut63(dt,real))return;Hop64Go();}else if(wait63<end63)return;
+  if(d.motion63>0){}else{
   Throw63(lid,true,0);Throw63(baseShell,false,openingColors[0]);
   for(int i=1;i<laidOut;i++){Throw63(cups[i-1].top,true,0);Throw63(cups[i-1].bottom,false,openingColors[Min(i,take-1)]);}
   }
@@ -334,7 +333,7 @@ public partial class PeelStudio {
   Stow();memory63=-1;found="";
   if(d.bag.Count>0){
    if(sinceSweep63>=6||coins63>230)StartSweep63();
-   EnterDesk();return;
+   EnterDesk();if(d.motion63>0)enter63=-.13f;return;
   }
   leave63=0;stage.gameObject.SetActive(false);foreach(var g in halo63)g.gameObject.SetActive(false);foreach(var g in rays63)g.gameObject.SetActive(false);foreach(var g in glow63)g.gameObject.SetActive(false);foreach(var g in under63)g.gameObject.SetActive(false);foreach(var c in cups)if(c!=null)c.pivot.gameObject.SetActive(false);
   Save();
@@ -403,7 +402,7 @@ public partial class PeelStudio {
   if(CanDown&&d.bag.Count==0&&Loose==0)return "通路が開通！　 下り口に近づき、階段に照準を合わせて E";
   if(d.bag.Count>=BagMax)return "カゴがいっぱい！　 開封台に近づいて E";
   if(d.bag.Count>0)return "あと "+(BagMax-d.bag.Count)+" 個持てます　　開けるなら開封台で E";
-  if(Loose>0)return "殻が "+Loose+" 個　　開封台の左の管から屋上へ送ると、コインになります";
+  if(Loose>0)return "空カプセル "+Loose+" 個　　「屋上ゆき」の装置に入れると、コインになります";
   if(d.coins>=Cheapest63())return "U で強化できます　　次の山へ行く前にどうぞ";
   return d.opens63==0?"山に近づいて、好きなカプセルをクリック　　3 個まで持てます":"好きなカプセルを拾おう　　次の強化まで あと "+(Cheapest63()-d.coins).ToString("N0")+" コイン";
  }
@@ -419,8 +418,9 @@ public partial class PeelStudio {
   if(prize<0&&leave63<0&&(jackpot63<.9f||jackpot63>7.4f)){
    string s=state==Step.Turn?"左右に回して、黄色い端を探す":state==Step.Peel?"横に引いて、テープを剥がす":d.motion63==2?"押したまま、ぎゅっとにぎる":d.motion63==3?"押したまま、左右にひねる":dragging||age>0&&state==Step.Reveal?"そのまま上へ！　離すと少し戻る":"上に引いて開ける";
    PatchAt(ticketBlue,new Rect(W/2-215,14,430,50));Txt(s,W/2-210,17,420,42,20,Paper);
-   if(d.opens63<6)Txt("Space を押し続けても開きます　／　1〜4 開け方を変える　／　Esc 台を離れる",W/2-260,H-42,520,28,14,Paper);
+   if(d.opens63<6)Txt("Space を押し続けても、開けて閉じられます　／　1〜4 開け方を変える　／　Esc 台を離れる",W/2-260,H-42,520,28,14,Paper);
   }
+  Shut63Hud();
   if(memory63<0||prize<0||Side63<at63[0]+.22f)return;
   int id=memory63,e=Entry63(id);float a=Clamp01((Side63-at63[0]-.22f)/.25f);bool core=id%6==0;
   float w=640,h=core?148:118,x=W/2-w/2,y=16;
@@ -484,7 +484,7 @@ public partial class PeelStudio {
  }
  void Restart63(){
   var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;
-  Clear63();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
+  Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 
  // ---------------------------------------------------------------- the check: play both floors by itself
@@ -548,8 +548,8 @@ public partial class PeelStudio {
     if(guard%200==0)yield return null;
    }
    Check(!AtDesk&&d.pending==0&&d.stored>0&&unswept63==0&&d.coins>=owed,"trip closes");
-   eye=bingoPos+P(0,1.64f,-2.66f);Face(bingoPos+P(0,1.3f,0));int c0=d.coins;QuickDeposit();clock+=.6f;Roof(.6f);Check(d.queue63>0&&d.coins>c0&&d.stored==0,"shells go up to the roof");
-   if(trips==1){Check(menu==Page.Bingo&&d.coins>c0,"first return shows the board");for(int i=0;i<90;i++){Update63(1f/30);roofClock+=1f/30;}Shot("10-board");Show(Page.None);}
+   eye=RigAt+P(.9f,1.64f,-2.4f);Face(Rig64Point(P(HopX,1.4f,-.3f)));Check(target==11,"the hopper is in reach");int c0=d.coins;QuickDeposit();clock+=.6f;Roof(.6f);Check(d.queue63>0&&way64>0&&d.coins>c0&&d.stored==0,"capsules go into the contraption");
+   if(trips==1){Check(menu==Page.None,"the first ones are watched on their way");for(int i=0;i<900&&menu==Page.None;i++)Roof(1f/30);Check(menu==Page.Bingo&&way64<d.queue63+1,"the first one up shows the board");for(int i=0;i<90;i++){Update63(1f/30);roofClock+=1f/30;}Shot("10-board");Show(Page.None);}
    while(true){int best=-1;for(int i=0;i<6;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best<0)break;
     if(d.buys63==0||d.buys63==20){Show(Page.Up);Shot("11-up"+d.buys63);Show(Page.None);}
     Check(Buy63(best),"buy");clock+=2.5f;}

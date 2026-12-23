@@ -221,7 +221,7 @@ public partial class PeelStudio {
   Festival(28);
   for(int f=0;f<7;f++){
    var p=Group(still,"Banners",P(0,f*4,0));
-   for(int s=-1;s<=1;s+=2){
+   for(int s=trial?1:-1;s<=1;s+=2){
     float x=s*5.21f;
     Box(p,Paint(shades[f]),x,2.8f,1.11f,1.06f,1.92f,.043f);
     Box(p,brass,x,1.88f,1.11f,1.07f,.07f,.05f);
@@ -248,7 +248,7 @@ public partial class PeelStudio {
     Form(p,flag,Paint(colors[(i+j+24)%6]),P(x,h,z),V.one).localEulerAngles=P(4*Sin(i),8*Cos(i+j),.4f*x);
    }
   }
-  for(int s=-1;s<=1;s+=2){
+  for(int s=trial?1:-1;s<=1;s+=2){   // in the trial the contraption stands under the left one
    float x=s<0&&!tour?-8.54f:s*6.87f;
    Box(p,peach,x,3.27f,.13f,1.07f,2.09f,.055f);
    Box(p,lemon,x,2.26f,.092f,1.07f,.078f,.024f);

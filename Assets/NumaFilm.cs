@@ -55,6 +55,13 @@ public partial class PeelStudio {
    d.up63[0]=6;d.opens63=20;d.done=Skip63+31;BuildPile();d.salt63=0;for(int k=1;k<4000;k++){d.salt63=k;if(GoldAt63(Opened63+2))break;}for(int i=0;i<3;i++)d.bag.Add(new[]{3,0,2}[i]);Stand(P(-1.2f,1.64f,-2.2f),desk);EnterDesk();
    for(int g=0;g<900&&AtDesk;g++){if(prize<0&&leave63<0&&enter63>.24f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*2.4f);else{dragging=true;float p=state==PeelStudio.Step.Reveal?age/Unlatch:0;Strain((state==PeelStudio.Step.Open?0:age)+(p>.36f&&p<.55f||p>.75f&&p<.8f?.45f:1.6f)*dt);}}Tick();if(f%40==0)yield return null;}yield return Hold(.5f);
   }
+  if(F(8)){ // open, close, carry them over, and up they go
+   d.returns63=9;wake63=9;d.up63[0]=5;d.item63[0]=1;d.item63[6]=1;d.up63[4]=1;d.opens63=9;d.done=Skip63+40;d.sent64=37;d.stored=4;d.empty64="3014";d.pot63=30;d.potCoin63=980;lean63=Tilt63;BuildPile();foreach(int c in new[]{3,0,2,1,5,4})d.bag.Add(c);d.dry=0;
+   Stand(P(-1.2f,1.64f,-2.2f),desk);yield return Hold(.2f);EnterDesk();
+   for(int g=0;g<1500&&AtDesk;g++){if(prize<0&&leave63<0&&enter63>.3f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*2.2f);else{dragging=true;float p=state==PeelStudio.Step.Reveal?age/Unlatch:0;Strain((state==PeelStudio.Step.Open?0:age)+(p>.36f&&p<.42f||p>.75f&&p<.8f?.6f:1.9f)*dt);}}Tick();if(f%40==0)yield return null;}
+   V from=P(.45f,1.64f,-1.25f),stop=Rig64Point(P(.35f,1.64f,-2.9f)),see=Rig64Point(P(0,1.72f,0));Stand(from,desk);yield return Go(from,RigAt+V.up*1.5f,stop,Rig64Point(P(.9f,1.55f,0)),1.7f);LookFor();yield return Hold(.25f);SendShells63();yield return Hold(.7f);
+   yield return Go(stop,Rig64Point(P(.9f,1.55f,0)),stop,see,.7f);yield return Hold(9.2f);V top=Rig64Point(P(-.9f,1.64f,-2.6f));yield return Go(stop,see,top,Rig64Point(P(-1.2f,2.7f,0)),1.0f);yield return Hold(1.6f);Show(Page.Bingo);yield return Hold(5.5f);
+  }
   if(F(6)){ // the family restaurant gets its lights back
    trial=false;StageTower(Goal(7)+2000,6);trial=true;d.bottom=6;d.done=Goal(6);d.pending=d.stored=d.sent=0;d.memories=1<<7;d.item63[0]=1;d.item63[1]=1;UpdateGates();BuildPile();SyncDeck();Era();
    eye=P(-7.49f,1.64f,-4.85f);yaw=62;pitch=2;WalkCamera();d.returns63=9;wake63=9;yield return Hold(1.2f);Debug.Log("F6 ready "+ReadyGate+" needed "+Needed);Gate63();yield return Hold(5.6f);

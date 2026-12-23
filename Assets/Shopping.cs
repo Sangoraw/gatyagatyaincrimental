@@ -58,7 +58,7 @@ public partial class PeelStudio {
  }
  void Carry(float dt){
   if(!handCart)return;
-  bool show=!cartHidden&&!tour&&!d.rooftop&&!AtDesk&&menu==Page.None&&!riding&&letter<0&&d.bag.Count>0;
+  bool show=!cartHidden&&!tour&&!d.rooftop&&!AtDesk&&menu==Page.None&&!riding&&letter<0&&(d.bag.Count>0||trial&&Loose>0);
   if(handCart.gameObject.activeSelf!=show)handCart.gameObject.SetActive(show);
   if(!show)return;
   carrySpring=Max(0,carrySpring-dt);shiftAge=Max(0,shiftAge-dt);
@@ -69,21 +69,22 @@ public partial class PeelStudio {
   handCart.position=anchorPoint;
   handCart.rotation=Q.LookRotation(anchorPoint-lens.position,lens.up)*Q.Euler(-30,5,1+Sin(walkBob)*1.5f+bump*2);
   handCart.localScale=V.one*(.0162f*ratio);
+  bool empties=trial&&d.bag.Count==0;string tones=d.empty64??"";   // on the way to the contraption it holds the empty ones
   for(int j=0;j<6;j++){
    var ball=frontRow[j];
-   bool visible=j<d.bag.Count;
+   bool visible=j<(empties?Loose:d.bag.Count);
    if(visible)foreach(var b in catches)if(b.shell.gameObject.activeSelf&&b.slot==j){visible=false;break;}
    if(ball.gameObject.activeSelf!=visible)ball.gameObject.SetActive(visible);
    if(!visible)continue;
-   var mat=cartColor[j].sharedMaterial;
-   if(mat!=carryPaint[d.bag[j]])cartColor[j].sharedMaterial=carryPaint[d.bag[j]];
+   var ink=empties?Tint64(tones,j):carryPaint[d.bag[j]];if(cartColor[j].sharedMaterial!=ink)cartColor[j].sharedMaterial=ink;
    landed[j]=Max(0,landed[j]-dt);
    float hop=Sin(PI*landed[j]/.18f),turn=Sin(PI*shiftAge/.27f);
    ball.localPosition=CartSlot(j)+V.up*(.15f*hop+(j==0?.34f:.052f)*turn);
    ball.localRotation=Q.Euler(24+11*Sin(j*3)+hop*19,15*j,-14+28*Sin(j*4)+10*turn);
   }
  }
- readonly Material[] carryPaint=new Material[6];
+ readonly Material[] carryPaint=new Material[6];Material goldCart64;
+ Material Tint64(string tones,int j){int t=j<tones.Length?tones[j]-'0':j;if(t!=6)return carryPaint[Clamp(t,0,5)];if(!goldCart64){goldCart64=new Material(carryPaint[0]);goldCart64.SetColor("_Tint",C(GoldInk63));}return goldCart64;}
  IEnumerator ShoppingFilm(){
   const int frames=360;
   mix=new float[1470*frames];var wait=new WaitForEndOfFrame();

@@ -78,7 +78,7 @@ public partial class PeelStudio {
    if(riding||opening!=0)continue;
    if(Pip63&&reach63==2&&UnityEngine.Random.value<.02f){Key(KeyCode.T);watch=0;continue;}
    if(AtDesk){
-    if(prize>=0||leave63>=0){Input.m0=false;if(memory63>=0&&wait63>end63-.5f&&UnityEngine.Random.value<.05f)Input.m0Down=true;continue;}
+    if(prize>=0||leave63>=0){bool hit=Waiting63&&UnityEngine.Random.value<.35f;Input.m0=hit;Input.m0Down=hit;continue;}
     if(enter63<.2f){Input.m0=false;Input.pos=P(sw*.42f,sh*.36f);continue;}
     if(!Input.m0){Input.m0=true;Input.m0Down=true;Input.pos=state==PeelStudio.Step.Open||state==PeelStudio.Step.Reveal?P(sw*.5f,sh*.30f):P(sw*.40f,sh*.40f);continue;}
     if(state==PeelStudio.Step.Turn||state==PeelStudio.Step.Peel){Input.pos.x+=sw*1.05f*Beat;if(Input.pos.x>sw*.9f){Input.m0=false;Input.m0Up=true;}}
@@ -92,7 +92,7 @@ public partial class PeelStudio {
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
    if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}
-   if(Loose>0){V spot=HutAt+P(-.1f,0,-2.1f);spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(HutAt+P(0,1.3f,-.4f),260)&&target==7){Key(KeyCode.E);watch=0;wait=.5f;}}continue;}
+   if(Loose>0){V spot=Rig64Point(P(HopX-.25f,0,-1.75f));spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(Rig64Point(P(HopX,1.35f,FrontZ)),260)&&target==11){bool first=d.returns63==0;Key(KeyCode.E);watch=0;wait=first?14:.5f;}}continue;}
    if(d.coins>=Cheapest63()){Key(KeyCode.U);wait=.6f;continue;}
    // the pile: nearest one that can be reached from here
    {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f);if(q<best){best=q;id=i;}}

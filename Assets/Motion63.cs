@@ -45,14 +45,10 @@ public partial class PeelStudio {
  }
  void Burst63(int i,int order){
   popped63[i]=true;
-  if(i==0&&memory63>=0){Pitch63(airPop,.5f,.62f);Pitch63(sparkle,.5f,1);Throw63(lid,true,0,P(-1.5f,4.6f,2.6f),P(-160,0,130));return;}
+  if(i==0&&memory63>=0){Pitch63(airPop,.5f,.62f);Pitch63(sparkle,.5f,1);return;}
   gain63+=worth63[i];gainPops63++;gainAge63=0;flare63[i]=1;if(goldCup63[i]){goldAge63=0;Open63Voice("coins",.85f,1.1f);Open63Voice("gold",1,1);Pitch63(bell,.7f,1.05f);hitV63-=2.5f;}
   int[] scale={0,2,4,7,9,12,14,16,19,21,24};float pitch=Pow(2,scale[Min(order,10)]/24f);
   Pitch63(pop,.68f+.03f*order,pitch);Pitch63(airPop,.6f+.04f*order,.9f+.05f*order);Open63Voice("open",.75f,Pow(2,scale[Min(order,10)]/36f));
-  Transform top=i==0?lid:cups[i-1].top;V seat=Seat63(i);float side=laidOut>1&&Abs(seat.x)>.1f?Sign(seat.x):R63>.5f?1:-1;
-  if(d.motion63==1)Throw63(top,true,0,P((R63-.5f)*2.6f,9.5f+2*R63,-.6f*R63),P(-520-300*R63,0,360*(R63-.5f)));
-  else if(d.motion63==2)Throw63(top,true,0,P(side*(2.6f+1.4f*R63),9.2f+R63,-1.6f),P(-900,120*side,-420*side));
-  else Throw63(top,true,0,P(side*(5.6f+1.6f*R63),5.2f+R63,.8f*R63),P(60,1500*side,-70*side));
   pour63[i]=goldCup63[i]?120:laidOut==1?30:laidOut<4?21:16;
   kick63=.55f;
   if(d.motion63!=1){Bump63(laidOut==1?1.5f:1);landed63[i]=true;}
@@ -91,7 +87,7 @@ public partial class PeelStudio {
    bool gone=prize>=0&&popped63[i],quiet=gone&&i==0&&memory63>=0;float after=gone?Side63-at63[i]:-1;
    float p=real,wild=p*p*(1+1.3f*wait+(goldCup63[i]?1.4f*goldTurn63[i]:0)),tremble=Sin(time*97+i*2)*wild,shiver=Sin(time*131+i*5)*wild;
    V at=Seat63(i)+V.up*(2.3f*(1-come)*(1-come)*(come<1?1:0));
-   float sy=1-flat,sx=1+.5f*flat,up=0,lag=0,lidYaw=0,baseYaw=0,lean=0,lidLean=0;
+   float sy=1-flat,sx=1+.5f*flat,up=0,lag=0,lidYaw=0,baseYaw=0,lean=0,lidLean=0,aside=0;V turned=V.zero;
    if(d.motion63==1){
     at.y+=.62f*p+.05f*slip+.07f*secondSlip;lag=.12f*p;up=.05f*p+.24f*p*p*p+.05f*slip+.07f*secondSlip;
     sy*=1+.13f*p+.07f*(slip+secondSlip);sx*=1-.06f*p;lean=5*Sin(p*8.5f)*p+1.8f*tremble;lidLean=2.4f*shiver-5*slip+6*secondSlip;at.x+=.012f*tremble;
@@ -110,15 +106,16 @@ public partial class PeelStudio {
       float t=after-.123f,b=Exp(-t*13)*Cos(t*42);sy=1-.24f*b;sx=1+.13f*b;at.y-=s*(1-sy);lean=5*rock;}
     }else if(d.motion63==2){sy=1+.24f*Exp(-after*12)*Cos(after*40);sx=1-.12f*Exp(-after*12)*Cos(after*40);at.y-=s*(1-sy);lean=7*rock;}
     else{baseYaw=70+520*(1-Exp(-after*3.2f));lean=9*rock;}
-    if(quiet){float o=Smooth(after/.5f);up=.12f+1.15f*o;lidLean=-38*o;lidYaw=0;}
+    Lid63Pose(i,after,quiet,ref up,ref aside,ref turned);if(d.motion63==3)baseYaw*=1-Shut63Of(i);
+    float hit=click63[i],ring=hit*Cos(hit*11);sy*=1-.20f*ring;sx*=1+.11f*ring;at.y-=s*(1-sy)+.05f*Sin(PI*Shut63Of(i));
    }
    Q turn=Q.Euler(0,0,lean);
    Transform pivot,top,bottom,spin;
    if(i==0){pivot=stage;top=lid;bottom=baseShell;spin=body;}else{var c=cups[i-1];if(c==null)continue;c.pivot.gameObject.SetActive(true);pivot=c.pivot;top=c.top;bottom=c.bottom;spin=c.spin;}
    pivot.localPosition=at;pivot.localRotation=turn;pivot.localScale=V.one*s;
    if(d.motion63>1||state==Step.Reveal)spin.localRotation=Q.identity;
-   top.gameObject.SetActive(!gone);
-   top.localPosition=P(quiet?.62f*Smooth(after/.5f):0,up,0);top.localRotation=Q.Euler(quiet?-20*Smooth(after/.5f):0,lidYaw,lidLean);top.localScale=P(sx,sy,sx);
+   top.gameObject.SetActive(true);
+   top.localPosition=P(aside,up,0);top.localRotation=gone?Q.Euler(turned.x,turned.y,turned.z):Q.Euler(0,lidYaw,lidLean);top.localScale=P(sx,sy,sx);
    bottom.localPosition=P(0,-lag,0);bottom.localRotation=Q.Euler(0,baseYaw,0);bottom.localScale=P(sx,sy,sx);
    float off=Max(0,at.y-s*sy-s*lag-TrayY),dim=1/(1+1.5f*off);under63[i].gameObject.SetActive(true);under63[i].localPosition=P(at.x,TrayY+.006f+Min(.1f,Seat63(i).y-s-TrayY),at.z);under63[i].localScale=V.one*(s*2.5f*sx*(1+.25f*off)*dim);
    float gold=Gold63Turn(i,real);Gold63Dye(i,gold);Flare63(i,gone&&goldCup63[i]?Seat63(i)+V.up*s*.5f:at,s,gone?0:Clamp01((real-.12f)/.88f));
@@ -130,7 +127,7 @@ public partial class PeelStudio {
   bool show=memory63>=0&&prize>=0&&popped63[0];cat.gameObject.SetActive(show);
   if(show){
    float u=Smooth((Side63-at63[0]-.05f)/.55f),bob=.03f*Sin(Side63*2.4f);V from=Seat63(0)+V.up*.1f,to=P(0,.23f+bob,-.95f);
-   cat.position=V.Lerp(from,to,u);cat.localScale=V.one*(Lerp(.35f,1.22f,u)/s);cat.localRotation=Q.Euler(0,18*Sin(Side63*1.6f)+160*(1-u),0);
+   cat.position=V.Lerp(from,to,u);cat.localScale=V.one*(Lerp(.35f,1.22f,u)/s*Max(.01f,1-Smooth(Shut63Of(0)*1.4f)));cat.localRotation=Q.Euler(0,18*Sin(Side63*1.6f)+160*(1-u),0);
   }
   Eye63();
  }

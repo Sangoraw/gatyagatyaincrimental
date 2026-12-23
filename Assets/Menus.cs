@@ -39,7 +39,7 @@ public partial class PeelStudio {
   if(trial){Pip63Draw();BigWin63();}
   if(!(trial&&AtDesk)&&(ShownLoose>0||ShownChips>0||Running||winTime>0)){
    float yy=trial?39:0;PatchAt(ticketBlue,new Rect(W-333,79+yy,317,44));
-   string stock="殻 "+ShownLoose+" 個"+(trial?"":"　色玉 "+ShownChips+" 枚");
+   string stock=(trial?"空カプセル ":"殻 ")+ShownLoose+" 個"+(trial?"":"　色玉 "+ShownChips+" 枚");
    Txt(stock+(Carnival?"　白玉 ＋"+d.take48+" 枚":Running?"　抽選中 "+queued:winTime>0?"　＋"+d.runPay+"枚":""),W-331,81+yy,313,38,16,Paper);
   }
   if(payTime>0&&AtDesk){
@@ -70,12 +70,12 @@ public partial class PeelStudio {
    Pad(W/2-5,H/2-5,10,10,Dark,.95f,5);Pad(W/2-3,H/2-3,6,6,Paper,1,3);
    if(!riding&&(d.bag.Count>0||Loose>0)){
     bool recycle=d.bag.Count==0&&Loose>0;
-    var at=roomCam.WorldToViewportPoint(recycle?bingoPos+V.up*1.6f:desk+V.forward*Booth+V.up*.49f);
+    var at=roomCam.WorldToViewportPoint(recycle?trial?RigAt+V.up*1.6f:bingoPos+V.up*1.6f:desk+V.forward*Booth+V.up*.49f);
     float spotX=Clamp(at.x*W,91,W-91),spotY=Clamp(H-at.y*H,127,H-137);
     if(at.z<0){spotX=at.x>.5f?82:W-82;spotY=H*.52f;}
-    if(target!=(recycle?7:1)){
+    if(target!=(recycle?trial?11:7:1)){
      Pad(spotX-67,spotY-16,134,32,Dark,.9f);
-     string dest=recycle?trial?"屋上の管":"回収機":"開封台";
+     string dest=recycle?trial?"屋上ゆき":"回収機":"開封台";
      Txt(spotX<103?"◀  "+dest:spotX>W-103?dest+"  ▶":dest+"   ▼",spotX-67,spotY-16,134,32,15,Sun);
     }
    }
@@ -163,7 +163,7 @@ public partial class PeelStudio {
      Txt(colorNames[d.bag[i]],X,Y+39,96,29,15,BoardInk);
      if(!filmingUI&&GUI.Button(new Rect(X,Y,96,71),GUIContent.none,GUIStyle.none)){int c=d.bag[i];d.bag.RemoveAt(i);d.bag.Insert(0,c);dirty=true;Play(tap);}
     }
-    Txt("未返却の殻  "+Loose+" 個    /    "+(trial?"U の強化でカゴを大きくできます":d.bag.Count>BagMax?"容量を超えた分もそのまま開封できます":d.skill[1]<cap[1]?"U  強化ラボでカゴを拡張    "+BagUpgrade+"    メダル "+Cost(1)+" 枚":"カゴは最大容量です"),x,y+366,920,38,17,BoardInk,true);break;
+    Txt((trial?"手持ちの空カプセル  ":"未返却の殻  ")+Loose+" 個    /    "+(trial?"U の強化でカゴを大きくできます":d.bag.Count>BagMax?"容量を超えた分もそのまま開封できます":d.skill[1]<cap[1]?"U  強化ラボでカゴを拡張    "+BagUpgrade+"    メダル "+Cost(1)+" 枚":"カゴは最大容量です"),x,y+366,920,38,17,BoardInk,true);break;
    case Page.Up:
     if(trial){Upgrade63(x,y);break;}
     Txt("設備の設定",x,y,900,50,25,RedInk,true);
@@ -208,7 +208,7 @@ public partial class PeelStudio {
     Txt(ShownLeft.ToString("N0")+" 個",x,y+87,958,112,73,RedInk);
     Pad(x+100,y+225,758,13,"584663");if(d.done>0)Pad(x+100,y+225,758*d.done/(float)Count,13,Mint);
     Txt("山  "+Piled.ToString("N0")+"    /    カゴ  "+d.bag.Count+"    /    開封済み  "+d.done.ToString("N0")+"    /    自動  "+d.autoDone.ToString("N0"),x,y+257,957,52,20,BoardInk);
-    Txt((trial?"思い出の品 "+Kinds63+" / 12 ":"コレクション "+Types+" / 30 ")+"    ・     空の殻 "+Loose+" 個"+(trial?"":""),x,y+313,957,52,18,BoardInk);break;
+    Txt((trial?"思い出の品 "+Kinds63+" / 12 ":"コレクション "+Types+" / 30 ")+(trial?"    ・     空カプセル ":"    ・     空の殻 ")+Loose+" 個"+(trial?"":""),x,y+313,957,52,18,BoardInk);break;
    case Page.Options:
     if(trial){Options63(x,y);break;}
     if(Btn(d.music?"BGM   ON":"BGM   OFF",x,y+11,201,53)){d.music=!d.music;dirty=true;}
@@ -222,7 +222,7 @@ public partial class PeelStudio {
     if(Btn("視点 ＋",x+380,y+87,201,53)){d.sense=Min(3,d.sense+.2f);dirty=true;}
     if(trial&&Btn(d.calm63?"演出 ひかえめ":"演出 ふつう",x+609,y+87,178,53)){d.calm63=!d.calm63;dirty=true;}
     if(trial&&Btn("開け方："+motionName63[d.motion63],x+676,y+266,267,50)){d.motion63=(d.motion63+1)%4;dirty=true;}
-    Txt(trial?"拾う、開ける、殻を返す、強くする。急がなくて大丈夫です。":"自分のペースで手動開封。合計10回で次の３回はフィーバー！",x,y+164,949,46,19,BoardInk,true);
+    Txt(trial?"拾う、開ける、閉じる、屋上へ送る、強くする。急がなくて大丈夫です。":"自分のペースで手動開封。合計10回で次の３回はフィーバー！",x,y+164,949,46,19,BoardInk,true);
     Txt(trial?"思い出の品は、見つけるほどもらえるコインが増えます。":"コインかメダルでガチャ。メダルで設備を強化。収集品は初入手ごとに速度アップ！",x,y+211,949,46,19,BoardInk,true);
     Txt(confirmNext?"新しいシフトでは所持通貨・能力・設備がリセットされます。":"進行は自動保存。メニュー中は自動ラインも一時停止します。",x,y+266,949,42,16,BoardInk,true);
     if(d.finish&&!AtDesk&&Btn(confirmNext?"図鑑を引き継いで開始":"新しいシフト",x+302,y+337,340,59)){if(confirmNext)NewShift();else confirmNext=true;}

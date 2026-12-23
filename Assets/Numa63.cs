@@ -193,8 +193,8 @@ public partial class PeelStudio {
   sendAge63+=dt;reachAge63+=dt;sinceEnd63+=dt;callAge63+=dt;
   if(jackpot63>=0)JackpotTick63(dt);
   bool busy=jackpot63>=0&&jackpot63<5.5f;
-  launch63-=dt;if(d.returns63>0)wake63+=dt;
-  if(!busy&&d.queue63>flying63&&launch63<=0&&flying63<34){rolls63.Add(Launch63());launch63=Lerp(.44f,.085f,Clamp01((d.queue63-3)/40f));if(Hear63)Voice63("launch",.16f,.9f+.25f*R63);}
+  Climb64(dt);launch63-=dt;if(d.returns63>0&&!Asleep64)wake63+=dt;
+  if(!busy&&d.queue63-way64>flying63&&launch63<=0&&flying63<34){rolls63.Add(Launch63());launch63=Lerp(.44f,.085f,Clamp01((d.queue63-3)/40f));if(Hear63)Voice63("launch",.16f,.9f+.25f*R63);}
   bool taken=false;foreach(var b in rolls63)if(b.on&&b.phase==3&&b.bowl==2)taken=true;
   for(int i=0;i<rolls63.Count;i++){
    var b=rolls63[i];if(!b.on)continue;

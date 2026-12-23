@@ -22,7 +22,7 @@ public partial class PeelStudio {
  static readonly int[] toyIds={0,1,2,3,5,6,7,8,9,10};
  static readonly int[] grades={0,0,1,1,-1,0,1,2,2,3,4};
  static readonly int[] chances={24,16,11,12,0,14,9,6,5,2,1};
- [Serializable] class Ledger{public System.Collections.Generic.List<Load60> rail60=new System.Collections.Generic.List<Load60>();public bool natural58;public int[] held58=new int[8];public int shellColor57; public bool orbit57;public float intake57;public bool rooftop;public int[] swept=new int[8];
+ [Serializable] class Ledger{public System.Collections.Generic.List<Load60> rail60=new System.Collections.Generic.List<Load60>();public bool natural58;public int[] held58=new int[8];public int shellColor57;public string empty64="";public int sent64; public bool orbit57;public float intake57;public bool rooftop;public int[] swept=new int[8];
   public string[] stack=new string[Cells];
   public int memories,visited=7;public bool history;public int floor,bottom; public bool towerVersion,locks;
   public int rushCoins,tempo,marked,ticketSeed=101;
