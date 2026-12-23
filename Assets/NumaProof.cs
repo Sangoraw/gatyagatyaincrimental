@@ -203,6 +203,13 @@ public partial class PeelStudio {
     mail68=-1;for(int i=0;i<ItemKinds63;i++){if(i%6>0&&i%7!=3)d.home68[i]=2;d.item63[i]=2;}RefreshShelf63();Stand(wheel+P(0,.32f,2.55f),wheel);yield return Real(z+"h-board");Stand(wheel+P(0,.32f,-2.65f),wheel);yield return Real(z+"i-shelf");Show(Page.Book);selected63=26;Gallery();yield return Real(z+"j-answered");Show(Page.None);for(int i=0;i<ItemKinds63;i++){d.item63[i]=i%4;d.home68[i]=0;}RefreshShelf63();}
    Debug.Log("NUMA COMPLETE "+Screen.width+"x"+Screen.height);Application.Quit(0);yield break;
   }
+  // -numaDesk: the counter tray on every floor
+  if(Arg63("-numaDesk")){
+   for(int n=0;n<=8;n++){int f=Max(0,7-n);trial=false;StageTower(Goal(Min(7,f+1))+(n==0?0:200),f);trial=true;d.floor=d.visited=f;d.bottom=7-n;d.up63[4]=3;SyncDeck();BuildPile();UpdateGates();Era();for(int i=0;i<14;i++)d.bag.Add(i%6);d.opens63=31+n;
+    EnterDesk();for(int i=0;i<60;i++){NumaStep(1f/60);Desk63(1f/60,false);}yield return end;Capture();File.WriteAllBytes(Path.Combine(dir,"t"+n+"a.jpg"),capture.EncodeToJPG(90));
+    OpenReward();for(int i=0;i<48;i++){NumaStep(1f/60);Desk63(1f/60,false);}yield return end;Capture();File.WriteAllBytes(Path.Combine(dir,"t"+n+"b.jpg"),capture.EncodeToJPG(90));Leave();}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};

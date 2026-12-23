@@ -137,7 +137,7 @@ public partial class PeelStudio {
   Eye63();
  }
  void Tray63(float dt){
-  hitV63+=(-420*hitY63-24*hitV63)*dt;hitY63+=hitV63*dt;tray63.localPosition=V.up*Clamp(hitY63,-.09f,.05f)*Calm63;
+  hitV63+=(-420*hitY63-24*hitV63)*dt;hitY63+=hitV63*dt;tray63.localPosition=V.up*Clamp(hitY63,-.09f,.05f)*Calm63;TrayTick68(dt);
  }
  void MakeGlow63(){
   var light=Paint("FFE39A",0,3);

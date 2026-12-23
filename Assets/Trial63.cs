@@ -152,10 +152,11 @@ public partial class PeelStudio {
   tray63=Group(transform,"Counter tray");
   Material edge=Paint("9C2A1E",.6f),inside=Paint("1D5A50",.12f),line=Paint("E0A63A",.9f);
   float mid=(TrayBack+TrayFront)*.5f,deep=TrayBack-TrayFront;
-  Box(tray63,inside,0,TrayY-.04f,mid,2*TrayX,.05f,deep);
+  trayEdge68.Clear();trayLine68.Clear();int first68=tray63.childCount+1;Box(tray63,inside,0,TrayY-.04f,mid,2*TrayX,.05f,deep);
   for(int s=-1;s<=1;s+=2){Box(tray63,edge,s*(TrayX+.05f),TrayY+.02f,mid,.1f,.17f,deep+.1f);Box(tray63,line,s*(TrayX+.05f),TrayY+.108f,mid,.1f,.012f,deep+.1f);}
   Box(tray63,edge,0,TrayY+.02f,TrayBack+.03f,2*TrayX+.2f,.17f,.08f);Box(tray63,line,0,TrayY+.108f,TrayBack+.03f,2*TrayX+.2f,.012f,.08f);
   Box(tray63,edge,0,TrayY-.01f,TrayFront-.03f,2*TrayX+.2f,.12f,.08f);Box(tray63,line,0,TrayY+.054f,TrayFront-.03f,2*TrayX+.2f,.012f,.08f);
+  for(int i=first68;i<tray63.childCount;i++){var r=tray63.GetChild(i).GetComponent<MeshRenderer>();(r.sharedMaterial==line?trayLine68:trayEdge68).Add(r);}MakeTray68();
   var gold=Paint("FFC23A",.95f);var rim=Paint("E89A1E",.8f);
   for(int i=0;i<coin63.Length;i++){
    var t=Group(tray63,"Coin");Form(t,drum,rim,V.zero,P(.215f,.0145f,.215f));Form(t,drum,gold,V.zero,P(.166f,.0165f,.166f));
@@ -409,7 +410,7 @@ public partial class PeelStudio {
   if(gainPops63>1)InkLabel(gainPops63+" 個",x+size*(1.1f+.36f*Coin68(RoundToInt(gain63)).Length),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){
-  if(!rush67&&rushOver67>2.5f||rush67&&rushAge67>1.1f)Gain63Draw();Gold63Hud();Tough68Hud();Rush67Hud();
+  if(!rush67&&rushOver67>2.5f||rush67&&rushAge67>1.1f)Gain63Draw();Gold63Hud();Tough68Hud();Tray68Hud();Rush67Hud();
   if(!rush67&&rushOver67>2.5f&&prize<0&&leave63<0&&(jackpot63<.9f||jackpot63>7.4f)){
    string s=state==Step.Turn?"左右に回して、黄色い端を探す":state==Step.Peel?"横に引いて、テープを剥がす":d.motion63==2?"押したまま、ぎゅっとにぎる":d.motion63==3?"押したまま、左右にひねる":dragging||age>0&&state==Step.Reveal?"そのまま上へ！　離すと少し戻る":"上に引いて開ける";
    PatchAt(ticketBlue,new Rect(W/2-215,14,430,50));Txt(s,W/2-210,17,420,42,20,Paper);
@@ -486,7 +487,7 @@ public partial class PeelStudio {
   if(Btn(sure?"もう一度押すと消えます":"最初から遊ぶ",x+346,y+360,250,56,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
  }
  void Restart63(){
-  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;later68=-1;
+  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;later68=-1;trayLevel68=-1;
   mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 
