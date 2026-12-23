@@ -12,7 +12,7 @@ public partial class PeelStudio {
  // provisional words: one line under each picture
  static readonly string[][] line68={
   new[]{"","",""},new[]{"","",""},new[]{"","",""},new[]{"","",""},
-  new[]{"テレビの前には、いつも知らない人どうしが集まった。","花火の晩、娘が初めてカメラを回した。","映っていたのは、床と靴と、春子の声。"},
+  new[]{"テレビの前には、いつも知らない人どうしが集まった。","買うものがなくても、扉だけは開けて帰った。","花火の晩のビデオ。床と靴と、春子の声。"},
   new[]{"娘は、ロボットの前から動かなかった。","「右手がないの」「なら、つけてあげよう」","青い右手のロボットは、今も歩く。"},
   new[]{"雨の日のお昼は、見本の前で長いこと迷った。","「おかわりは？」「旗のほう」","最後の日も、同じ席で笑っていた。"},
   new[]{"十円玉をにぎって、階段を駆けあがった。","「もう一回だけ」が、いつも三回つづいた。","忘れ物の引き出しに、半券が一枚あった。"}};
@@ -28,7 +28,7 @@ public partial class PeelStudio {
    new Glimpse68{from=P(9.3f,1.15f,-3.6f),to=P(9.7f,1.15f,-3.5f),look=P(11.9f,1.0f,-1.1f),look2=P(12,1.05f,-1),who=new[]{G68(1,11.4f,-2.35f,22),G68(3,12.3f,-2.45f,-6),G68(4,13.4f,-2.0f,-60)}};
   // any other floor: before the first of its things, then before one by the wall
   return k==0?
-   new Glimpse68{from=P(9.0f,1.12f,-3.7f),to=P(9.4f,1.14f,-3.6f),look=P(11.9f,1.05f,-1.1f),look2=P(12,1.05f,-1),who=new[]{G68(1,11.3f,-2.35f,24),G68(3,12.15f,-2.5f,-4),G68(2,13.3f,-2.2f,-50),G68(4,10.5f,-2.0f,60)}}:
+   new Glimpse68{from=P(9.0f,1.12f,-3.7f),to=P(9.4f,1.14f,-3.6f),look=P(11.9f,1.05f,-1.1f),look2=P(12,1.05f,-1),who=new[]{G68(1,11.3f,-2.35f,24),G68(3,12.15f,-2.5f,-4),G68(2,13.3f,-2.2f,-50),G68(4,14.2f,-3.0f,-52)}}:
    new Glimpse68{from=P(8.9f,1.12f,-2.9f),to=P(9.3f,1.12f,-3.1f),look=P(10.8f,1.0f,-6.2f),look2=P(10.9f,1.0f,-6.3f),who=new[]{G68(3,10.7f,-4.9f,178),G68(5,11.7f,-4.9f,196)}};
  }
  Texture Photo68(int f)=>f==6?snapshots[3]:prints[f];

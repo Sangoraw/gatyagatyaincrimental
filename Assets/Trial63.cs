@@ -17,7 +17,7 @@ public partial class PeelStudio {
 
  // ---------------------------------------------------------------- economy
  static readonly string[] upName63={"もらえるコイン","大きなカゴ","手ぎわ","ひとつかみ","まとめ開封","沼の賞金","タイムサービス","お手伝いロボット"};
- static readonly float[] upBase63={60,55,72,900,260,180,340,26000},upGrow63={1.32f,1.62f,1.35f,4,3.2f,1.55f,1.75f,2.2f};
+ static readonly float[] upBase63={60,55,72,900,260,180,340,26000},upGrow63={1.32f,1.62f,1.36f,5,4.2f,1.6f,1.85f,2.6f};
  static readonly int[] upMax63={999,20,60,5,5,60,14,5},upIcon63={8,1,0,2,3,4,5,6};
  const int Ups63=8;
  int Core63(int f)=>d.item63[First63(f)];
@@ -32,7 +32,7 @@ public partial class PeelStudio {
  float Speed63=>(1+.06f*d.up63[2])*(rush67?1.4f+.3f*RushHeat67:1);
  int Price63(int i)=>RoundToInt(upBase63[i]*Pow(upGrow63[i],d.up63[i]));
  bool Open63(int i)=>i==4?d.opens63>0:i==6?d.rushes67>0:i==7?d.item63[12]>0:i!=5||d.jackpots63>0||d.up63[5]>0;
- float Pot63=>1+.20f*d.up63[5];
+ float Pot63=>1+.12f*d.up63[5];
  bool Full63(int i)=>d.up63[i]>=upMax63[i];
  string Effect63(int i){
   int l=d.up63[i];
@@ -41,7 +41,7 @@ public partial class PeelStudio {
    case 1:return BagAt63(l)+" 個"+(Full63(i)?"":"　→　"+BagAt63(l+1)+" 個");
    case 2:return "開ける速さ ＋"+6*l+"%"+(Full63(i)?"":"　→　＋"+6*(l+1)+"%");
    case 3:return "一度に "+Scoop63+" 個"+(Full63(i)?"":"　→　"+(Scoop63+1)+" 個");
-   case 5:return Open63(5)?"貯まる賞金 ＋"+20*l+"%"+(Full63(i)?"":"　→　＋"+20*(l+1)+"%"):"屋上の台で大当たりを出すと使えます";
+   case 5:return Open63(5)?"貯まる賞金 ＋"+12*l+"%"+(Full63(i)?"":"　→　＋"+12*(l+1)+"%"):"屋上の台で大当たりを出すと使えます";
    case 7:return Open63(7)?HelperText68(l)+(Full63(i)?"":"　→　"+HelperText68(l+1)):"6階で見つかる、青い腕のロボットが手伝います";
    case 6:return Open63(6)?RushText67(d.up63[6])+(Full63(i)?"":"　→　"+RushText67(d.up63[6]+1)):"一度タイムサービスを迎えると使えます";
    default:return Open63(4)?"一度に "+Batch63+" 個"+(Full63(i)?"":"　→　"+(Batch63+1)+" 個"):"一つ開けると使えます";
@@ -63,7 +63,7 @@ public partial class PeelStudio {
   for(int k=0;k<Cells;k++)a.stack[k]=a.stack[k].Substring(0,a.heights[k]);
   a.done=Skip63;a.auto=false;a.rule67=1;old67=false;
  }
- bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
+ bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.fuku68>=0&&a.fuku68<=Fuku68&&a.chain68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
   saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
@@ -447,7 +447,7 @@ public partial class PeelStudio {
  }
  bool Gate63(){
   if(!ReadyGate)return false;
-  if(d.bottom==d.floor){int f=d.floor;d.bottom--;d.memories|=1<<f;d.helper68=0;if(f==6)Settle68(d);dirty=true;OpenPartition(f);Voice63("heal",1);Save();Show(Page.None);return true;}
+  if(d.bottom==d.floor){int f=d.floor;d.bottom--;d.memories|=1<<f;d.helper68=0;if(f==6)Settle68(d);dirty=true;OpenPartition(f);Voice63("heal",1);Voice63("swap",.9f);Save();Show(Page.None);return true;}
   Show(Page.Gate);return true;
  }
  // Both floors have their lights back. The page of results waits until the floor has been seen like that.

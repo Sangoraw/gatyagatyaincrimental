@@ -121,6 +121,27 @@ public partial class PeelStudio {
    d.floor=d.bottom=5;d.visited=5;trial=false;StageTower(Goal(6)+200,5);trial=true;d.bottom=5;d.up63[7]=3;d.item63[12]=1;SyncDeck();BuildPile();UpdateGates();Era();eye=P(5.6f,1.5f,-.4f);Face(P(3.0f,.75f,1.9f));for(int i=0;i<60*26;i++){NumaStep(1f/60);if(i%30==0)yield return null;if(i==90||i==200||i==330||i==430||i==560||i==760||i==1000||i==1500){titleClock=toastTime=news=0;Shot("g-robot"+i);}}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
+  if(Arg63("-numaS")){
+   float[] pace={0,0,0,0,160,150,115,38};
+   for(int f=7;f>=Last63;f--){int first=0,chain=0,reaches=0,backs=0,hot=0,hotWin=0,balls=0,hits=0;string gaps="";int since=0;
+    for(int run=0;run<4;run++){d=Fresh();d.boardSeed=501+run*7919+f;d.floor=d.bottom=f;d.jackpots63=f==7&&run==0?0:2;rolls63.Clear();flying63=0;reach63=-1;star63=null;jackpot63=-1;swampOnWay=0;d.returns63=9;wake63=9;since=0;Roll63 seen=null;
+     for(int g=0;g<26000;g++){d.queue63=30;d.stored=0;int j=d.jackpots63,q=flying63;if(jackpot63>1)jackpot63=9.4f;int pot=d.pot63,r=d.reaches63,ch=d.chain68;bool fever=Fever68;Numa63(.05f);if(d.pot63>pot){balls+=d.pot63-pot;since+=d.pot63-pot;}
+      if(star63!=null&&star63!=seen&&star63.bowl==2){seen=star63;reaches++;if(star63.heat==2){hot++;if(star63.win)hotWin++;}if(star63.back)backs++;}
+      if(d.jackpots63>j){hits++;if(d.chain68>1)chain++;else{first++;gaps+=" "+(since*1.28f/pace[f]).ToString("0.0");}since=0;}}yield return null;}
+    Debug.Log("PAYS "+(f+1)+"F first "+first+" chained "+chain+" reaches "+reaches+" hot "+hot+" of them right "+hotWin+" back "+backs+" | minutes between first ones"+gaps);}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
+  // -numaH: the four new thrills, seen on the big picture
+  if(Arg63("-numaH")){
+   RoofVisit(false);titleClock=toastTime=news=0;d.jackpots63=2;d.returns63=9;wake63=9;d.pot63=60;d.potCoin63=52000;Stand(HutAt+P(-.6f,1.64f,-3.7f),HutAt+P(.1f,1.75f,0));Show(Page.Bingo);
+   for(int kind=0;kind<3;kind++){rolls63.Clear();flying63=0;d.queue63=20;for(int i=0;i<60;i++)NumaStep(1f/30);Roll63 b=null;foreach(var q in rolls63)if(q.on&&q.phase<=1)b=q;if(b==null)continue;foreach(var q in rolls63)if(q!=b){q.on=false;q.t.gameObject.SetActive(false);}rolls63.RemoveAll(q=>!q.on);flying63=1;d.queue63=1;
+    b.slot=1;b.phase=2;b.bowl=2;b.u=.98f;b.a=bowlAt[2]+P(0,3,0);b.b=BowlPoint(2,bowlR[2]*.90f,PI*.75f,BallR);for(int i=0;i<200&&b.phase!=3;i++)NumaStep(1f/60);int n=bowlHoles[2];b.win=kind>0;b.heat=kind;b.back=kind==2;b.hole=kind==1?0:1;b.lip=0;callAge63=0;callHeat68=kind;call63=Third68(kind,4200);
+    int k=0;for(int i=0;i<60*14&&(b.on||jackpot63>=0&&jackpot63<2.2f);i++){NumaStep(1f/60);if(i%55==20){yield return null;yield return end;Shot("h"+kind+"-"+(k++).ToString("00"));}}
+    jackpot63=-1;d.fuku68=kind==0?0:2;d.chain68=kind;foreach(var q in spill63)q.t.gameObject.SetActive(false);}
+   d.queue63=30;for(int i=0;i<200;i++)NumaStep(1f/30);yield return end;Shot("h9-fever");d.fuku68=0;d.pot63=(int)(Full68*.7f);Tip68(.69f);for(int i=0;i<12;i++)NumaStep(1f/60);yield return end;Shot("h9-tip");
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaR: the memories that come up with the lights
   if(Arg63("-numaR")){
    RoofVisit(false);foreach(int f in Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();Era();StartRecall68(f);

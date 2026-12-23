@@ -40,7 +40,7 @@ public partial class PeelStudio {
   public bool music=true,sound=true,auto=true,finish,annex;
   public float volume=.14f,sense=1,lineElapsed;
   public int seed=81917;
-  public int rush67,rushes67,rushBest67,rule67;public int[] up63=new int[Ups63],item63=new int[ItemKinds63];public int helper68;public int board63,earned63,opens63,buys63,returns63;public float play63;public bool calm63,plain63,ended63;public int salt63,gold63;public int motion63=1;public int queue63,pot63,dryReach63,reaches63,jackpots63;public float potCoin63,sfx63=1;public int fps63=60;public bool bigText63;
+  public int rush67,rushes67,rushBest67,rule67;public int[] up63=new int[Ups63],item63=new int[ItemKinds63];public int helper68,helperMet68,fuku68,chain68;public int board63,earned63,opens63,buys63,returns63;public float play63;public bool calm63,plain63,ended63;public int salt63,gold63;public int motion63=1;public int queue63,pot63,dryReach63,reaches63,jackpots63;public float potCoin63,sfx63=1;public int fps63=60;public bool bigText63;
  }
  Ledger d;
  bool dirty,saveError,readOnly;
