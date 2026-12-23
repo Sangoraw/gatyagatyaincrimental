@@ -26,7 +26,7 @@ public partial class PeelStudio {
  readonly Fly63[] spill63=new Fly63[260];
  int SwampFull63=>old67?Depth68==7?75:130:Full68;
  float Tilt63=>Clamp01((float)d.pot63/SwampFull63);
- float Chance63=>d.pot63>=SwampFull63?1:Max(Fever68?.20f:0,Tilt63<Lean63Start?0:.03f+.17f*Pow(Tilt63,2));
+ float Chance63=>d.pot63>=SwampFull63?1:Max(Fever68?.17f:0,Tilt63<Lean63Start?0:.03f+.17f*Pow(Tilt63,2));
  const float Lean63Start=.35f;    // a machine that still stands straight never pays, and says so
  float Shell63Worth=>Base63*Mult63;
 

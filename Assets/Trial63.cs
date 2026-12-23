@@ -357,7 +357,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);}
+  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);}
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();

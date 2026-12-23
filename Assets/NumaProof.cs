@@ -71,7 +71,8 @@ public partial class PeelStudio {
    {var keep=d;                                                            // what the review of the night found
     trial=false;StageTower(Count,0);trial=true;d.visited=0;d.medals=0;SyncDeck();UpdateGates();d.done--;d.bag.Add(2);menu=Page.None;opening=0;Check(SoundSave(d)&&!ReadyGate&&!Gate63()&&NoGate68.StartsWith("カゴ"),"the ground floor waits for the basket: "+NoGate68);
     d.done++;d.bag.Clear();d.pending=3;d.stored=0;Check(!ReadyGate==Loose>0,"and for the empties "+Loose);d.pending=0;Check(ReadyGate&&Gate63()&&d.bottom==-1&&SoundSave(d),"then its lights come back");opening=0;Check(NoGate68.StartsWith("正面"),"L points to the front door");
-    d=keep;d.jackpots63=2;d.cap68=300;d.floor=5;d.bottom=5;int a=Full68;d.floor=7;Check(Full68==a&&Base63==base63[5],"the machine does not care where one stands");d.cap68=0;Check(Full68==CapAt68||Wait68>390,"an older save takes the floor's own size");
+    d=keep;rushOver67=.3f;rush67=false;for(int i=0;i<90;i++)NumaStep(1f/30);Check(rushOver67>2.6f,"the band of the time service goes away on the floor too");
+    d.jackpots63=2;d.cap68=300;d.floor=5;d.bottom=5;int a=Full68;d.floor=7;Check(Full68==a&&Base63==base63[5],"the machine does not care where one stands");d.cap68=0;Check(Full68==CapAt68||Wait68>390,"an older save takes the floor's own size");
     for(int i=0;i<ItemKinds63;i++){d.item63[i]=i%3;d.home68[i]=0;}int can=Waiting68;Check(can>0&&!CanHome68(0)&&!CanHome68(6),"things of the story stay");
     float was=Mult63;d.opens63=100;SendAll68();Check(Waiting68==0&&Posted68==can&&Valid63(d)&&d.mailAt68==100+MailAfter68,"all sent home: "+can);
     menu=Page.None;opening=0;Mail68Tick(3);Check(mail68<0,"no answer before its time");int answers=0;for(int i=0;i<6000&&Posted68>0;i++){d.opens63++;for(int k=0;k<4;k++)Mail68Tick(1);if(mail68>=0&&mailAge68<1.1f){}answers=Replied68;}

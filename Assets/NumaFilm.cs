@@ -81,6 +81,13 @@ public partial class PeelStudio {
    if(Arg63("-nh")){Stand(wheel+P(-.6f,.29f,-3.6f),wheel);yield return Hold(.7f);shelfTop68=-1;Show(Page.Book);selected63=26;Gallery();yield return null;yield return end;yield return Hold(1.9f);SendAll68();yield return Hold(1.1f);Show(Page.None);for(int i=0;i<12;i++)d.bag.Add(i%6);EnterDesk();yield return Open(1.2f);d.home68[26]=1;for(int i=0;i<ItemKinds63;i++)if(d.home68[i]==1&&i!=26)d.home68[i]=i%2==0?2:1;int keep=d.home68[1];for(int i=0;i<26;i++)if(d.home68[i]==1)d.home68[i]=2;d.mailAt68=0;mailRest68=9;yield return Open(3.6f);Leave();d.bag.Clear();mail68=-1;PinRefresh68();
     yield return Go(wheel+P(3.0f,.3f,3.0f),wheel+P(0,.1f,0),wheel+P(.5f,.32f,2.7f),wheel+P(0,.05f,0),2.2f);yield return Hold(1.0f);}
   }
+  if(Arg63("-numaFG")){ // the giant capsule rolls out and is opened: -g<floor index>
+   int fl=5;for(int i=0;i<8;i++)if(Arg63("-g"+i))fl=i;int first=fl==7?Skip63:Goal(fl+1),cut=first+(Goal(fl)-first)*52/100;trial=false;StageTower(cut,fl);trial=true;d.floor=d.bottom=d.visited=fl;d.rooftop=false;d.up63[0]=(7-fl)*7+4;for(int i=0;i<ItemKinds63;i++)d.item63[i]=7-i/6>fl?1:0;d.helperMet68=1;d.opens63=300;d.returns63=9;wake63=9;SyncDeck();BuildPile();RefreshShelf63();UpdateGates();Era();
+   V a=P(3.9f,1.64f,-5.0f),la=P(8.6f,1.9f,5f),b=GiantAt+P(-1.75f,1.64f,-1.75f),lb=GiantAt+V.up*1.25f;Stand(a,la);giantFloor68=-1;for(int i=0;i<3;i++)NumaStep(1f/60);titleClock=toastTime=news=0;
+   for(float k=0;k<2.7f;k+=dt){float u=Smooth(k/2.7f);Stand(a,V.Lerp(la,GiantAt+V.up*1.1f,u));Tick();if(f%40==0)yield return null;}yield return Go(a,GiantAt+V.up*1.1f,b,lb,1.3f);
+   int n=0;for(float k=0;giantBurst68<0&&k<5;k+=dt){if(k>.25f+n*.33f){n++;PullGiant68();}Stand(b+P(R63-.5f,R63-.5f,0)*.05f*giantShake68,lb);Tick();if(f%40==0)yield return null;}
+   for(float k=0;k<4.6f;k+=dt){float u=Smooth(k/2.6f);Stand(V.Lerp(b,b+P(-.7f,0,-.7f),u),lb+V.up*.25f*Sin(PI*Clamp01(k/2.4f)));Tick();if(f%40==0)yield return null;}
+  }
   if(Arg63("-numaFH")){ // the robot at work
    trial=false;StageTower(Goal(6)+200,5);trial=true;d.floor=d.bottom=d.visited=5;d.up63[7]=2;d.item63[12]=1;d.helperMet68=1;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;d.returns63=9;wake63=9;for(int i=0;i<60*4;i++)NumaStep(1f/60);
    for(float k=0;k<9.5f;k+=dt){titleClock=news=toastTime=0;float u=Smooth(k/9.5f);Stand(V.Lerp(P(5.9f,1.25f,.2f),P(4.9f,1.15f,-1.0f),u),V.Lerp(P(2.9f,.75f,2.2f),P(3.0f,.70f,1.3f),u));Tick();if(f%40==0)yield return null;}
