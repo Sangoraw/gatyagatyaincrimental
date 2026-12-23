@@ -24,7 +24,9 @@ public partial class PeelStudio {
  int Items63{get{int n=0;foreach(int v in d.item63)n+=v;return n;}}
  int Kinds63{get{int n=0;foreach(int v in d.item63)if(v>0)n++;return n;}}
  float Mult63=>Pow(1.07f,d.up63[0])*(1+.05f*Items63)*(Core63(0)>0?2:1);
- int Base63=>13<<(7-d.floor);
+ // what a capsule holds on each floor: twice as much per floor at first, then less steeply, so that the purse never reaches its limit
+ static readonly int[] base63={560,380,250,160,100,52,26,13};
+ int Base63=>base63[d.floor];
  int Star63=>Max(1,RoundToInt(Base63*Mult63*.055f));   // what one point on the board is worth
  static int BagAt63(int l)=>l<4?3+l:l<=15?6+(l-3)*2:30+(l-15)*4;
  int Scoop63=>1+(Core63(7)>0?1:0)+d.up63[3];
