@@ -19,6 +19,17 @@ public partial class PeelStudio {
   new[]{"娘は、ロボットの前から動かなかった。","「右手がないの」「なら、つけてあげよう」","青い右手のロボットは、今も歩く。"},
   new[]{"雨の日のお昼は、見本の前で長いこと迷った。","「おかわりは？」「旗のほう」","最後の日も、同じ席で笑っていた。"},
   new[]{"十円玉をにぎって、階段を駆けあがった。","「もう一回だけ」が、いつも三回つづいた。","忘れ物の引き出しに、半券が一枚あった。"}};
+ // the same days as she saw them: shown in every other summer, beginning with the second (provisional words too)
+ static readonly string[][] hers68={
+  new[]{"泣いている子がいた。だから、声をかけただけ。","メダルは一枚。ふたりで回せば、半分こ。","あれから、ずっと一緒に回している。"},
+  new[]{"ほんとうは、やかんなんて見ていなかった。","「あそこ、見える？」と言えば、隣に来るから。","低い方の跡が、私。"},
+  new[]{"マネキンのまねをして、あの子がくるりと回った。","「これにします」と言う前から、決めていた。","七歩め。あなたの方が、先に泣いた。"},
+  new[]{"座ると眠くなるのが、いいソファのしるし。","「見るだけ」は、買う前の合図。","運んできたのは、あの日の、時計の下の人だった。"},
+  new[]{"知らない人と、同じところで笑った。","扉を開けると、涼しい。ただ、それだけ。","カメラの下手な子でよかった。声が残ったから。"},
+  new[]{"欲しいとは、言わなかった。ただ、動かなかった。","青い手しか残っていなかった。それがよかった。","歩くたびに、あの子は右手を振り返した。"},
+  new[]{"迷うふりをして、いつも同じものを頼んだ。","旗が欲しいのは、いつも大人の方だった。","この席から見る屋上が、いちばん好きだった。"},
+  new[]{"屋上へ行く日は、朝から靴をはいていた。","おまけの一回は、お父さんには内緒。","半券は、半分こ。片方なくしても、もう片方がある。"}};
+ bool Hers68=>d.lap68%2==1;
  int recall68=-1;float recallAge68;Glimpse68 now68;int shown68=-1;Transform crowd68;
  readonly Transform[] person68=new Transform[7];readonly Transform[,] step68=new Transform[7,2];
  Glimpse68 Scene68(int f,int k){
@@ -81,7 +92,8 @@ public partial class PeelStudio {
    if(a>.6f)Txt(keepsake[f],W/2-300,cy+h/2+(wide?-8:-8),600,48,21,"5A3B28");
   }
   Pad(0,0,W,46,"140E09",.96f,0);Pad(0,H-92,W,92,"140E09",.96f,0);
-  float age=k<2?t-k*Glimpse68T:t-2*Glimpse68T,end=(k<2?Glimpse68T:Photo68T)-age;if(age>.35f&&end>.2f)Txt(line68[f][k],0,H-88,W,80,25,"FFEFC9");
+  float age=k<2?t-k*Glimpse68T:t-2*Glimpse68T,end=(k<2?Glimpse68T:Photo68T)-age;if(age>.35f&&end>.2f)Txt((Hers68?hers68:line68)[f][k],0,H-88,W,80,25,"FFEFC9");
+  if(Hers68&&k<2)Txt("春子の思い出",22,8,240,30,17,"FFE1A6",true);
   if(t>1.2f)Txt("クリックで進む",W-190,8,170,30,14,"B9A68A");
   // light between the pictures
   float flash=0;foreach(float at in new[]{0,Glimpse68T,2*Glimpse68T}){float x=t-at;flash=Max(flash,x<0?Smooth(1+x/.14f):Smooth(1-x/.42f));}flash=Max(flash,Smooth(1-left/.35f));
