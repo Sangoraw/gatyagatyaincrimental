@@ -124,7 +124,7 @@ public partial class PeelStudio {
   // -numaT: a tray that is shut tight
   if(Arg63("-numaT")){
    RoofVisit(false);d.floor=3;d.bottom=3;d.visited=3;SyncDeck();BuildPile();UpdateGates();TownTick(.01f);d.up63[4]=3;d.up63[0]=30;int seen=0,shots=0;
-   for(int n=1;n<60;n++){d.opens63=n;d.rush67=0;d.bag.Clear();for(int i=0;i<4;i++)d.bag.Add(i);bool due=ToughAt68(n);if(!due&&n>6)continue;int c0=d.earned63;EnterDesk();int held=0,frames=0;
+   for(int n=1;n<60;n++){d.opens63=n;d.rush67=0;d.bag.Clear();for(int i=0;i<4;i++)d.bag.Add(i);bool due=ToughAt68(n);if(!due&&n>6)continue;long c0=d.earned63;EnterDesk();int held=0,frames=0;
     while(AtDesk&&frames++<3000){if(prize<0&&leave63<0){int was=tough68;if(state==Step.Turn){Turn(.427f);Turn(4);}if(state==Step.Peel)Pull(.08f);else if(state==Step.Open||state==Step.Reveal){dragging=true;Strain((state==Step.Open?0:age)+2.2f/60);}if(toughOn68&&tough68<was&&was<=2&&was>0)held++;}
      NumaStep(1f/60);Desk63(1f/60,false);Feedback(1f/60);if(due&&shots<60&&(toughAge68<1.2f||toughOpen68)&&frames%5==0){yield return end;Shot("t"+(shots++).ToString("00"));}}
     Check(!AtDesk&&d.bag.Count==0&&d.pending==0,"tray "+n+" opens");Check(held==(due?ToughPulls68:0),"tray "+n+" holds "+held+" times"+(due?" (tight)":""));if(due){seen++;Debug.Log("tight tray +"+(d.earned63-c0));}Leave();}

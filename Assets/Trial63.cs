@@ -35,7 +35,7 @@ public partial class PeelStudio {
  int Price63(int i)=>RoundToInt(Min(1.9e9f,upBase63[i]*Pow(upGrow63[i],d.up63[i])));
  // long numbers are written with 万 and 億, and no purse can run over
  static string Coin68(long n)=>n<10000000?n.ToString("N0"):n<100000000?(n/10000).ToString("N0")+"万":(n/1000000/100f).ToString("0.00")+"億";
- void Earn68(int v,bool board){int Add(int a)=>(int)System.Math.Min(2000000000L,(long)a+v);d.coins=Add(d.coins);if(board)d.board63=Add(d.board63);else d.earned63=Add(d.earned63);}
+ void Earn68(int v,bool board){d.coins=(int)System.Math.Min(2000000000L,(long)d.coins+v);if(board)d.board63+=v;else d.earned63+=v;}
  bool Open63(int i)=>i==4?d.opens63>0:i==6?d.rushes67>0:i==7?d.item63[12]>0:i==8?d.bottom<=3||d.up63[8]>0:i!=5||d.jackpots63>0||d.up63[5]>0;
  float Pot63=>1+.12f*d.up63[5];
  bool Full63(int i)=>d.up63[i]>=upMax63[i];
