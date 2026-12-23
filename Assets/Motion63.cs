@@ -107,17 +107,17 @@ public partial class PeelStudio {
     }else if(d.motion63==2){sy=1+.24f*Exp(-after*12)*Cos(after*40);sx=1-.12f*Exp(-after*12)*Cos(after*40);at.y-=s*(1-sy);lean=7*rock;}
     else{baseYaw=70+520*(1-Exp(-after*3.2f));lean=9*rock;}
     Lid63Pose(i,after,quiet,ref up,ref aside,ref turned);if(d.motion63==3)baseYaw*=1-Shut63Of(i);
-    float hit=click63[i],ring=hit*Cos(hit*11);sy*=1-.20f*ring;sx*=1+.11f*ring;at.y-=s*(1-sy)+.05f*Sin(PI*Shut63Of(i));
+    float hit=click63[i],ring=hit*Cos(hit*11);sy*=1-.20f*ring;sx*=1+.11f*ring;at.y-=s*(1-sy);{float q=shut64[i]?0:Clamp01((press64[i]-.45f)/.55f);sy*=1-.13f*q;sx*=1+.07f*q;at.y-=s*.13f*q;}
    }
    Q turn=Q.Euler(0,0,lean);
    Transform pivot,top,bottom,spin;
    if(i==0){pivot=stage;top=lid;bottom=baseShell;spin=body;}else{var c=cups[i-1];if(c==null)continue;c.pivot.gameObject.SetActive(true);pivot=c.pivot;top=c.top;bottom=c.bottom;spin=c.spin;}
-   pivot.localPosition=at;pivot.localRotation=turn;pivot.localScale=V.one*s;
+   bool away=gone&&gone64[i];pivot.localPosition=at;pivot.localRotation=turn;pivot.localScale=V.one*(away?.0001f:s);
    if(d.motion63>1||state==Step.Reveal)spin.localRotation=Q.identity;
    top.gameObject.SetActive(true);
    top.localPosition=P(aside,up,0);top.localRotation=gone?Q.Euler(turned.x,turned.y,turned.z):Q.Euler(0,lidYaw,lidLean);top.localScale=P(sx,sy,sx);
    bottom.localPosition=P(0,-lag,0);bottom.localRotation=Q.Euler(0,baseYaw,0);bottom.localScale=P(sx,sy,sx);
-   float off=Max(0,at.y-s*sy-s*lag-TrayY),dim=1/(1+1.5f*off);under63[i].gameObject.SetActive(true);under63[i].localPosition=P(at.x,TrayY+.006f+Min(.1f,Seat63(i).y-s-TrayY),at.z);under63[i].localScale=V.one*(s*2.5f*sx*(1+.25f*off)*dim);
+   float off=Max(0,at.y-s*sy-s*lag-TrayY),dim=1/(1+1.5f*off);under63[i].gameObject.SetActive(!away);under63[i].localPosition=P(at.x,TrayY+.006f+Min(.1f,Seat63(i).y-s-TrayY),at.z);under63[i].localScale=V.one*(s*2.5f*sx*(1+.25f*off)*dim);
    float gold=Gold63Turn(i,real);Gold63Dye(i,gold);Flare63(i,gone&&goldCup63[i]?Seat63(i)+V.up*s*.5f:at,s,gone?0:Clamp01((real-.12f)/.88f));
    float gap=up+lag;var g=glow63[i];g.gameObject.SetActive(gap>.03f&&!gone);
    if(g.gameObject.activeSelf){g.localPosition=at+turn*V.up*(s*(up-lag)*.5f+.03f);g.localRotation=turn;g.localScale=P(s*1.80f*sx,s*(gap*.5f+.04f),s*1.80f*sx);}
@@ -129,6 +129,7 @@ public partial class PeelStudio {
    float u=Smooth((Side63-at63[0]-.05f)/.55f),bob=.03f*Sin(Side63*2.4f);V from=Seat63(0)+V.up*.1f,to=P(0,.23f+bob,-.95f);
    cat.position=V.Lerp(from,to,u);cat.localScale=V.one*(Lerp(.35f,1.22f,u)/s*Max(.01f,1-Smooth(Shut63Of(0)*1.4f)));cat.localRotation=Q.Euler(0,18*Sin(Side63*1.6f)+160*(1-u),0);
   }
+  if(show&&gone64[0])cat.gameObject.SetActive(false);
   Eye63();
  }
  void Tray63(float dt){

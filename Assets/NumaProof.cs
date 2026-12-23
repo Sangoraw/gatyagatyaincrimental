@@ -58,13 +58,13 @@ public partial class PeelStudio {
   }
   if(Arg63("-numaA")){
    for(int f2=7;f2>=6;f2--){trial=false;StageTower(f2==7?300:Goal(7)+900,f2);trial=true;d.returns63=5;d.bottom=f2;d.rooftop=false;RoofVisit(false);UpdateGates();BuildPile();SyncDeck();Era();titleClock=news=0;yield return end;for(int i=0;i<5;i++)NumaStep(.05f);
-    Stand(P(-7.49f,1.64f,-4.85f),P(-5,1.5f,3));d.bag.Clear();d.stored=4;d.empty64="3614";Carry(.02f);Shot("A"+f2+"-front");d.stored=0;Carry(.02f);Stand(Rig64Point(P(.4f,1.64f,-2.7f)),Rig64Point(P(0,1.75f,0)));Shot("A"+f2+"-near");Stand(P(-9.5f,1.64f,-2.6f),P(-9.5f,1.2f,3));Shot("A"+f2+"-stairs");Stand(P(-4.7f,1.64f,-2.5f),P(-4.7f,1.5f,3));Shot("A"+f2+"-aisle");}
+    Stand(P(-7.49f,1.64f,-4.85f),P(-5,1.5f,3));d.bag.Clear();d.stored=4;d.empty64="3614";Carry(.02f);Shot("A"+f2+"-front");d.stored=0;Carry(.02f);Stand(Stand64(3.0f),Rig64Point(P(0,1.75f,0)));Shot("A"+f2+"-near");Stand(Rig64Point(P(-.3f,1.64f,-2.25f)),Rig64Point(P(0,6f,0)));Shot("A"+f2+"-up");Stand(Rig64Point(P(-.9f,1.64f,-2.0f)),Rig64Point(P(0,-2f,0)));Shot("A"+f2+"-down");Stand(P(-9.5f,1.64f,-2.6f),P(-9.5f,1.2f,3));Shot("A"+f2+"-stairs");Stand(P(-4.7f,1.64f,-2.5f),P(-4.7f,1.5f,3));Shot("A"+f2+"-aisle");}
   }
   if(Arg63("-numa9")){
-   d.returns63=5;V from=Rig64Point(P(.55f,1.64f,-3.1f)),mid=Rig64Point(P(0,1.75f,0));
+   d.returns63=5;V from=Stand64(3.1f),mid=Rig64Point(P(0,1.75f,0));
    Stand(P(-7.49f,1.64f,-4.85f),P(-2,1.2f,6));Shot("a-walk");Stand(P(-.6f,1.64f,-3.2f),RigAt+V.up*1.5f);Shot("a-desk");Stand(P(-4.8f,1.64f,3.6f),RigAt+V.up*1.5f);Shot("a-back");Stand(from,mid);Shot("a-near");
    d.stored=9;d.empty64="301265410";LookFor();SendShells63();for(int i=0;i<380;i++){NumaStep(1f/30);if(i<30?i%5==0:i%19==0)Shot("t"+i.ToString("000"));}
-   V[] eyes={P(.2f,1.1f,-1.6f),P(-.75f,1.2f,-1.5f),P(.6f,2.35f,-1.6f),P(-.6f,2.35f,-1.5f),P(1.1f,1.7f,-1.5f)},looks={P(-.2f,.95f,0),P(-1.0f,.8f,0),P(.4f,2.35f,0),P(-.95f,1.9f,-.1f),P(1.1f,1.35f,-.2f)};d.stored=16;SendShells63();for(int i=0;i<150;i++)NumaStep(1f/30);
+   V[] eyes={P(.3f,1.64f,-2.6f),P(-2.0f,1.5f,-2.0f),P(-.5f,1.64f,-2.2f),P(-1.2f,1.64f,-1.9f),P(2.4f,1.7f,-2.0f)},looks={P(-.2f,.95f,0),P(-1.1f,.8f,-.7f),P(0,5.4f,.2f),P(.1f,-1.5f,0),P(1.1f,1.35f,-1.1f)};d.stored=16;SendShells63();for(int i=0;i<150;i++)NumaStep(1f/30);
    for(int q=0;q<3;q++){for(int k=0;k<5;k++){Stand(Rig64Point(eyes[k]),Rig64Point(looks[k]));hint="";Shot("u"+k+"-"+q);}for(int i=0;i<34;i++)NumaStep(1f/30);}
   }
   if(Arg63("-numa8")){

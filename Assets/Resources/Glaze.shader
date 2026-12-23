@@ -261,6 +261,7 @@ SubShader {
   float lip=1-smoothstep(.004,.011+aa,abs(seam-.024));
   float dark=1-smoothstep(.002,.008+aa,abs(yy+.055));
   float occl=i.col.a*(.50+.49*smoothstep(-.63,.58,n.y));
+  if(_Gloss>1.5){occl=i.col.a*(.92+.07*n.y);key=max(key,.86+.14*l);}   // lit from below by the lamps of the spiral
   c=resin*key*(.72+.28*nv)*occl;
   c+=((.42+fr*.48)*spec+fr*.145)*(.18+.82*occl);
   c*=1-.83*ring-.52*dark;c+=lip*(.035+.16*l);

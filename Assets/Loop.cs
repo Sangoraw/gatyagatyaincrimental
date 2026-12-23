@@ -103,7 +103,7 @@ public partial class PeelStudio {
  bool Blocked(V p){
   if(d.rooftop)return RoofBlock(p);if(tour)return MallBlock(p);
   bool Inside(float x,float z,float w,float depth)=>Abs(p.x-x)<w&&Abs(p.z-z)<depth;
-  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.78f,.40f,1.46f,1.12f)||Inside(RigAt.x,RigAt.z-.06f,1.98f,1.02f):Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
+  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.78f,.40f,1.46f,1.12f)||(P(p.x,0,p.z)-RigAt).sqrMagnitude<4.62f:Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
   if(Inside(.67f,.61f,1.82f,.91f)||d.annex&&Inside(.67f,.61f+Far,1.82f,.91f))return true;
   return InStock(p);
  }
@@ -125,7 +125,7 @@ public partial class PeelStudio {
   Test(2,pc+V.forward*Booth,P(.34f,.39f,.28f),"残数を見る");
   Test(3,inlet+V.forward*Booth+P(0,.02f,.24f),P(1,.99f,.71f),"殻の保管カゴ");
   Test(7,trial?HutAt+P(0,1.45f,-.05f):bingoPos+P(.02f,1.38f,-.68f),trial?P(2.6f,2.9f,1.15f):P(1.97f,2.76f,2.31f),trial?"屋上の中継を大きく見る":Loose>0?"回収機　F  殻を全投入":"回収機・ビンゴ");
-  if(trial&&!d.rooftop&&Loose>0)Test(11,RigAt+P(.02f,1.55f,-.05f),P(3.4f,3.1f,1.35f),"空カプセル "+Loose+" 個を入れる");
+  if(trial&&!d.rooftop&&Loose>0)Test(11,RigAt+P(.1f,1.5f,-.2f),P(3.7f,3.0f,3.7f),"空カプセル "+Loose+" 個を入れる");
   Test(4,wheel,P(1.9f,3.55f,1.72f),trial?"思い出の棚を見る":"アビリティガチャ");
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
   if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),Lit63&&d.floor==6?"6階は工事中　試作の結果を見る":CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
@@ -137,6 +137,7 @@ public partial class PeelStudio {
     best=distance;target=0;hint="";
    }
   }
+  if(trial&&!d.rooftop&&Loose==0&&new Bounds(RigAt+V.up*2,P(2.6f,4,2.6f)).IntersectRay(r,out float well)&&well<best){best=well;target=0;hint="";}   // just watching the capsules go round
   int idx=Aim(r);
   if(idx>=0&&(target<8||target==11)&&V.Distance(Visible(exposed[idx]),eye)<best+Radius){
    pickId=idx;var orb=exposed[idx];target=6;
@@ -176,7 +177,7 @@ public partial class PeelStudio {
   SetBatch();View();DeskPose();
  }
  void Leave(){
-  Stow();AtDesk=false;dragging=holding=flight=false;if(trial)Clear63();ResetRound();Save();View();
+  if(trial&&d.motion63>0&&prize>=0&&d.pending>0)Tones64();Stow();AtDesk=false;dragging=holding=flight=false;if(trial)Clear63();ResetRound();Save();View();
  }
  bool Shell=>AtDesk&&prize>=0&&age>Again;
  void DeskPose(){

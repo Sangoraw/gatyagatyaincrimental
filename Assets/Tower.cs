@@ -97,14 +97,15 @@ public partial class PeelStudio {
     Box(p,floor,x,-.015f,z,w,.03f,l);
     Box(p,Paint("E9E4D7",0,22),x,-.146f,z,w,.23f,l);
    }
-   Slab(0,-2.1f,36,11.8f);Slab(0,24.1f,36,11.8f);
+   if(trial&&f>Floors64)Holed64(p,floor,Paint("E9E4D7",0,22),0,-2.1f,36,11.8f,-.261f,0);else Slab(0,-2.1f,36,11.8f);
+   Slab(0,24.1f,36,11.8f);if(trial)Well64(p,f);
    Slab(12.6f,11,10.8f,14.4f);
    Slab(-14.4f,11,7.2f,14.4f);Slab(-7.7f,11,1,14.4f);
    Slab(Lift,15.1f,2.6f,6.2f);
    if(f==0){Slab(0,11,14.4f,14.4f);Slab(Lift,7.9f,2.6f,8.2f);}
    float ceiling=f==7?5.36f:3.68f;
    if(f==7){
-    Box(p,Paint("E9E4D7",0,22),0,5.6f,11,36,.31f,38);
+    if(trial){Holed64(p,null,Paint("E9E4D7",0,22),0,11,36,38,5.445f,5.785f);Spiral64(still);}else Box(p,Paint("E9E4D7",0,22),0,5.6f,11,36,.31f,38);
     Box(p,Paint("DDF6FF",0,3),0,5.41f,11,14.6f,.07f,14.6f);
     for(int i=-4;i<=4;i++){
      Box(p,ivory,i*1.8f,5.32f,11,.092f,.16f,14.6f);
