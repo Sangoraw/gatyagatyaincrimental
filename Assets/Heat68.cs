@@ -9,11 +9,15 @@ using V=UnityEngine.Vector3;
 public partial class PeelStudio {
  int Fuku68=>Core63(1)>0?5:3;                                   // so many balls may try the third bowl while the good time lasts
  bool Fever68=>d.fuku68>0;
- float Pass68(int k)=>Fever68?.35f:d.floor==7?.25f:d.floor==6?.20f:d.floor==5?.17f:.155f;   // more balls on the way down, so fewer of a hundred get through
- int Dry68=>d.floor==7?26:d.floor==6?44:d.floor==5?64:80;
+ float Pass68(int k)=>Fever68?.35f:Depth68==7?.25f:Depth68==6?.20f:Depth68==5?.17f:.155f;   // more balls on the way down, so fewer of a hundred get through
+ int Dry68=>Depth68==7?26:Depth68==6?44:Depth68==5?64:80;
  // somebody who takes it slowly sends fewer balls: from six and a half minutes after the last jackpot the old machine tips by itself, too
  float Wait68=>Max(0,d.play63-d.lastWin68);
- int Full68=>RoundToInt((d.jackpots63==0?75:d.floor==7?300:d.floor==6?1000:d.floor==5?1350:1550)*Lerp(1,.22f,(Wait68-390)/330));
+ // what the machine asks for and pays goes with how far down the lights have come, not with where one stands; how much it holds is
+ // settled when it was last emptied, so that a tilt once earned is not lost on the stairs
+ int Depth68=>Clamp(d.bottom,Last63,7);
+ int CapAt68=>Depth68==7?300:Depth68==6?1000:Depth68==5?1350:1550;
+ int Full68=>RoundToInt((d.jackpots63==0?75:d.cap68>0?d.cap68:CapAt68)*Lerp(1,.22f,(Wait68-390)/330));
  float tiltSaid68=-1;
  int SwampSeen68(int balls)=>RoundToInt(balls*Min(1f,(float)SwampMax/SwampFull63));
  static readonly string[] heatInk68={"15524C","B3160E","C98A12"};

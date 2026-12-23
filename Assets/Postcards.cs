@@ -31,7 +31,7 @@ public partial class PeelStudio {
   RenderTexture.active=target;
  }
  int NearbyLetter(){
-  if(AtDesk||menu!=Page.None||album||paused||riding||opening!=0)return -1;
+  if(AtDesk||menu!=Page.None||album||paused||riding||opening!=0||recall68>=0)return -1;
   if(d.rooftop)return (tour?previewDay:d.finish)?1:0;
   if(trial&&!tour){V gap=NoteAt68-eye;gap.y=0;return Restored&&d.floor>=Last63&&gap.magnitude<2.7f&&V.Dot(gap.normalized,Quaternion.Euler(0,yaw,0)*V.forward)>.72f?d.floor==7?8:d.floor==6?5:d.floor==5?9:d.floor==4?10:d.floor==3?11:d.floor==2?4:d.floor==1?12:3:-1;}
   if(d.floor==0&&Abs(eye.x+12)<5.8f&&eye.z>20)return 3;

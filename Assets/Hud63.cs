@@ -33,7 +33,7 @@ public partial class PeelStudio {
  }
  string Keys63(){
   bool learned=d.play63>240;if(learned&&hint==""&&d.bag.Count==0&&Loose==0)return "Esc 設定と操作";
-  return "WASD 歩く　　Shift 走る　　U 強化　　B 思い出の棚　　Tab カゴ　　Esc 設定";
+  int home=Waiting68;return "WASD 歩く　　Shift 走る　　U 強化　　B "+(home>0?"返せる品 "+home:"思い出の棚")+"　　Tab カゴ　　Esc 設定";
  }
  static readonly int[] wide63={1280,1600,1920,2560,3840},high63={720,900,1080,1440,2160},rate63={60,120,144,0};
  Finish63 finishRoom,finishDesk;Material finishMat;

@@ -21,7 +21,7 @@ public partial class PeelStudio {
  void Ready63(){
   thud63=false;for(int i=0;i<11;i++){landed63[i]=false;pour63[i]=0;}
   if(d.motion63<2&&!rush67)return;
-  state=Step.Reveal;angle=anchor;amount=1;age=0;pulls=0;tooth=-1;
+  state=Step.Reveal;angle=anchor;amount=1;age=0;pulls=0;tooth=-1;if(trial)ToughStart68();
  }
  void Input63(float dt){
   if(rush67){bool on=Input.GetMouseButton(0)||Input.GetKey(KeyCode.Space);V m=Input.mousePosition;if(Input.GetMouseButtonDown(0))rushMouse67=m;float way=Input.GetMouseButton(0)?(m-rushMouse67).magnitude/Screen.height:0;rushMouse67=m;RushHand67(dt,on,Min(way,.2f));return;}

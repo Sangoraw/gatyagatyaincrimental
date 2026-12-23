@@ -68,6 +68,15 @@ public partial class PeelStudio {
    for(int q=0;q<3;q++){for(int k=0;k<5;k++){Stand(Rig64Point(eyes[k]),Rig64Point(looks[k]));hint="";Shot("u"+k+"-"+q);}for(int i=0;i<34;i++)NumaStep(1f/30);}
   }
   if(Arg63("-numaB")){
+   {var keep=d;                                                            // what the review of the night found
+    trial=false;StageTower(Count,0);trial=true;d.visited=0;d.medals=0;SyncDeck();UpdateGates();d.done--;d.bag.Add(2);menu=Page.None;opening=0;Check(SoundSave(d)&&!ReadyGate&&!Gate63()&&NoGate68.StartsWith("カゴ"),"the ground floor waits for the basket: "+NoGate68);
+    d.done++;d.bag.Clear();d.pending=3;d.stored=0;Check(!ReadyGate==Loose>0,"and for the empties "+Loose);d.pending=0;Check(ReadyGate&&Gate63()&&d.bottom==-1&&SoundSave(d),"then its lights come back");opening=0;Check(NoGate68.StartsWith("正面"),"L points to the front door");
+    d=keep;d.jackpots63=2;d.cap68=300;d.floor=5;d.bottom=5;int a=Full68;d.floor=7;Check(Full68==a&&Base63==base63[5],"the machine does not care where one stands");d.cap68=0;Check(Full68==CapAt68||Wait68>390,"an older save takes the floor's own size");
+    for(int i=0;i<ItemKinds63;i++){d.item63[i]=i%3;d.home68[i]=0;}int can=Waiting68;Check(can>0&&!CanHome68(0)&&!CanHome68(6),"things of the story stay");
+    float was=Mult63;d.opens63=100;SendAll68();Check(Waiting68==0&&Posted68==can&&Valid63(d)&&d.mailAt68==100+MailAfter68,"all sent home: "+can);
+    menu=Page.None;opening=0;Mail68Tick(3);Check(mail68<0,"no answer before its time");int answers=0;for(int i=0;i<6000&&Posted68>0;i++){d.opens63++;for(int k=0;k<4;k++)Mail68Tick(1);if(mail68>=0&&mailAge68<1.1f){}answers=Replied68;}
+    Check(answers==can&&Mult63>was,"every one answered: "+answers);Check(Valid63(JsonUtility.FromJson<Ledger>(JsonUtility.ToJson(d))),"kept in the save");
+    for(int i=0;i<ItemKinds63;i++)Check(i%6==0==(reply68[i]=="")&&reply68[i].Length<28,"reply "+i);mail68=-1;for(int i=0;i<ItemKinds63;i++){d.item63[i]=0;d.home68[i]=0;}RefreshShelf63();d.opens63=9;d.jackpots63=0;d.floor=d.bottom=7;}
    d.returns63=5;d.sent64=126;void Step1(int n,float q=1f/60){for(int i=0;i<n;i++)NumaStep(q);}
    // the way has no jumps: no step longer than 6 m/s
    {float far=0,at=0;V last=Start66(0);for(float t=0;t<Pre66+from64[1];t+=1f/600){V p=t<Pre66?Start66(t):Path64(t-Pre66);float m=(p-last).magnitude*600;if(m>far){far=m;at=t;}last=p;}Check(far<6.5f,"the way is smooth: "+far.ToString("0.0")+" m/s at "+at.ToString("0.00")+" of "+Pre66.ToString("0.00"));Check(SwirlT>1.5f&&SwirlT<3,"time in the funnel "+SwirlT.ToString("0.00"));}
@@ -186,7 +195,12 @@ public partial class PeelStudio {
     Show(Page.Up);yield return Real(z+"2-up");Show(Page.Options);yield return Real(z+"3-options");Show(Page.Book);yield return Real(z+"4-book");Show(Page.Diary);yield return Real(z+"5-diary");Show(Page.None);
     EnterDesk();for(int i=0;i<40;i++){NumaStep(1f/30);Desk63(1f/30,false);}yield return Real(z+"6-desk");Leave();d.bag.Clear();
     d.queue63=12;Show(Page.Bingo);for(int i=0;i<150;i++)NumaStep(1f/30);yield return Real(z+"7-roof");Show(Page.None);
-    letter=9;yield return Real(z+"8-letter");letter=-1;Show(Page.Gate);yield return Real(z+"9-gate");Show(Page.None);}
+    letter=9;yield return Real(z+"8-letter");letter=-1;Show(Page.Gate);yield return Real(z+"9-gate");Show(Page.None);
+    int cc=d.coins;d.coins=1540000000;d.up63[0]=57;d.up63[1]=20;d.up63[2]=50;d.up63[5]=31;d.up63[8]=9;Show(Page.Up);yield return Real(z+"a-rich");Show(Page.None);d.coins=cc;d.up63[0]=d.up63[1]=d.up63[2]=d.up63[5]=d.up63[8]=2;
+    letter=FinalTicket;yield return Real(z+"b-ticket");letter=-1;menu=Page.Clear;openingDay=0;yield return Real(z+"c-clear");menu=Page.None;
+    foreach(int gift in new[]{24,41}){d.floor=d.bottom=d.visited=gift==24?3:1;SyncDeck();d.item63[gift]=0;d.bag.Clear();for(int i=0;i<4;i++)d.bag.Add(i);d.opens63=31;EnterDesk();OpenReward();memory63=gift;d.item63[gift]=1;prize=1;new63=true;selected63=gift;for(int i=0;i<100;i++){NumaStep(1f/60);Desk63(1f/60,false);}yield return Real(z+"d-item"+gift);Leave();d.pending=0;}d.floor=d.bottom=d.visited=5;SyncDeck();
+    Show(Page.Book);selected63=3;Gallery();yield return Real(z+"e-canhome");SendAll68();yield return Real(z+"f-sent");Show(Page.None);d.opens63+=40;mailRest68=9;Mail68Tick(1f/30);for(int i=0;i<24;i++)Mail68Tick(1f/30);Stand(wheel+P(1.6f,.4f,3.1f),wheel+P(0,.1f,0));yield return Real(z+"g-mail");
+    mail68=-1;for(int i=0;i<ItemKinds63;i++){if(i%6>0&&i%7!=3)d.home68[i]=2;d.item63[i]=2;}RefreshShelf63();Stand(wheel+P(0,.32f,2.55f),wheel);yield return Real(z+"h-board");Stand(wheel+P(0,.32f,-2.65f),wheel);yield return Real(z+"i-shelf");Show(Page.Book);selected63=26;Gallery();yield return Real(z+"j-answered");Show(Page.None);for(int i=0;i<ItemKinds63;i++){d.item63[i]=i%4;d.home68[i]=0;}RefreshShelf63();}
    Debug.Log("NUMA COMPLETE "+Screen.width+"x"+Screen.height);Application.Quit(0);yield break;
   }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace

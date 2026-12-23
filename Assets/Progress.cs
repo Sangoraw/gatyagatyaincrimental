@@ -40,7 +40,7 @@ public partial class PeelStudio {
   public bool music=true,sound=true,auto=true,finish,annex;
   public float volume=.14f,sense=1,lineElapsed;
   public int seed=81917;
-  public int rush67,rushes67,rushBest67,rule67;public int[] up63=new int[Ups63],item63=new int[ItemKinds63];public int helper68,helperMet68,fuku68,chain68;public long board63,earned63;public int opens63,buys63,returns63;public float play63,lastWin68;public bool calm63,plain63,ended63;public int salt63,gold63;public int motion63=1;public int queue63,pot63,dryReach63,reaches63,jackpots63;public float potCoin63,sfx63=1;public int fps63=60;public bool bigText63;
+  public int rush67,rushes67,rushBest67,rule67;public int[] up63=new int[Ups63],item63=new int[ItemKinds63],home68=new int[ItemKinds63];public int cap68,mailAt68,helper68,helperMet68,fuku68,chain68;public long board63,earned63;public int opens63,buys63,returns63;public float play63,lastWin68;public bool calm63,plain63,ended63;public int salt63,gold63;public int motion63=1;public int queue63,pot63,dryReach63,reaches63,jackpots63;public float potCoin63,sfx63=1;public int fps63=60;public bool bigText63;
  }
  Ledger d;
  bool dirty,saveError,readOnly;
@@ -113,7 +113,7 @@ public partial class PeelStudio {
   if(a.memories<0||a.memories>255||a.visited<0||a.visited>7)return false;
   if(sum!=Count)return false;
   if(a.towerVersion){
-   if(a.locks&&(a.bottom<Lowest(a.done+a.bag.Count)&&!(trial&&a.bottom==-1&&a.done==Count)||a.bottom>a.floor))return false;
+   if(a.locks&&(a.bottom<Lowest(a.done+a.bag.Count)&&!(trial&&a.bottom==-1&&a.done+a.bag.Count==Count)||a.bottom>a.floor))return false;
    if(a.floor<Lowest(a.done+a.bag.Count)||a.floor>7)return false;
    int[] expected=a.natural58?a.heights:new int[Cells];
    if(!a.natural58)for(int i=0;i<Count-a.done-a.bag.Count;i++)expected[Slots[i]]++;

@@ -24,7 +24,7 @@ public partial class PeelStudio {
  float jackpot63=-1;int jackpotPay63,jackpotShown63;
  struct Fly63{public Transform t;public V p,v,s;public float life;}
  readonly Fly63[] spill63=new Fly63[260];
- int SwampFull63=>old67?d.floor==7?75:130:Full68;
+ int SwampFull63=>old67?Depth68==7?75:130:Full68;
  float Tilt63=>Clamp01((float)d.pot63/SwampFull63);
  float Chance63=>d.pot63>=SwampFull63?1:Max(Fever68?.20f:0,Tilt63<Lean63Start?0:.03f+.17f*Pow(Tilt63,2));
  const float Lean63Start=.35f;    // a machine that still stands straight never pays, and says so
@@ -248,7 +248,7 @@ public partial class PeelStudio {
  }
  // ---- everything pours out
  void StartJackpot63(){
-  FeverStart68();jackpot63=0;jackpotPay63=Max(1,RoundToInt(Min(1.5e9f,d.potCoin63+(d.chain68>1?70+20*Min(10,d.chain68):6)*Shell63Worth*Pot63)));jackpotShown63=0;Earn68(jackpotPay63,true);d.potCoin63=0;full63=d.pot63>=.9f*SwampFull63;jackpotBalls63=Max(30,SwampSeen68(d.pot63));d.pot63=0;d.jackpots63++;d.dryReach63=0;swampOnWay=0;
+  FeverStart68();jackpot63=0;jackpotPay63=Max(1,RoundToInt(Min(1.5e9f,d.potCoin63+(d.chain68>1?70+20*Min(10,d.chain68):6)*Shell63Worth*Pot63)));jackpotShown63=0;Earn68(jackpotPay63,true);d.potCoin63=0;full63=d.pot63>=.9f*SwampFull63;jackpotBalls63=Max(30,SwampSeen68(d.pot63));d.pot63=0;d.jackpots63++;d.cap68=CapAt68;d.dryReach63=0;swampOnWay=0;
   reach63=-1;star63=null;dirty=true;Save();Voice63("jackpot",1);rained63=0;
  }
  bool full63;int jackpotBalls63;float rained63,poured63;

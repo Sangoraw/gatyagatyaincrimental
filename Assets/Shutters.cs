@@ -10,7 +10,7 @@ public partial class PeelStudio {
  int KeyNeed=>8-d.floor;
  int GateFee=>120*KeyNeed;
  int ExtraNeed=>Max(0,Goal(d.floor)+120-Count+Piled);
- bool ReadyGate=>!tour&&(d.floor>0||Last63==0&&trial&&d.bottom==0)&&!CanDown&&Needed==0&&opening==0;
+ bool ReadyGate=>!tour&&(d.floor>0||Last63==0&&trial&&d.bottom==0&&d.bag.Count==0&&Loose==0)&&!CanDown&&Needed==0&&opening==0;
  bool Unlatched(int f)=>f>(tour?preview:d.bottom);
  void MakeShutter(int f){
   var paint=Paint("2B665F",.43f);
@@ -52,7 +52,7 @@ public partial class PeelStudio {
    d.memories|=1<<f;notice=pageIndex=f;news=4.4f;dirty=true;
    Tell((f+1)+"階"+(f==7?"と屋上":"")+"に明かりが戻った");Save();
   }
-  Era();if(trial&&!tour&&(!proof||film63))StartRecall68(f);
+  Era();if(trial&&!tour&&(!proof||film63)){if(AtDesk)later68=f;else StartRecall68(f);}
  }
  bool UnlockGate(bool pay){
   if(!ReadyGate||d.bottom!=d.floor)return false;
