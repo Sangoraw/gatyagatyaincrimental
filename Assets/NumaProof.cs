@@ -239,6 +239,18 @@ public partial class PeelStudio {
     Check(GiantGot68(5)&&Abs(d.coins-start-worth)<=2,"the whole once: "+(d.coins-start)+" of "+worth);StartRecall68(5);Giant68Tick(1f/60);Check(!giantStand68.gameObject.activeSelf&&!giantShow68[5].gameObject.activeSelf,"not in the picture of the memory");StopRecall68();Giant68Tick(1f/60);Check(giantStand68.gameObject.activeSelf,"back after it");}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaMs: what a frame costs on every floor, closed and open, at the giant's burst and in a full time service (a window of any size)
+  if(Arg63("-numaMs")){
+   Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;realGui68=true;roomCam.enabled=true;string line="";
+   IEnumerator Time68(string n,int frames,System.Action<int> each){float sum=0,worst=0;int c=0;for(int i=0;i<frames;i++){each(i);yield return null;float ms=Time.unscaledDeltaTime*1000;if(i>4){sum+=ms;worst=Max(worst,ms);c++;}}line=n+"  "+(sum/c).ToString("0.0")+" ms, worst "+worst.ToString("0.0");Debug.Log("MS "+line);}
+   for(int f=7;f>=0;f-=f==7?1:3){trial=true;int first=f==7?Skip63:Goal(f+1);
+    foreach(bool lit in new[]{false,true}){trial=true;int taken=lit?Goal(f):first+(Goal(f)-first)*52/100;trial=false;StageTower(taken,f);trial=true;d.floor=d.visited=f;d.bottom=lit?f-1:f;d.rooftop=false;d.up63[0]=(7-f)*7;d.up63[1]=25;d.up63[4]=8;d.up63[6]=14;for(int i=0;i<ItemKinds63;i++)d.item63[i]=7-i/6>f?2:0;d.big68=255&~((1<<f)-1)&~(lit?0:1<<f);d.helperMet68=1;d.opens63=300;d.returns63=9;wake63=9;d.rushes67=9;RoofVisit(false);SyncDeck();BuildPile();RefreshShelf63();UpdateGates();Era();titleClock=toastTime=news=0;orderDone68=lostAge68=rushOver67=99;string at=(f+1)+(lit?"F open  ":"F closed");
+     Stand(P(8,1.64f,-7),P(-3,1.4f,8));yield return Time68(at+" wide",90,i=>NumaStep(1f/60));
+     if(lit)continue;
+     d.queue63=20;Stand(GiantAt+P(-2.6f,1.64f,-1.9f),GiantAt+V.up*1.2f);giantFloor68=-1;for(int i=0;i<900&&!(giantIn68&&giantAge68>3);i++)NumaStep(1f/60);Check(giantIn68,"giant "+at+" due "+GiantDue68(d.floor)+" "+Progress68(f)+" desk "+AtDesk+" menu "+menu+" open "+opening+" ride "+riding+" recall "+recall68+" letter "+letter+" watch "+watch66+" rush "+rushOver67+" title "+titleClock+" lost "+lostAge68+" jack "+jackpot63+" order "+Order68+orderSay68+" "+orderDone68);for(int k=0;k<6;k++){giantHit68=9;PullGiant68();}yield return Time68(at+" giant",200,i=>{if(i==3){giantHit68=9;PullGiant68();}NumaStep(1f/60);});
+     d.rush67=RushNeed67;for(int i=0;i<30;i++)d.bag.Add(i%6);Stand(P(-1.2f,1.64f,-2.2f),desk);EnterDesk();yield return Time68(at+" time service",420,i=>{NumaStep(1f/60);if(rush67)RushHand67(1f/60,true,.05f);Desk63(1f/60,true);if(rush67&&prize>=0)RushLids67(1f/60,true);if(pileDirty)BuildPile();});Leave();d.bag.Clear();}}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaLap: the summer once more
   if(Arg63("-numaLap")){
    trial=false;StageTower(Count,0);trial=true;d.done=Count;d.pending=d.stored=d.sent=0;d.floor=0;d.bottom=-1;d.finish=d.ended63=true;d.memories=255;d.lost68=(1<<24)-1;d.big68=255;d.coins=1900000000;d.play63=5000;d.opens63=4000;d.helperMet68=1;for(int i=0;i<ItemKinds63;i++){d.item63[i]=1+i%4;d.home68[i]=i%6>0&&i%3==0?2:0;}for(int i=0;i<Ups63;i++)d.up63[i]=Min(20,upMax63[i]);RoofVisit(false);SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;Show(Page.Gate);yield return end;yield return end;Shot("lap-result");
