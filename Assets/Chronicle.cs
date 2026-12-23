@@ -173,6 +173,7 @@ public partial class PeelStudio {
   if(!filmingUI&&GUI.Button(close,GUIContent.none)){if(tour){album=false;TourPause(false);}else Show(Page.None);return;}
   Pad(close.x,close.y,78,39,"6D483B",1,5);Txt("閉じる",close.x,close.y,78,39,15);
   Pad(x+351,y+78,630,326,"FFFBEC",1,1);
+  if(trial&&unlocked&&f>=Last63&&d.bottom<f){bool here=d.floor==f&&!d.rooftop&&!riding&&opening==0;if(Btn(here?"もう一度 思い出す":(f+1)+"階で見られます",x+720,y+21,184,39,here)){Show(Page.None);StartRecall68(f);return;}}
   if(unlocked){
    PrintAt(prints[f],new Rect(x+360,y+87,612,307));
    for(int j=0;j<4;j++)Txt(notes[f][j],x+361,y+418+j*36,642,35,20,"432C25",true);

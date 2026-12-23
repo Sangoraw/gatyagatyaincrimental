@@ -133,6 +133,12 @@ public partial class PeelStudio {
    }
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaK: the letter of each floor, and the album
+  if(Arg63("-numaK")){
+   RoofVisit(false);d.memories=255;for(int f=7;f>=Last63;f--){d.floor=f;d.visited=f;d.bottom=Last63-1;SyncDeck();BuildPile();UpdateGates();eye=NoteAt68+P(2.2f,1.64f,-1.0f);Face(NoteAt68+V.up*1.25f);for(int i=0;i<4;i++)NumaStep(1f/30);titleClock=toastTime=news=0;WalkCamera();ReflectFloor();yield return null;yield return end;Shot("k"+(f+1)+"-stand");
+    int id=NearbyLetter();Check(id>=0&&messages[id].Length==8,"a letter on the "+(f+1)+"th floor: "+id);TurnLetter(id);yield return end;Shot("k"+(f+1)+"-letter");NextLetter();Check(letter<0,"it is put away");eye=P(-5.4f,1.64f,-2.6f);Face(P(Lift,1.3f,2));for(int i=0;i<4;i++)NumaStep(1f/30);titleClock=toastTime=news=0;WalkCamera();ReflectFloor();yield return null;yield return end;Shot("k"+(f+1)+"-way");Check(!Blocked(P(Lift,1.64f,-1.5f))&&!Blocked(P(-11.3f,1.64f,-1.5f)),"the way to the stairs stays open");}
+   Show(Page.Diary);yield return end;Shot("k-album");Show(Page.None);Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};
