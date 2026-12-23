@@ -201,7 +201,10 @@ public partial class PeelStudio {
     letter=FinalTicket;yield return Real(z+"b-ticket");letter=-1;menu=Page.Clear;openingDay=0;yield return Real(z+"c-clear");menu=Page.None;
     foreach(int gift in new[]{24,41}){d.floor=d.bottom=d.visited=gift==24?3:1;SyncDeck();d.item63[gift]=0;d.bag.Clear();for(int i=0;i<4;i++)d.bag.Add(i);d.opens63=31;EnterDesk();OpenReward();memory63=gift;d.item63[gift]=1;prize=1;new63=true;selected63=gift;for(int i=0;i<100;i++){NumaStep(1f/60);Desk63(1f/60,false);}yield return Real(z+"d-item"+gift);Leave();d.pending=0;}d.floor=d.bottom=d.visited=5;SyncDeck();
     Show(Page.Book);selected63=3;Gallery();yield return Real(z+"e-canhome");SendAll68();yield return Real(z+"f-sent");Show(Page.None);d.opens63+=40;mailRest68=9;Mail68Tick(1f/30);for(int i=0;i<24;i++)Mail68Tick(1f/30);Stand(wheel+P(1.6f,.4f,3.1f),wheel+P(0,.1f,0));yield return Real(z+"g-mail");
-    mail68=-1;for(int i=0;i<ItemKinds63;i++){if(i%6>0&&i%7!=3)d.home68[i]=2;d.item63[i]=2;}RefreshShelf63();Stand(wheel+P(0,.32f,2.55f),wheel);yield return Real(z+"h-board");Stand(wheel+P(0,.32f,-2.65f),wheel);yield return Real(z+"i-shelf");Show(Page.Book);selected63=26;Gallery();yield return Real(z+"j-answered");Show(Page.None);for(int i=0;i<ItemKinds63;i++){d.item63[i]=i%4;d.home68[i]=0;}RefreshShelf63();}
+    mail68=-1;for(int i=0;i<ItemKinds63;i++){if(i%6>0&&i%7!=3)d.home68[i]=2;d.item63[i]=2;}RefreshShelf63();Stand(wheel+P(0,.32f,2.55f),wheel);yield return Real(z+"h-board");Stand(wheel+P(0,.32f,-2.65f),wheel);yield return Real(z+"i-shelf");Show(Page.Book);selected63=26;Gallery();yield return Real(z+"j-answered");Show(Page.None);for(int i=0;i<ItemKinds63;i++){d.item63[i]=i%4;d.home68[i]=0;}RefreshShelf63();
+    d.finish=d.ended63=true;Show(Page.Gate);yield return Real(z+"k-again");Show(Page.None);d.finish=d.ended63=false;
+    d.orderTone68=1;d.orderNeed68=12;d.orderHave68=5;orderText68=orderLine68[5][0].Replace("{c}",colorNames[1]);orderSay68=1.5f;orderDone68=99;mail68=4;mailAge68=2;mailPay68=123456;d.lost68=1<<15;giantFloor68=5;giantIn68=true;giantAge68=3.5f;giantPull68=3;giantHit68=1;giantGain68=.4f;giantLast68=54321;giantSay68=99;giant68.localPosition=GiantAt+V.up*GiantR;giant68.gameObject.SetActive(true);
+    Stand(GiantAt+P(-1.9f,1.64f,-1.7f),GiantAt+V.up*.95f);LookFor();yield return Real(z+"l-tickets");giantIn68=false;giantPull68=0;giantGain68=9;mail68=-1;orderSay68=99;d.orderNeed68=d.orderHave68=0;d.lost68=0;giant68.gameObject.SetActive(false);giantAge68=-1;}
    Debug.Log("NUMA COMPLETE "+Screen.width+"x"+Screen.height);Application.Quit(0);yield break;
   }
   // -numaDesk: the counter tray on every floor
@@ -229,7 +232,11 @@ public partial class PeelStudio {
     long had=d.coins;int clicks=0,other=0,want=d.orderNeed68,piled=Piled;orderSay68=9;
     while(Order68&&clicks++<60){int id=-1;for(int i=0;i<exposed.Count;i++)if(exposed[i].tone==d.orderTone68){id=i;break;}if(id<0){id=0;other++;}if(d.bag.Count>=BagMax){d.done+=d.bag.Count;d.bag.Clear();}Pick(id);BuildPile();if(clicks==1){yield return end;Shot("o"+(f+1)+"-some");}}
     Check(!Order68&&d.orders68==1&&d.coins>had&&d.coins-had==orderPay68&&Valid63(d)&&SoundSave(d),"filled on "+(f+1)+" in "+clicks+" picks, "+(piled-Piled)+" taken for "+want);orderDone68=1;toastTime=0;yield return end;Shot("o"+(f+1)+"-thanks");
-    Order68Tick(.1f);Check(!Order68,"not at once again");d.orderNeed68=5;d.orderHave68=1;d.bottom=f-1;Order68Tick(.1f);Check(!Order68,"the light ends it");}
+    Order68Tick(.1f);Check(!Order68,"not at once again");d.orderNeed68=5;d.orderHave68=1;d.bottom=f-1;Order68Tick(.1f);Check(Order68&&d.orderHave68==1,"a lit floor leaves it alone");OrderEnd68();Check(!Order68&&Valid63(d),"the light ends it");}
+   // six pulls, away and back: the rest is still there, and nothing is paid twice
+   {trial=false;StageTower(Goal(6)+900,5);trial=true;d.floor=d.visited=d.bottom=5;RoofVisit(false);SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;orderDone68=99;Stand(GiantAt+P(-3.6f,1.64f,-1.9f),GiantAt);giantFloor68=-1;d.big68=192;d.pulls68=0;long start=d.coins;int worth=GiantWorth68;
+    for(int go=0;go<4;go++){titleClock=0;for(int i=0;i<200;i++)Giant68Tick(1f/60);Check(giantIn68,"it rolled out again "+go);for(int i=0;i<2;i++){for(int k=0;k<20;k++)Giant68Tick(1f/60);PullGiant68();}Check(Valid63(d)&&SoundSave(d)&&d.coins-start<=worth+2,"paid so far "+(d.coins-start)+" of "+worth);if(go<3){d.floor=6;Giant68Tick(1f/60);Check(!giantIn68,"left behind");d.floor=5;}}
+    Check(GiantGot68(5)&&Abs(d.coins-start-worth)<=2,"the whole once: "+(d.coins-start)+" of "+worth);StartRecall68(5);Giant68Tick(1f/60);Check(!giantStand68.gameObject.activeSelf&&!giantShow68[5].gameObject.activeSelf,"not in the picture of the memory");StopRecall68();Giant68Tick(1f/60);Check(giantStand68.gameObject.activeSelf,"back after it");}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
   // -numaLap: the summer once more

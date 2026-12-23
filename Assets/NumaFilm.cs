@@ -10,7 +10,7 @@ public partial class PeelStudio {
   RoofVisit(false);titleClock=news=0;BuildPile();film63=true;muted=false;int f=0;const float dt=1f/60;bool rushNoted=false,tenseNoted=false;
   Hear63Note(theme,0,1);Hear63Note(Clip63("roll"),0,1);
   void Tick(){
-   filmAt63=f/60f;NumaStep(dt);if(AtDesk)Desk63(dt,false);Feedback(dt);if(menu==Page.None)SlideDoor(dt);
+   filmAt63=f/60f;NumaStep(dt);if(Arg63("-numaFO"))AnimatePick(dt);if(AtDesk)Desk63(dt,false);Feedback(dt);if(menu==Page.None)SlideDoor(dt);
    if(Pip63)pipOpen63=Min(1,pipOpen63+dt*5);
    float want=0,pitch=1;if(star63!=null&&star63.on&&star63.phase==3){float u=star63.u;want=(star63.bowl==2?.8f:.45f)*(WatchBig63?1:.6f)*(u>.6f?1-Smooth((u-.6f)/.28f):1);pitch=1.25f-.6f*u;}
    float hush=jackpot63>=0&&jackpot63<6.5f?.12f:star63!=null&&star63.on&&star63.phase==3&&star63.bowl==2?Lerp(1,.06f,Smooth(star63.u*2.2f)):recall68>=0?.10f:rush67?0:1;if(rush67&&!rushNoted){Hear63Note(Clip63("rush"),.34f,1);}rushNoted=rush67;bool tense68=star63!=null&&star63.on&&star63.bowl==2&&star63.phase==3&&star63.u>.30f&&star63.hope;if(tense68&&!tenseNoted){Hear63Note(Clip63("doki"),.8f,1.15f);}tenseNoted=tense68;if(recall68>=0)Recall68Tick(dt);hush63=MoveTowards(hush63,hush,dt*(hush<hush63?1.6f:.35f));
@@ -80,6 +80,12 @@ public partial class PeelStudio {
    if(Arg63("-nl")){int k=LostEach68*fl;V at=lostAt68[k],off=P(-3.4f,1.64f,-4.6f);Stand(at+off,at+P(1.5f,1.2f,3));yield return Go(at+off,at+P(1.5f,1.2f,3),at+P(-.7f,1.64f,-1.9f),at+V.up*.45f,2.4f);LookFor();yield return Hold(.5f);PickLost68(0);yield return Hold(3.4f);}
    if(Arg63("-nh")){Stand(wheel+P(-.6f,.29f,-3.6f),wheel);yield return Hold(.7f);shelfTop68=-1;Show(Page.Book);selected63=26;Gallery();yield return null;yield return end;yield return Hold(1.9f);SendAll68();yield return Hold(1.1f);Show(Page.None);for(int i=0;i<12;i++)d.bag.Add(i%6);EnterDesk();yield return Open(1.2f);d.home68[26]=1;for(int i=0;i<ItemKinds63;i++)if(d.home68[i]==1&&i!=26)d.home68[i]=i%2==0?2:1;int keep=d.home68[1];for(int i=0;i<26;i++)if(d.home68[i]==1)d.home68[i]=2;d.mailAt68=0;mailRest68=9;yield return Open(3.6f);Leave();d.bag.Clear();mail68=-1;PinRefresh68();
     yield return Go(wheel+P(3.0f,.3f,3.0f),wheel+P(0,.1f,0),wheel+P(.5f,.32f,2.7f),wheel+P(0,.05f,0),2.2f);yield return Hold(1.0f);}
+  }
+  if(Arg63("-numaFO")){ // the loudspeakers ask for a colour, and three handfuls answer
+   int first=Goal(7),cut=first+(Goal(6)-first)*3/10;trial=false;StageTower(cut,6);trial=true;d.floor=d.bottom=d.visited=6;d.rooftop=false;d.up63[0]=14;d.up63[1]=9;d.up63[3]=2;d.item63[0]=1;d.opens63=300;d.returns63=9;wake63=9;d.orderAt68=1<<28;SyncDeck();BuildPile();UpdateGates();Era();V a=P(-4.2f,1.64f,1.2f),la=P(-1.4f,1.25f,8);Stand(a,la);for(int i=0;i<3;i++)NumaStep(1f/60);titleClock=toastTime=news=0;yield return Hold(.5f);
+   d.orderAt68=0;yield return Hold(3.4f);
+   V look=la;for(int n=0;n<8&&Order68;n++){int id=-1;float best=1e9f;for(int i=0;i<exposed.Count;i++)if(exposed[i].tone==d.orderTone68){V v=Visible(exposed[i]);float q=(v-eye).sqrMagnitude+2*(v-look).sqrMagnitude;if(v.y>.4f&&v.y<2.4f&&v.z>1.5f&&q<best){best=q;id=i;}}if(id<0)break;V to=Visible(exposed[id]);yield return Go(a,look,a,to,.42f);look=to;Pick(id);BuildPile();yield return Hold(.55f);}
+   yield return Hold(3.0f);
   }
   if(Arg63("-numaFG")){ // the giant capsule rolls out and is opened: -g<floor index>
    int fl=5;for(int i=0;i<8;i++)if(Arg63("-g"+i))fl=i;int first=fl==7?Skip63:Goal(fl+1),cut=first+(Goal(fl)-first)*52/100;trial=false;StageTower(cut,fl);trial=true;d.floor=d.bottom=d.visited=fl;d.rooftop=false;d.up63[0]=(7-fl)*7+4;for(int i=0;i<ItemKinds63;i++)d.item63[i]=7-i/6>fl?1:0;d.helperMet68=1;d.opens63=300;d.returns63=9;wake63=9;SyncDeck();BuildPile();RefreshShelf63();UpdateGates();Era();

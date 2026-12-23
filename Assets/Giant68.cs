@@ -66,15 +66,17 @@ public partial class PeelStudio {
  void Giant68Tick(float dt){
   if(!trial||giant68==null)return;Shower68(dt);giantHit68+=dt;giantGain68+=dt;giantSay68+=dt;giantShake68*=Exp(-dt*7);
   if(giantFloor68!=d.floor){giantFloor68=d.floor;giantIn68=false;giantAge68=-1;giantBurst68=-1;giantPull68=0;for(int f=0;f<8;f++)giantShow68[f].gameObject.SetActive(false);giantDye68.SetColor("_Tint",C(giantTint68[d.floor]));if(giantPlate68)giantPlate68.text=giantName68[d.floor];}
-  bool here=!d.rooftop&&!riding,got=GiantGot68(d.floor);
+  bool here=!d.rooftop&&!riding&&recall68<0,got=GiantGot68(d.floor);
+  if(!here){   // out of sight nothing goes on: the flashback has the hall for itself, and a stair ride ends the show
+   giantStand68.gameObject.SetActive(false);giant68.gameObject.SetActive(false);foreach(var g in giantShow68)g.gameObject.SetActive(false);foreach(var c in shower68)if(c.t.gameObject.activeSelf)c.t.gameObject.SetActive(false);
+   if(giantBurst68>=0){giantBurst68=-1;giantIn68=false;}return;}
   if(here&&!giantIn68&&giantBurst68<0&&GiantDue68(d.floor)){
-   if(AtDesk||menu!=Page.None||opening!=0||riding||recall68>=0||letter>=0||watch66||rushOver67<2.5f)return;
-   V away=eye-GiantAt;away.y=0;if(away.magnitude<1.6f)return;giantIn68=true;giantAge68=0;giantBounce68=0;giantPull68=0;giantSay68=0;giantLid68.localPosition=V.zero;giantLid68.localRotation=giantLow68.localRotation=Q.identity;giantLow68.localScale=giantLid68.localScale=V.one;Voice63("gatan",.8f,.7f);
+   if(AtDesk||menu!=Page.None||opening!=0||riding||recall68>=0||letter>=0||watch66||rushOver67<2.5f||titleClock>0||lostAge68<4.7f||jackpot63>=0||Order68&&orderSay68<5.3f||orderDone68<3.6f)return;
+   V away=eye-GiantAt;away.y=0;if(away.magnitude<1.6f)return;giantIn68=true;giantAge68=0;giantBounce68=0;giantPull68=(d.pulls68>>3*d.floor)&7;if(giantPull68>0){giantPay68=GiantWorth68;giantPaid68=giantPull68*Max(1,giantPay68/40);}giantSay68=0;giantLid68.localPosition=V.zero;giantLid68.localRotation=giantLow68.localRotation=Q.identity;giantLow68.localScale=giantLid68.localScale=V.one;Voice63("gatan",.8f,.7f);
   }
   bool stand=here&&got&&giantBurst68<0;giantStand68.gameObject.SetActive(here&&(giantBurst68<0?got:giantBurst68>2.5f));
   giant68.gameObject.SetActive(here&&(giantIn68||giantBurst68>=0&&giantBurst68<4));
   if(stand){var g=giantShow68[d.floor];if(!g.gameObject.activeSelf){g.gameObject.SetActive(true);g.localScale=V.one*GiantScale68(d.floor);g.localPosition=GiantAt+V.up*GiantY68(d.floor);}g.localRotation=Q.Euler(0,g.localEulerAngles.y+dt*9,0);}
-  if(!here)foreach(var g in giantShow68)g.gameObject.SetActive(false);
   if(giantIn68&&giantBurst68<0){
    float was=giantAge68;giantAge68+=dt;V at=GiantWay68(giantAge68),from=GiantWay68(Max(0,was));giant68.localPosition=at;
    if(giantAge68<2.7f){V m=at-from;m.y=0;if(m.sqrMagnitude>1e-6f)giant68.Rotate(V.Cross(V.up,m.normalized),m.magnitude/GiantR*Rad2Deg,Space.World);foreach(float hit in new[]{.75f,1.35f})if(was<hit&&giantAge68>=hit){Pitch63(tableHit,1,.45f+.1f*giantBounce68);Pitch63(airPop,.6f,.4f);giantShake68=1;giantBounce68++;}}
@@ -87,10 +89,11 @@ public partial class PeelStudio {
   }
   if(giantBurst68>=0)GiantBurst68Tick(dt);
  }
+ int GiantWorth68=>Max(10,(int)Min(1.6e9f,GiantTimes68*Base63*Mult63));   // the pulls are kept in the save: what was paid once is not paid again
  void PullGiant68(){
   if(!giantIn68||giantBurst68>=0||giantAge68<2.6f||giantHit68<.16f)return;
-  int f=d.floor;if(giantPull68==0){giantPay68=Max(10,(int)Min(1.6e9f,GiantTimes68*Base63*Mult63));giantPaid68=0;}
-  giantPull68++;giantHit68=0;giantHold68=0;V seam=giant68.position;
+  int f=d.floor;if(giantPull68==0){giantPay68=GiantWorth68;giantPaid68=0;}
+  giantPull68++;d.pulls68=d.pulls68&~(7<<3*f)|giantPull68<<3*f;giantHit68=0;giantHold68=0;V seam=giant68.position;
   if(giantPull68<GiantPulls68){int bit=Max(1,giantPay68/40);giantPaid68+=bit;Earn68(bit,false);giantLast68=giantPaid68;giantGain68=0;Coins68(seam+V.up*.1f,5+3*giantPull68,3.0f+.25f*giantPull68,2.6f);Voice63("creak",.55f+.05f*giantPull68,.72f+.09f*giantPull68);Pitch63(tableHit,.5f,.6f+.06f*giantPull68);Pitch63(chink[1],.5f,1);giantShake68=.35f+.07f*giantPull68;dirty=true;return;}
   giantBurst68=0;giantPour68=0;d.big68|=1<<f;int rest=giantPay68-giantPaid68;Earn68(rest,false);giantLast68=giantPay68;giantGain68=0;giantShake68=1.2f;dirty=true;Save();target=0;hint="";
   Pitch63(airPop,1,.38f);Pitch63(pop,1,.5f);Pitch63(tableHit,1,.5f);Voice63("coins",.95f,.9f);Voice63("gold",.9f,1);Coins68(seam,46,5.4f,3.2f);
@@ -107,7 +110,7 @@ public partial class PeelStudio {
   if(t>4.1f){giantBurst68=-1;giantIn68=false;}
  }
  void Giant68Hud(){
-  if(d.rooftop||riding||opening!=0||AtDesk||menu!=Page.None)return;
+  if(d.rooftop||riding||opening!=0||recall68>=0||AtDesk||menu!=Page.None)return;
   if(giantSay68<3.4f&&giantIn68&&giantBurst68<0){float a=Smooth(giantSay68/.25f)*Smooth((3.4f-giantSay68)/.3f);Pad(0,H*.17f,W,60,"8E2A1E",.92f*a,0);if(a>.6f)Txt("山の奥から、大玉が転がり出てきた！",0,H*.17f,W,60,28,"FFE9A8");}
   if(giantIn68&&giantBurst68<0&&giantAge68>2.6f){
    int y=LostFound68(d.floor)<LostEach68&&(d.floor>d.bottom||LostAll68>0)?186:148;V g=GiantAt-eye;g.y=0;float a=DeltaAngle(yaw,Atan2(g.x,g.z)*Rad2Deg);PatchAt(ticketRed,new Rect(20,y,262,34));Txt("大玉カプセル　　"+(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+" "+CeilToInt(g.magnitude)+" m",30,y,242,34,16,"FFF0C0");

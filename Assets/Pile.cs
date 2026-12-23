@@ -219,7 +219,7 @@ public partial class PeelStudio {
   int n=Min(Scoop,Min(BagMax-d.bag.Count,Piled));
   Orb pick=exposed[id];
   BeginFall50();
-  V centre=Current58(pick.col,pick.key/Cells);int asked=0;pickTone68=Order68&&pick.tone==d.orderTone68?pick.tone:-1;
+  V centre=Current58(pick.col,pick.key/Cells);int asked=0;pickTone68=Order68&&d.floor<=d.bottom&&pick.tone==d.orderTone68?pick.tone:-1;
   for(int j=0;j<n;j++){
    int col=pick.col,layer=pick.key/Cells;
    if(j>0)Near58(centre,out col,out layer);

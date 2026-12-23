@@ -27,12 +27,12 @@ public partial class PeelStudio {
   if(now){Tell("品の言葉を、ぜんぶ読んだ！");Voice63("fever",.7f,1);dirty=true;}
  }
  void NextLap68(){
-  if(!d.ended63||!d.finish)return;
+  if(!d.finish)return;
   var old=d;Restart63(old);
  }
  void KeepLap68(Ledger old){
   d.lap68=Min(99,old.lap68+1);d.item63=(int[])old.item63.Clone();d.home68=(int[])old.home68.Clone();d.memories=old.memories;d.helperMet68=old.helperMet68;
   d.lapItems68=0;foreach(int v in d.item63)d.lapItems68+=v;d.core68=0;
-  d.play63=old.play63;d.lastWin68=old.play63;d.earned63=old.earned63;d.board63=old.board63;d.gold63=old.gold63;d.buys63=old.buys63;d.returns63=old.returns63;d.opens63=old.opens63;d.mailAt68=old.mailAt68;d.jackpots63=old.jackpots63;d.rushBest67=old.rushBest67;d.skin=old.skin;
+  d.play63=old.play63;d.lastWin68=old.play63;d.earned63=old.earned63;d.board63=old.board63;d.gold63=old.gold63;d.buys63=old.buys63;d.returns63=old.returns63;d.opens63=old.opens63;d.mailAt68=old.mailAt68;d.rushBest67=old.rushBest67;d.skin=old.skin;
  }
 }

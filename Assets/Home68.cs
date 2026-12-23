@@ -46,7 +46,7 @@ public partial class PeelStudio {
  }
  void Mail68Hud(){
   if(mail68<0||menu!=Page.None||opening!=0||recall68>=0||letter>=0||d.rooftop&&!Restored)return;
-  float a=Smooth(mailAge68/.3f)*Smooth((8.5f-mailAge68)/.4f),w=452,h=158,x=W-w-18+40*(1-a),y=Order68?180:132;if(a<=.02f)return;
+  float a=Smooth(mailAge68/.3f)*Smooth((8.5f-mailAge68)/.4f),w=452,h=158,x=W-w-18+40*(1-a),y=Order68&&d.floor<=d.bottom?OrderTop68+58:ShownLoose>0?168:132;if(a<=.02f)return;
   Pad(x+4,y+6,w,h,"2A1410",.4f*a,4);Pad(x,y,w,h,"FBF4DF",a,4);Pad(x,y,w,30,"B3261E",.92f*a,4);
   if(a<.6f)return;
   Txt("町から、はがきが届いた",x+14,y,w-28,30,16,"FFF3C4",true);

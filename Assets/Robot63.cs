@@ -78,7 +78,7 @@ public partial class PeelStudio {
    if(menu==Page.Clear){lastChange=t;if(openingDay<=0){Say("ten o'clock: the shop is open");Key(KeyCode.Escape);wait=.6f;}continue;}
    if(aboard){lastChange=t;continue;}
    if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
-   if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63)+", lines "+LineRead68+" of "+LineAll68+", summer "+(d.lap68+1));if(Arg63("-again")&&d.lap68<1){NextLap68();lastChange=t;wait=1;continue;}break;}
+   if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63)+", lines "+LineRead68+" of "+LineAll68+", summer "+(d.lap68+1));if(Arg63("-again")&&d.lap68<1){NextLap68();lastJack=0;orders0=0;lastChange=t;wait=1;continue;}break;}
    if(menu==Page.Up){int best=-1;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
    if(menu==Page.Book&&Waiting68>0){Say("sends home "+Waiting68);SendAll68();wait=.8f;continue;}
    if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
@@ -116,7 +116,7 @@ public partial class PeelStudio {
    if(look66){look66=false;if(target==12){Key(KeyCode.E);wait=.5f;watched66++;Say("watches the machine");continue;}}
    if(d.coins>=Cheapest63()){Key(KeyCode.U);wait=.6f;continue;}
    // the pile: nearest one that can be reached from here
-   {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f)+(Order68&&exposed[i].tone!=d.orderTone68?5:0);if(q<best){best=q;id=i;}}
+   {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f)+(Order68&&d.floor<=d.bottom&&exposed[i].tone!=d.orderTone68?5:0);if(q<best){best=q;id=i;}}
     if(id<0){idle+=Beat;if(idle>8){Say("no capsule can be seen");idle=0;Walk(P(-4.4f,0,3),.4f);}continue;}
     if(exposed[id].key!=chase){chase=exposed[id].key;}chased+=Beat;if(chased>9){V bad=Visible(exposed[id]);avoid.Add(new Vector4(bad.x,bad.y,bad.z,t+60));chased=0;}
     V aim=Visible(exposed[id]);V feet=eye;feet.y=0;V flat=aim;flat.y=0;
