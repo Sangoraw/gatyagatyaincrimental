@@ -44,7 +44,7 @@ public partial class PeelStudio {
   if(lostShow68){
    if(lostAge68>3.6f||AtDesk||riding||menu!=Page.None||d.rooftop){Destroy(lostShow68.gameObject);lostShow68=null;return;}
    var c=roomCam.transform;float u=Smooth(lostAge68/.55f),bye=Smooth((3.6f-lostAge68)/.35f);V to=c.position+c.forward*1.25f-c.up*.04f;
-   lostShow68.position=V.Lerp(lostFrom68,to,u)+V.up*.35f*Sin(PI*u);lostShow68.rotation=Quaternion.Euler(0,c.eulerAngles.y+180+Lerp(0,430,Smooth(lostAge68/1.5f))+Max(0,lostAge68-1.5f)*22,0);lostShow68.localScale=V.one*.42f*u*bye;
+   lostShow68.position=V.Lerp(lostFrom68,to,u)+V.up*.35f*Sin(PI*u);lostShow68.rotation=Quaternion.Euler(0,c.eulerAngles.y+180+Lerp(0,342,Smooth(lostAge68/1.5f))+Max(0,lostAge68-1.5f)*17,0);lostShow68.localScale=V.one*.42f*u*bye;
   }
  }
  bool PickLost68(int i){

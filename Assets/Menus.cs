@@ -67,16 +67,17 @@ public partial class PeelStudio {
     Pad(x-52,y-17,104,34);Txt("殻カゴ",x-52,y-17,104,34,15,Mint);
    }
   }else{
-   Pad(W/2-5,H/2-5,10,10,Dark,.95f,5);Pad(W/2-3,H/2-3,6,6,Paper,1,3);
+   if(!(trial&&(rushOver67<2.6f||lostShow68))){Pad(W/2-5,H/2-5,10,10,Dark,.95f,5);Pad(W/2-3,H/2-3,6,6,Paper,1,3);}
    if(!riding&&!(trial&&rushOver67<2.6f)&&(d.bag.Count>0||Loose>0)){
     bool recycle=d.bag.Count==0&&Loose>0;
     var at=roomCam.WorldToViewportPoint(recycle?trial?Mouth64+V.up*.45f:bingoPos+V.up*1.6f:desk+V.forward*Booth+V.up*.49f);
     float spotX=Clamp(at.x*W,91,W-91),spotY=Clamp(H-at.y*H,127,H-137);
     if(at.z<0){spotX=at.x>.5f?82:W-82;spotY=H*.52f;}
     if(target!=(recycle?trial?11:7:1)){
+     bool atLeft=spotX<103;if(trial&&pipOpen63>.5f&&spotY>H-420&&spotX<530)spotX=530;
      Pad(spotX-67,spotY-16,134,32,Dark,.9f);
      string dest=recycle?trial?"屋上ゆき":"回収機":"開封台";
-     Txt(spotX<103?"◀  "+dest:spotX>W-103?dest+"  ▶":dest+"   ▼",spotX-67,spotY-16,134,32,15,Sun);
+     Txt(atLeft?"◀  "+dest:spotX>W-103?dest+"  ▶":dest+"   ▼",spotX-67,spotY-16,134,32,15,Sun);
     }
    }
    if(hint!=""&&!(trial&&rushOver67<2.4f)){float hy=trial&&target==20?H*.70f-52:trial&&target==4?H/2+168:trial&&(target==11||target>=13||lostAim68&&target<0)?H/2+112:H/2+29;PatchAt(ticketBlue,new Rect(W/2-146,hy,292,43));Txt((target>0?"E   /   ":"")+hint,W/2-146,hy,292,43,17,Mint);}
@@ -138,7 +139,7 @@ public partial class PeelStudio {
   }
   if(menu==Page.None&&d.rooftop){RoofHUD();return;}if(menu==Page.None)ChronicleHud();
   if(menu==Page.Gate){GateMenu();return;}if(menu==Page.Bingo){if(trial)Numa63Page();else BingoUI();return;}if(menu==Page.None){Hud();if(trial){Mail68Hud();Lost68Hud();Giant68Hud();Order68Hud();}}else MenuPanel();
-  if(toastTime>0&&menu!=Page.Up&&menu!=Page.Book&&menu!=Page.Clear&&!(AtDesk&&prize>=0)){PatchAt(ticketBlue,new Rect(W/2-238,20,476,45));Txt(toast,W/2-238,20,476,45,17,Sun);}
+  if(toastTime>0&&menu!=Page.Up&&menu!=Page.Book&&menu!=Page.Clear&&!(AtDesk&&prize>=0)&&!(trial&&AtDesk&&goldOpen63&&goldAge63<2.2f)){PatchAt(ticketBlue,new Rect(W/2-238,20,476,45));Txt(toast,W/2-238,20,476,45,17,Sun);}
   if(trial&&noticeTime63>0&&menu==Page.None){Pad(W/2-330,72,660,44,"9C2A1E",.96f,6);Txt(notice63,W/2-325,72,650,44,17,Paper);}
   if(saveError||readOnly){Pad(20,87,309,40);Txt("保存できません　データを確認してください",20,87,309,40,14,Sun);}
  }

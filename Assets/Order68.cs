@@ -40,7 +40,7 @@ public partial class PeelStudio {
   orderPay68=OrderPay68;Earn68(orderPay68,false);d.orders68++;orderText68=orderThanks68[d.orders68%orderThanks68.Length];d.orderNeed68=d.orderHave68=0;d.orderAt68=d.done+d.bag.Count+(d.floor==7?35:d.floor==6?55:80);orderDone68=0;orderSay68=99;Chime68(-1);Voice63("coins",.6f,1.1f);
  }
  void Order68Hud(){
-  if(d.rooftop||riding||opening!=0||AtDesk||menu!=Page.None||d.floor>d.bottom&&orderDone68>3.4f)return;
+  if(d.rooftop||riding||opening!=0||AtDesk||rushOver67<2.6f||menu!=Page.None||d.floor>d.bottom&&orderDone68>3.4f)return;
   if(orderSay68<5.2f&&Order68||orderDone68<3.4f){
    bool done=orderDone68<3.4f;float t=done?orderDone68:orderSay68,end=done?3.4f:5.2f,a=Smooth(t/.25f)*Smooth((end-t)/.35f),w=CardW68,h=92,x=CardX68(w),y=78;
    Pad(x+4,y+6,w,h,"0C1514",.4f*a,8);Pad(x,y,w,h,done?"F7EBCD":"14403D",.97f*a,8);Pad(x,y,w,4,"FFCB33",a,2);

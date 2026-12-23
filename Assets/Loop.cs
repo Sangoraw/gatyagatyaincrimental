@@ -43,7 +43,7 @@ public partial class PeelStudio {
   blur.mainTexture=backdrop;
   cam.aspect=(float)sw/sh;cam.fieldOfView=Max(36,2*Atan(.47f/cam.aspect)*Rad2Deg);
   screen.rotation=cam.transform.rotation;screen.position=cam.transform.position+cam.transform.forward*8;
-  float h=16*Tan(cam.fieldOfView*Deg2Rad/2);screen.localScale=P(h*cam.aspect,h,1);
+  float h=16*Tan(cam.fieldOfView*Deg2Rad/2);h*=1.045f;screen.localScale=P(h*cam.aspect,h,1);
   if(AtDesk)Background();
  }
  void Background(){
@@ -122,7 +122,7 @@ public partial class PeelStudio {
   float best=20;
   void Test(int id,V center,V size,string action){
    if(!new Bounds(center,size).IntersectRay(r,out float f)||f>=best)return;
-   best=f;target=f<2.85f?id:-1;hint=target<0?"もう少し近づく":action;
+   best=f;target=f<2.85f?id:-1;hint=target<0?lostShow68?"":"もう少し近づく":action;
   }
   Test(1,desk+V.forward*Booth+P(.14f,-.416f,0),P(2.38f,.93f,1.36f),"開封台を使う");
   Test(2,pc+V.forward*Booth,P(.34f,.39f,.28f),"残数を見る");
@@ -276,7 +276,7 @@ public partial class PeelStudio {
   }
   if(CabinInput(dt)||LetterInput()){Refresh();return;}
   TimeTick(dt);if(tour){TourUpdate(dt);return;}
-  Refresh();toastTime-=dt;TickSpin(dt);payTime=Max(0,payTime-dt);pulseLeft=Max(0,pulseLeft-dt);
+  Refresh();if(!(trial&&AtDesk&&goldOpen63&&goldAge63<2.2f))toastTime-=dt;TickSpin(dt);payTime=Max(0,payTime-dt);pulseLeft=Max(0,pulseLeft-dt);
   if(menu==Page.None)SlideDoor(dt);
   if(riding&&menu==Page.None){Ride(dt);return;}
   if(saveTimer<=0){Save();saveTimer=3;}saveTimer-=dt;

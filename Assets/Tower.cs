@@ -197,7 +197,7 @@ public partial class PeelStudio {
     Word(gate,"施 錠 中",P(0,1.05f,-.097f),.175f);
     var signal=signals[f]=Group(tower,"Passage open",P(Lift,4*f,2.94f));
     for(int s=-1;s<=1;s+=2){
-     Box(signal,Paint("63FFC3",0,3),s*1.15f,1.044f,0,.198f,.15f,.19f);
+     if(trial){Round(signal,steel,s*1.15f,1.01f,0,.21f,.07f,.21f,.03f);Ball(signal,Paint("3FC98E",0,3),s*1.15f,1.045f,0,.062f,.045f,.062f);}else Box(signal,Paint("63FFC3",0,3),s*1.15f,1.044f,0,.198f,.15f,.19f);
      Box(p,steel,s*1.15f+Lift,.49f,2.95f,.187f,.98f,.19f);
     }
     for(int i=0;i<28;i++){
@@ -220,6 +220,7 @@ public partial class PeelStudio {
    if(f<7){
     Box(p,band,Lift,3.33f,12.14f,2.62f,.48f,.14f);
     Word(p,"↑  "+(f+2)+" F   "+departments[f+1],P(Lift,3.33f,12.22f),.179f,"FFFFFF",180);
+    if(trial)Word(p,(f+1)+" F   "+departments[f],P(Lift,3.33f,12.06f),.179f);
    }
   }
   Festival(28);

@@ -69,8 +69,8 @@ public partial class PeelStudio {
      {var w=Group(g,"wheel",P(.12f,.165f,-.014f));for(int k=0;k<6;k++)Box(w,red,0,0,0,.006f,.12f,.003f).localEulerAngles=P(0,0,k*30);Part63(w,601,()=>{var l=new V[30];for(int i=0;i<30;i++){float a=i/29f*2*PI;l[i]=P(.060f*Sin(a),.060f*Cos(a),0);}return Wire63(l,new[]{.005f},5);},red);}
      Word(g,"夏の八花より",P(-.10f,-.195f,-.010f),.052f,"3A5A7A");Box(g,Paint("E2574A",.2f),.29f,-.185f,-.009f,.085f,.105f,.004f);Box(g,paper,.29f,-.185f,-.012f,.060f,.080f,.004f);Ball(g,red,.29f,-.185f,-.014f,.020f,.020f,.003f);Part63(g,602,()=>{var l=new V[30];for(int i=0;i<30;i++){float a=i/29f*2*PI;l[i]=P(.055f*Sin(a),.055f*Cos(a),0);}return Wire63(l,new[]{.004f},5);},dark,P(.235f,-.155f,-.016f));}break;
    default:{ // the bell on the desk
-     g.localEulerAngles=P(-16,-16,0);Part63(g,610,()=>Turn63(Pts63(0,-.33f,.32f,-.33f,.34f,-.31f,.33f,-.27f,.24f,-.24f,.07f,-.22f,0,-.22f),56),brown);Part63(g,611,()=>Turn63(Pts63(.305f,-.10f,.325f,-.115f,.330f,-.095f,.312f,-.02f,.26f,.09f,.17f,.165f,.07f,.195f,0,.20f),60),gold);Cyl(g,dark,0,-.14f,0,.030f,.18f);Part63(g,612,()=>Turn63(Pts63(.332f,-.110f,.338f,-.10f,.330f,-.088f),60),Paint("FFE39A",1));
-     Cyl(g,silver,0,.225f,0,.030f,.07f);Ball(g,red,0,.275f,0,.062f,.045f,.062f);Box(g,cream,0,-.285f,-.330f,.26f,.055f,.010f);Word(g,"ご案内",P(0,-.285f,-.342f),.042f,"8A2A1E");}break;
+     g.localEulerAngles=P(-16,-16,0);Part63(g,610,()=>Turn63(Pts63(0,-.33f,.32f,-.33f,.34f,-.31f,.33f,-.27f,.24f,-.24f,.07f,-.22f,0,-.22f),56),brown);Part63(g,611,()=>Turn63(Pts63(.305f,-.10f,.325f,-.115f,.330f,-.095f,.312f,-.02f,.26f,.09f,.17f,.165f,.07f,.195f,0,.20f),60),gold,P(0,-.085f,0));Cyl(g,dark,0,-.18f,0,.030f,.12f);Part63(g,612,()=>Turn63(Pts63(.332f,-.110f,.338f,-.10f,.330f,-.088f),60),Paint("FFE39A",1),P(0,-.085f,0));
+     Cyl(g,silver,0,.140f,0,.030f,.07f);Ball(g,red,0,.190f,0,.062f,.045f,.062f);Box(g,cream,0,-.290f,-.346f,.26f,.055f,.014f);Word(g,"ご案内",P(0,-.290f,-.357f),.042f,"8A2A1E");}break;
   }
  }
  // ---- tools for the house (28-32) and the hall of the opening day (33-37)

@@ -16,7 +16,7 @@ public partial class PeelStudio {
   Round(insideCar,red,0,-.59f,-.69f,2.14f,.382f,.15f,.055f);
   Round(insideCar,cream,0,-.393f,-.68f,2.18f,.075f,.166f,.041f);
   Box(insideCar,red,0,.634f,-.69f,2.16f,.255f,.21f);
-  for(int i=-4;i<=4;i++)Cyl(insideCar,chrome,.184f*i,-.476f,-.611f,.013f,.009f,true);
+  for(int i=-4;i<=4;i++)if(Abs(i)>1)Cyl(insideCar,chrome,.184f*i,-.476f,-.611f,.013f,.009f,true);
   Word(insideCar,"八 花　 1 号 車",P(0,-.478f,-.608f),.057f,"FFFFE0",180);
   insideCar.gameObject.SetActive(false);
  }

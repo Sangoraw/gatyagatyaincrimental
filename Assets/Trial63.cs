@@ -407,8 +407,8 @@ public partial class PeelStudio {
  void Gain63Draw(){
   if(gainAge63>1.5f||gain63<1)return;float a=gainAge63,pop=1+.42f*Exp(-a*13)*Cos(a*34),out63=Clamp01((a-1.15f)/.35f);
   int size=RoundToInt(Min(78,38+5*gainPops63+3.2f*Log(1+gain63,2))*pop*(1-.3f*out63));if(size<8||out63>=1)return;
-  bool board63=jackpot63>=0&&jackpot63<7.4f;bool card=memory63>=0&&prize>=0;float x=W*(card?.80f:.5f),y=H*(board63?.36f:card?.30f:.255f)-14*Smooth(a*3)-30*out63;if(card)size=Min(size,46);string say="+"+Coin68(RoundToInt(gain63));Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
-  if(gainPops63>1)InkLabel(gainPops63+" 個",x+size*(1.1f+.36f*Coin68(RoundToInt(gain63)).Length),y-4,160,44,24,"FF8A5A",-6);
+  bool board63=jackpot63>=0&&jackpot63<7.4f;bool card=memory63>=0&&prize>=0;float x=W*(card?.80f:.5f),y=H*(board63?.41f:card?.30f:.255f)-14*Smooth(a*3)-30*out63;if(card)size=Min(size,46);string say="+"+Coin68(RoundToInt(gain63));Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
+  if(gainPops63>1)InkLabel(gainPops63+" 個",Min(W-110,x+size*(1.1f+.36f*Coin68(RoundToInt(gain63)).Length)),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){
   if(!rush67&&rushOver67>2.5f||rush67&&rushAge67>1.1f)Gain63Draw();Gold63Hud();Tough68Hud();Tray68Hud();Rush67Hud();
