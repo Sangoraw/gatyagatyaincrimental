@@ -87,6 +87,6 @@ public partial class PeelStudio {
   var msg=messages[letter];
   Txt(msg[0],x+488,y0+28,575,60,27,"843428",true);
   for(int i=1;i<8;i++)Txt(msg[i],x+488,y0+70+40*i,580,38,19,"412D22",true);
-  string next=trial&&!tour?"E　":"T　";Txt(letter==FinalTicket?next+"裏を読む":letter==FinalNote?next+"扉を開ける":letter==1?next+"翌日へ":StandNote68?"E　しまう":"T　しまう",x+786,y0+407,269,53,18,"8A3827");
+  string next=trial&&!tour?"E　":"T　";Txt(letter==FinalTicket?next+"裏を読む":letter==FinalNote?next+"扉を開ける":letter==1?next+"翌日へ":next+"しまう",x+786,y0+407,269,53,18,"8A3827");
  }
 }

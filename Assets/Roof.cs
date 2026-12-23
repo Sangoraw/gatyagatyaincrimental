@@ -150,7 +150,8 @@ public partial class PeelStudio {
  }
  bool RoofControls(float dt){
   if(!d.rooftop){
-   if(d.floor!=7||AtDesk||riding||opening!=0||!Input.GetKeyDown(KeyCode.Alpha9))return false;
+   if(d.floor!=7&&!(trial&&d.finish)||AtDesk||riding||opening!=0||!Input.GetKeyDown(KeyCode.Alpha9))return false;
+   if(d.floor!=7){OpeningRoof();return true;}
    RoofVisit(true);return true;
   }
   yaw+=Input.GetAxisRaw("Mouse X")*2*d.sense;

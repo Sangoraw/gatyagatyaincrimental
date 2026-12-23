@@ -389,7 +389,7 @@ public partial class PeelStudio {
   if(!AtDesk&&menu==Page.None&&d.coins>=Cheapest63()){Pad(W-262,82,245,34,"9C2A1E",.95f,8);Txt("U  強化できます",W-262,82,245,34,16,Sun);}
  }
  string Guide63(){
-  if(Ended68&&opening==0)return d.finish?"9 で屋上へ　　観覧車が動いています":"正面玄関へ　　二枚の半券を、合わせてみよう";
+  if(Ended68&&opening==0)return d.finish?"9 で屋上へ　　観覧車が動いています":d.floor>0?"1階の正面玄関へ　　二枚の半券を、合わせてみよう":"正面玄関へ　　二枚の半券を、合わせてみよう";
   if(d.floor==Last63&&Lit63&&opening==0)return d.ended63?"L で試作の結果を見る　　このまま続けてもかまいません":(d.floor+1)+"階にも、あの日の明かりが戻った";
   if(ReadyGate)return d.floor==Last63?(d.floor+1)+"階も片付いた！　 L で明かりを戻そう":"目標達成！　 L でシャッターを開けて、明かりを戻そう";
   if(opening!=0)return "シャッターが開いています";
