@@ -51,6 +51,16 @@ public partial class PeelStudio {
    }
    yield return Hold(.8f);
   }
+  if(Arg63("-numaFA")){ // the bell of タイムサービス
+   d.returns63=9;wake63=9;d.up63[0]=8;d.up63[2]=6;d.up63[4]=1;d.opens63=20;d.rushes67=2;BuildPile();foreach(int c in new[]{3,0,2,1})d.bag.Add(c);d.done+=0;d.dry=0;d.rush67=RushNeed67-4;Stand(P(-1.2f,1.64f,-2.2f),desk);yield return Hold(.3f);EnterDesk();
+   for(int g=0;g<60*34&&AtDesk;g++){if(prize<0&&leave63<0&&enter63>.1f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*3f);else{dragging=true;rushWave67=rush67?.6f:0;Strain((state==PeelStudio.Step.Open?0:age)+(rush67?2.0f*Speed:2.4f)*dt);}}Tick();if(f%40==0)yield return null;}
+   Stand(P(-4.4f,1.64f,-3.2f),P(1.5f,1.5f,9));yield return Hold(.8f);
+  }
+  if(Arg63("-numaFB")){ // the same shop, floor by floor: worn, and then as it was
+   foreach(int g in new[]{7,4,1}){d.floor=g;d.bottom=g;d.visited=g;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;eye=P(-7.49f,1.64f,-4.85f);yaw=24;pitch=0;WalkCamera();yield return Hold(1.0f);
+    d.bottom--;OpenPartition(g);healAt63=eye+P(1.2f,0,1.6f);float y0=yaw;for(float k=0;k<4.9f;k+=dt){titleClock=news=0;yaw=y0+14*Smooth(k/4.9f);WalkCamera();Tick();if(f%30==0)yield return null;}for(float k=0;k<1.3f;k+=dt){titleClock=news=toastTime=0;Tick();}}
+   d.floor=0;d.bottom=-1;d.visited=0;SyncDeck();BuildPile();UpdateGates();Era();for(float k=0;k<4.2f;k+=dt){titleClock=news=toastTime=0;TownTick(dt);float u=Smooth(k/4.2f);eye=P(Lerp(9.5f,-8.2f,u),1.64f,-5.4f);yaw=Lerp(-24,22,u);pitch=-2;WalkCamera();Tick();if(f%30==0)yield return null;}
+  }
   if(F(5)){ // a golden one
    d.up63[0]=6;d.opens63=20;d.done=Skip63+31;BuildPile();d.salt63=0;for(int k=1;k<4000;k++){d.salt63=k;if(GoldAt63(Opened63+2))break;}for(int i=0;i<3;i++)d.bag.Add(new[]{3,0,2}[i]);Stand(P(-1.2f,1.64f,-2.2f),desk);EnterDesk();
    for(int g=0;g<900&&AtDesk;g++){if(prize<0&&leave63<0&&enter63>.24f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*2.4f);else{dragging=true;float p=state==PeelStudio.Step.Reveal?age/Unlatch:0;Strain((state==PeelStudio.Step.Open?0:age)+(p>.36f&&p<.55f||p>.75f&&p<.8f?.45f:1.6f)*dt);}}Tick();if(f%40==0)yield return null;}yield return Hold(.5f);

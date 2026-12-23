@@ -33,8 +33,9 @@ public partial class PeelStudio {
   if(tour)return previewDay?0:wearPreview>=0?wearPreview:1;
   if(d.finish)return 0;
   if(d.rooftop)return d.bottom==7?1:0;
-  if(opening!=0)return trial?1:1-Smooth((slide-.36f)/.64f);
-  float worn=Smooth(1+d.bottom-deckY/4);return trial&&d.floor==d.bottom?worn*(1-.30f*Progress63):worn;
+  if(trial)return Wear67();
+  if(opening!=0)return 1-Smooth((slide-.36f)/.64f);
+  float worn=Smooth(1+d.bottom-deckY/4);return worn;
  }
  int MemoryCount{get{int n=0;for(int i=0;i<8;i++)n+=(d.memories>>i)&1;return n;}}
  bool HasPhoto(int f)=>tour||(d.memories&(1<<f))!=0;
@@ -88,6 +89,7 @@ public partial class PeelStudio {
    }
    if(f==6)for(int i=0;i<4;i++){Box(p,ply,11.9f+i*.76f,.402f,26,.73f,.8f,.73f);Box(p,paper,11.9f+i*.76f,.406f,25.62f,.39f,.19f,.012f);}
   }
+  Finery67();
   celebration=Group(tower,"Opening ribbons");
   for(int f=0;f<8;f++){
    var p=Group(celebration,"Ribbon "+f,V.up*4*f);
@@ -119,7 +121,7 @@ public partial class PeelStudio {
   bool city=!d.rooftop&&deckY>26;
   if(cityShell.gameObject.activeSelf!=city)cityShell.gameObject.SetActive(city);
   if(firstFamilies.gameObject.activeSelf!=crowd)firstFamilies.gameObject.SetActive(crowd);
-  Heal63Set();Shader.SetGlobalFloat("_Lamp63",trial&&!tour?1:0);Shader.SetGlobalFloat("_Patina",patina);
+  Heal63Set();Shine67Set();Shader.SetGlobalFloat("_Lamp63",trial&&!tour?1:0);Shader.SetGlobalFloat("_Patina",patina);
   Shader.SetGlobalFloat("_SummerDeck",d.rooftop?1:0);
   Shader.SetGlobalFloat("_RoofAge",d.rooftop?patina:0);
   if(weathered&&weathered.gameObject.activeSelf==restored)weathered.gameObject.SetActive(!restored);
@@ -130,7 +132,7 @@ public partial class PeelStudio {
   if(visitors.gameObject.activeSelf!=crowd)visitors.gameObject.SetActive(crowd);
   float wear=d.rooftop?0:.18f*patina;
   Shader.SetGlobalVector("_Years",new Vector4(f,wear,deckY,0));
-  if(music)music.pitch=.99f-.28f*wear;
+  if(music)music.pitch=(.99f-.28f*wear)*(rush67?1.16f:1);
   for(int k=0;k<2;k++)entrance[k].localPosition=P((1-2*k)*(restored?2.48f*Smooth(1-openingDay/4):0),0,11);
   if(crowd){
    visitors.localPosition=V.forward*(2.49f*Smooth(1-openingDay/4));

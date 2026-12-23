@@ -102,7 +102,7 @@ public partial class PeelStudio {
    if(lineClock>0)Pad(W-245,H-37,207*Clamp01(lineClock),5,d.auto?Mint:Dim,1,1);}
   }
   PatchAt(ShownBag>=BagMax?ticketRed:ticketBlue,new Rect(16,H-94,247,80),-1);
-  Txt("カゴ    "+ShownBag+" / "+BagMax+(ShownBatch>1?"     "+(AtDesk&&!Shell?laidOut+"個開封":"最大 ×"+ShownBatch):""),34,H-93,218,31,17,Paper,true);
+  Txt(rush67?"山から　どんどん！":"カゴ    "+ShownBag+" / "+BagMax+(ShownBatch>1?"     "+(AtDesk&&!Shell?laidOut+"個開封":"最大 ×"+ShownBatch):""),34,H-93,218,31,17,Paper,true);
   DrawBasket();
  }
  bool inked63;   // the big letters are cut out once while nothing is happening

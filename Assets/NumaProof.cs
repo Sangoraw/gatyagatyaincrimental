@@ -85,6 +85,30 @@ public partial class PeelStudio {
    // going along with one
    d.stored=5;d.empty64="36142";Look(0);Use();Step1(110);Look(4);Check(target==12,"it can be watched from the box: "+target);Look(1);Check(target==12,"it can be watched: "+target);Use();Check(watch66,"the eye goes along");int w=0;for(int q=0;q<34&&watch66;q++){for(int n=0;n<40&&watch66;n++){NumaStep(1f/60);Watch66Tick(1f/60);w++;}hideUI=false;if(watch66)Shot("W"+q.ToString("00"));}Check(!watch66&&menu==Page.Bingo,"and ends on the roof after "+(w/60f).ToString("0.0")+" s");Show(Page.None);
   }
+  // -numaC: every floor from one place: as the player finds it, half cleared, and with its lights back
+  if(Arg63("-numaC")){
+   RoofVisit(false);int whole=d.done;
+   for(int f=7;f>=0;f--){d.floor=f;d.bottom=f;d.visited=f;SyncDeck();BuildPile();UpdateGates();
+    for(int m=0;m<3;m++){d.done=whole;if(m==1)d.done=f==7?Skip63+60:(Goal(f+1)+Goal(f))/2;if(m==2)d.bottom=f-1;titleClock=toastTime=news=0;hint="";target=0;Era();eye=P(-7.49f,1.64f,-4.85f);yaw=30;pitch=0;WalkCamera();ReflectFloor();for(int i=0;i<3;i++)yield return null;yield return end;Shot("c"+(8-f)+"-"+m);
+     if(m==2){eye=P(9.5f,1.64f,-5.4f);yaw=-38;pitch=-3;WalkCamera();ReflectFloor();yield return null;yield return end;Shot("d"+(8-f));}}}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
+  // -numaD: one タイムサービス from the bell to the total
+  if(Arg63("-numaD")){
+   RoofVisit(false);titleClock=toastTime=news=0;d.up63[0]=6;d.up63[2]=5;d.opens63=20;d.done=Count-Piled;BuildPile();for(int i=0;i<2;i++)d.bag.Add(i);int had=Piled+d.bag.Count+d.done;d.rush67=RushNeed67-1;EnterDesk();int f=0,k=0,slow=0;float worst=0;
+   for(;f<2400&&AtDesk;f++){
+    if(prize<0&&leave63<0&&enter63>.06f){if(state==Step.Turn){Turn(.427f);Turn(4);}if(state==Step.Peel)Pull(.08f);else{dragging=true;Strain((state==Step.Open?0:age)+1f/60*2.2f*Speed);}}
+    var sw=System.Diagnostics.Stopwatch.StartNew();NumaStep(1f/60);Desk63(1f/60,false);float ms=(float)sw.Elapsed.TotalMilliseconds;if(ms>12)slow++;worst=Max(worst,ms);Feedback(1f/60);
+    if(rush67&&(rushAge67<4.2f?f%5==0:f%30==0)||rushOver67<2.6f&&f%12==0){Shot("r"+(k++).ToString("000"));}if(f%60==0)yield return null;}
+   Debug.Log("RUSH "+rushCount67+" in "+rushRounds67+" rows, coins "+rushCoin67+", steps over 12 ms "+slow+", worst "+worst.ToString("0.0")+" ms, sum "+(Piled+d.bag.Count+d.done-had)+" sound "+SoundSave(d));
+   toastTime=0;yield return null;yield return end;Shot("walk");Show(Page.Up);yield return end;Shot("up");
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
+  // -numaE: the heap of the 8th floor from close by, as it goes down
+  if(Arg63("-numaE")){
+   RoofVisit(false);titleClock=toastTime=news=0;for(int k=0;k<5;k++){while(Needed>new[]{400,280,160,60,1}[k]){d.bag.Clear();for(int g=0;g<40&&d.bag.Count<8;g++)RushFill67();d.done+=d.bag.Count;d.bag.Clear();}BuildPile();Era();eye=P(-4.4f,1.64f,2.2f);Face(P(2,1,11));for(int i=0;i<4;i++)yield return null;yield return end;Shot("e"+k);}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   if(Arg63("-numa8")){
    foreach(int n in new[]{1,4}){
     d.stored=n==1?2:15;d.empty64=n==1?"30":"301245103254160";d.item63[0]=1;d.item63[6]=n==1?0:1;d.up63[4]=2;d.opens63=9;d.dry=0;for(int i=0;i<2*n;i++)d.bag.Add((i*3+3)%6);reelBatch63=n;EnterDesk();int f=0,k=0;

@@ -11,7 +11,7 @@ public partial class PeelStudio {
  V rideStart;
  Q rideView;
  static readonly string[] departments={"中央玄関","暮らしの道具","婦人服","家具と照明","電気製品","おもちゃ","ファミリー食堂","こどもゲームコーナー"};
- static int Goal(int f)=>trial?f==7?240:f==6?240+floorCap63[1]:240+(7-f)*1360:240+(7-f)*1360;
+ static int Goal(int f)=>trial?f>=6?Skip63+(old67?floorCap62:floorCap63)[7-f]:240+(7-f)*1360:240+(7-f)*1360;
  static int Lowest(int taken){int f=7;while(f>0&&taken>=Goal(f))f--;return f;}
  int Needed=>Max(0,Goal(d.floor)-Count+Piled);
  bool CanDown=>d.floor>0&&Unlatched(d.floor)&&opening!=d.floor;
@@ -57,7 +57,7 @@ public partial class PeelStudio {
   Tell((d.floor+1)+"階    "+departments[d.floor]);
  }
  void FloorHud(){
-  if(trial){Floor63Hud();return;}
+  if(trial){Floor63Hud();if(!AtDesk)Rush67Hud();return;}
   int f=d.floor;
   string title=(f+1)+"F   "+times62[f]+"   M 思い出"+(f==7?"  9 屋上":"");
   string action=f==0?LastAction55():"L  解錠まで あと "+Needed+" 個";
@@ -81,6 +81,8 @@ public partial class PeelStudio {
    if(i!=opening)PlaceShutter(i,Unlatched(i)?1:0);
   }
  }
+ // the user, 2026-12-23: every floor looks like the 8th, and grows more beautiful on the way down
+ int Look67(int f)=>trial&&!tour?7:f;
  void BuildMall(){
   Material ivory=Paint("F4F1E7",.11f),trim=Paint("317F78"),white=Paint("FCFFFF",0,3),step=Paint("545964"),wood=Paint("7C4233");
   Shader.SetGlobalFloat("_Tour",tour?1:0);
@@ -91,8 +93,8 @@ public partial class PeelStudio {
   Shader.SetGlobalTexture("_Surfaces",Resources.Load<Texture2D>("DeckSurfaces"));ShopMaterials();HolidayArt();Outside();StorySet();
   for(int f=0;f<8;f++){
    var p=Group(still,departments[f],V.up*4*f);
-   var band=Paint(shades[f]);
-   var floor=Paint(f==7?"AB3240":shades[f],0,7);
+   int g=Look67(f);var band=Paint(shades[g]);
+   var floor=Paint(g==7?"AB3240":shades[f],0,7);
    void Slab(float x,float z,float w,float l){
     Box(p,floor,x,-.015f,z,w,.03f,l);
     Box(p,Paint("E9E4D7",0,22),x,-.146f,z,w,.23f,l);
@@ -127,10 +129,10 @@ public partial class PeelStudio {
     Box(wall,wood,0,.13f,depth-.1f,37,.26f,.24f);
     for(int j=-2;j<=2;j++){
      bool window=side==3||f==0&&side==2;
-     Material pic=panels[window?7:f==0?6:7-f];
+     Material pic=panels[window?7:g==0?6:7-g];
      float x=j*7.16f;
-     if(side!=1||f==0)ShopFront(wall,f,j,x,depth,window,band);
-     if(f==0&&!window&&(Abs(j)!=1||side==1)){BaseAt(wall,x,0,depth);D(timber,0,1.485f,-.129f,7.07f,2.94f,.085f);for(int n=-17;n<=17;n++)D(band,n*.2f,1.528f,-.19f,.176f,2.81f,.055f);for(int n=-1;n<=1;n++){D(brass,2.03f*n,1.796f,-.263f,1.49f,1.49f,.041f);LabelArt(12+(n+j+4)%4,n*2.03f,1.796f,-.292f,1.41f,1.41f);}}
+     if(side!=1||f==0)ShopFront(wall,f==0&&side==2?0:g,j,x,depth,window,band);
+     if(g==0&&!window&&(Abs(j)!=1||side==1)){BaseAt(wall,x,0,depth);D(timber,0,1.485f,-.129f,7.07f,2.94f,.085f);for(int n=-17;n<=17;n++)D(band,n*.2f,1.528f,-.19f,.176f,2.81f,.055f);for(int n=-1;n<=1;n++){D(brass,2.03f*n,1.796f,-.263f,1.49f,1.49f,.041f);LabelArt(12+(n+j+4)%4,n*2.03f,1.796f,-.292f,1.41f,1.41f);}}
      else if(!window&&(Abs(j)!=1||side==1))Form(wall,quad,pic,P(x,1.61f,depth-.08f),P(7.1f,2.88f,1));
      for(int k=-1;k<=1;k+=2)Box(wall,ivory,x+k*3.53f,1.53f,depth-.19f,.19f,3.06f,.38f);
      if(f==0&&side==2&&j==0){
@@ -173,7 +175,7 @@ public partial class PeelStudio {
      float x=15.97f*s,z=11+k*3.82f;
      if(k==0&&s==1)Cabinet29(p,f,x,z,band);
      else if(Abs(k)==2){BaseAt(p,x,0,z);Foliage(0,0);}
-     else Merchandise(p,f,x,z,90*s,k+3);
+     else Merchandise(p,g,x,z,90*s,k+3);
     }
    }
    if(f==0)Exhibition(p,false);WaitingRoom(p,f);Trim(p,f,ceiling,band);EastHall(p,f,ceiling,band);
@@ -224,7 +226,7 @@ public partial class PeelStudio {
    var p=Group(still,"Banners",P(0,f*4,0));
    for(int s=trial?1:-1;s<=1;s+=2){
     float x=s*5.21f;
-    Box(p,Paint(shades[f]),x,2.8f,1.11f,1.06f,1.92f,.043f);
+    Box(p,Paint(shades[Look67(f)]),x,2.8f,1.11f,1.06f,1.92f,.043f);
     Box(p,brass,x,1.88f,1.11f,1.07f,.07f,.05f);
     Word(p,(f+1)+"F",P(x,3.14f,1.08f),.41f);
     Word(p,(f+1)+"F",P(x,3.14f,1.145f),.41f,"FFF9DD",180);

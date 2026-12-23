@@ -24,10 +24,11 @@ public partial class PeelStudio{
    }
   }
   map.SetPixels32(values);map.Apply(true,true);
-  Paint(colors30[f],.1f,64+f).mainTexture=map;
+  Paint(colors30[Look67(f)],.1f,64+Look67(f)).mainTexture=map;
  }
  void SummerFloor(Transform p,int f,float top,Material band){
-  var cord=Paint("674A32");var bulb=Paint("FFEBAC",0,3);var sign=summerPrint[f];
+  int g=Look67(f);
+  var cord=Paint("674A32");var bulb=Paint("FFEBAC",0,3);var sign=summerPrint[g];
   void Banner(float x,float z,float bottom,float width,int yaw){
    BaseAt(p,x,0,z,yaw);float height=width*2;
    for(int s=-1;s<=1;s+=2){
@@ -73,13 +74,13 @@ public partial class PeelStudio{
    }
    for(int i=0;i<2;i++){
     D(timber,0,.248f+.59f*i,0,1.312f,.062f,.668f);
-    D(f==6?steel:gold,0,.265f+.59f*i,-.336f,1.343f,.059f,.019f);
+    D(g==6?steel:gold,0,.265f+.59f*i,-.336f,1.343f,.059f,.019f);
    }
-   if(f==6||f==1){
+   if(g==6||g==1){
     for(int k=-1;k<=1;k++){
      float u=k*.401f;
      for(int j=0;j<5+(k+1)*2;j++)Detail(porcelain,porcelainMat,P(u,.282f+j*.025f,-.063f),V.one);
-     if(f==6){
+     if(g==6){
       for(int j=0;j<3;j++)Disc(cream,u,.891f+.02f*j,-.101f,.145f,.017f);
       Disc(milk,u,1.025f,-.097f,.084f,.175f);Disc(timber,u,1.115f,-.097f,.072f,.009f);
       Disc(glass22,u,1.061f,.167f,.059f,.271f);
@@ -87,7 +88,7 @@ public partial class PeelStudio{
     }
     D(cream,.331f,.733f,-.357f,.341f,.381f,.016f);
     D(peach,.331f,.599f,-.369f,.341f,.031f,.013f);
-   }else if(f==3){
+   }else if(g==3){
     for(int j=0;j<7;j++){
      D(cream,-.21f,.316f+j*.058f,0,.491f,.054f,.379f);
      D(j%2==0?leaf:clay,-.21f,.315f+j*.058f,-.196f,.499f,.058f,.016f);
@@ -95,7 +96,7 @@ public partial class PeelStudio{
     Disc(brass,.287f,.912f,0,.16f,.076f);Disc(brass,.287f,1.145f,0,.027f,.53f);
     Detail(shadeLamp,linen,P(.287f,1.31f,0),V.one*.96f);Disc(lightBox,.287f,1.304f,0,.249f,.018f);
     Detail(quad,shopPrints[13],P(-.311f,.878f,0),P(.396f,.44f,1),90,17);
-   }else if(f==4){
+   }else if(g==4){
     for(int s=-1;s<=1;s+=2){
      D(timber,s*.409f,1.229f,0,.42f,.71f,.463f);D(jet,s*.409f,1.229f,-.241f,.38f,.665f,.033f);
      for(int j=0;j<2;j++){
@@ -125,7 +126,7 @@ public partial class PeelStudio{
    Word(t,label,P(0,.557f,-.567f),.137f);
    Detail(bolster,slate,P(-.46f,1.145f,0),P(.679f,.236f,.552f));
    Detail(bolster,green,P(-.46f,1.323f,.084f),P(.617f,.332f,.332f));
-   D(jet,-.46f,1.395f,-.089f,.523f,.124f,.03f);Word(t,f==7?"100":"  0",P(-.46f,1.394f,-.108f),.089f,"FFE99B");
+   D(jet,-.46f,1.395f,-.089f,.523f,.124f,.03f);Word(t,g==7?"100":"  0",P(-.46f,1.394f,-.108f),.089f,"FFE99B");
    for(int j=-3;j<=3;j++)for(int i=0;i<3;i++)Disc(j==3?peach:ivory22,-.46f+j*.077f,1.28f,-.119f-.056f*i,.022f,.048f);
    D(chrome,-.46f,1.13f,-.289f,.6f,.024f,.032f);
    Detail(bolster,green,P(.166f,1.049f,-.227f),P(.346f,.048f,.228f));
@@ -142,8 +143,8 @@ public partial class PeelStudio{
   }
   // Main summer fair display, opposite the lifts.
   Counter(24.97f,18.47f,180,
-    new[]{"ご 贈 答 承 り","お 包 み 処","お 会 計","ご 相 談","修 理 受 付","夏 の 福 引","食 券 売 場","メ ダ ル 交 換"}[f]);
-  if(f==6){
+    new[]{"ご 贈 答 承 り","お 包 み 処","お 会 計","ご 相 談","修 理 受 付","夏 の 福 引","食 券 売 場","メ ダ ル 交 換"}[g]);
+  if(g==6){
    for(int i=0;i<3;i++)for(int j=0;j<4;j++){
     var table=Group(p,"Table card",P(22.38f+i*5.162f,0,new[]{-3.91f,5.92f,16.08f,25.91f}[j]));
     BaseAt(table,0,0,0);
@@ -156,7 +157,7 @@ public partial class PeelStudio{
    }
    Wagon(21.82f,3.49f,37);Pot(29.334f,7.306f);Pot(23.77f,16.978f);
    Banner(26.226f,8.197f,2.106f,.682f,0);
-  }else if(f==7){
+  }else if(g==7){
    for(int i=0;i<3;i++)for(int k=0;k<4;k++){
     float z=new[]{-2.43f,5.196f,16.83f,24.43f}[k];
     for(int s=-1;s<=1;s++){
@@ -168,19 +169,19 @@ public partial class PeelStudio{
     }
    }
    Balloon(23.58f,6.42f,3);Balloon(31.11f,15.537f,2);
-  }else if(f==5){
+  }else if(g==5){
    Balloon(21.97f,5.14f,1);Balloon(27.25f,7.51f,3);Balloon(32.25f,15.07f,4);
    Wagon(24.21f,4.085f,60);
-  }else if(f==0){
+  }else if(g==0){
    Pot(21.673f,8.104f);Pot(31.677f,7.891f);
    Guest(24.83f,4.21f,53,0);Guest(25.45f,4.25f,23,1);
    Guest(29.77f,10.231f,-73,2);Guest(29.96f,10.858f,-92,3);
-  }else if(f==1){
+  }else if(g==1){
    Wagon(24.32f,4.769f,76);Guest(23.41f,6.614f,-94,0);Guest(26.244f,7.341f,12,2);
-  }else if(f==2){
+  }else if(g==2){
    Pot(23.58f,4.436f);Pot(27.41f,15.37f);
    Guest(25.991f,3.98f,6,4);Guest(28.29f,5.11f,40,0);
-  }else if(f==3){
+  }else if(g==3){
    Wagon(21.26f,5.778f,0);Pot(32.189f,3.749f);
    Guest(26.751f,5.496f,-69,2);Guest(26.872f,6.195f,-69,0);
   }else{

@@ -73,11 +73,13 @@ public partial class PeelStudio {
    if(letter>=0){Key(KeyCode.Escape);wait=.4f;continue;}
    if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
    if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
-   if(menu==Page.Up){int best=-1;for(int i=0;i<6;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
+   if(menu==Page.Up){int best=-1;for(int i=0;i<7;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
    if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
    if(riding||opening!=0||watch66)continue;
    if(Pip63&&reach63==2&&UnityEngine.Random.value<.02f){Key(KeyCode.T);watch=0;continue;}
    if(AtDesk){
+    if(rush67){if(!Input.m0)Input.m0Down=true;Input.m0=true;Input.pos=P(sw*(.5f+.10f*Sin(t*7)),sh*(.45f+.20f*Sin(t*15)));if(!rushSaid67){rushSaid67=true;Say("time service "+(d.rushes67+1));}continue;}
+    if(rushSaid67){rushSaid67=false;Input.m0=false;Say("  opened "+rushCount67+" in "+rushRounds67+" rows, +"+rushCoin67);}
     if(prize>=0||leave63>=0){Input.m0=Input.m0Down=false;int k=Waiting63?Next64:-1;if(k>=0&&UnityEngine.Random.value<.35f){V v=Lid64View(k);Input.pos=P(v.x*sw,v.y*sh,0);Input.m0=Input.m0Down=true;}continue;}
     if(enter63<.2f){Input.m0=false;Input.pos=P(sw*.42f,sh*.36f);continue;}
     if(!Input.m0){Input.m0=true;Input.m0Down=true;Input.pos=state==PeelStudio.Step.Open||state==PeelStudio.Step.Reveal?P(sw*.5f,sh*.30f):P(sw*.40f,sh*.40f);continue;}

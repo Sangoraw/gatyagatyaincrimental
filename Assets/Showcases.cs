@@ -4,7 +4,8 @@ using V=UnityEngine.Vector3;
 public partial class PeelStudio {
  static readonly string[] showcaseNames={"ご 案 内","夏 の 食 卓","夏 の お 出 か け","灯 り の あ る 暮 ら し","音 の 広 場","ブ リ キ の 乗 り 物","夏 の 甘 味","カ プ セ ル 横 丁"};
  static readonly string[] shopCard={"館 内 地 図","磁 器 揃 い","麦 わ ら 帽 子","読 書 灯","ス テ レ オ","特 急 列 車","プリン・ア・ラ・モード","一 回　100 円"};
- void Cabinet29(Transform p,int f,float x,float z,Material band){
+ void Cabinet29(Transform p,int floor,float x,float z,Material band){
+  int f=Look67(floor);
   var bay=Group(p,"Window "+f,P(x,0,z));bay.localEulerAngles=P(0,90);
   BaseAt(bay,0,0,0);
   var shade29=Paint("432C23",.16f,23);var glow=Paint("FFE6A7",0,3);
@@ -34,7 +35,7 @@ public partial class PeelStudio {
   D(brass,0,2.465f,-.319f,3.71f,.038f,.055f);
   D(glow,0,2.448f,.17f,3.18f,.031f,.137f);
   Word(bay,showcaseNames[f],P(0,2.72f,-.345f),.19f);
-  Word(bay,(f+1)+"F",P(-1.516f,2.72f,-.346f),.157f);
+  Word(bay,(floor+1)+"F",P(-1.516f,2.72f,-.346f),.157f);
   Word(bay,"八花",P(1.52f,2.72f,-.346f),.131f);
   D(shade29,0,.459f,0,3.12f,.834f,1.13f);
   for(int k=-13;k<=13;k++)D(timber,k*.113f,.483f,-.58f,.098f,.644f,.046f);

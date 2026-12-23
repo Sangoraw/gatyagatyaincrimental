@@ -8,7 +8,7 @@ public partial class PeelStudio {
  readonly float[] press64=new float[11],click63=new float[11],doneAge64=new float[11],over64=new float[11];readonly bool[] shut64=new bool[11],gone64=new bool[11];
  int grab64=-1,near64=-1,closed64;float grabY64,top64=-1,push64,autoWait64;bool hand64;
  const float PushTime=.24f;
- float LidTime63=>Max(.36f,.60f/Sqrt(Speed63));
+ float LidTime63=>rush67?.26f:Max(.36f,.60f/Sqrt(Speed63));
  float LastPop63{get{float t=0;for(int i=0;i<laidOut;i++)t=Max(t,at63[i]);return t;}}
  void Lids64Clear(){grab64=near64=-1;closed64=0;top64=-1;push64=autoWait64=0;hand64=toned64=false;for(int i=0;i<11;i++){press64[i]=click63[i]=doneAge64[i]=over64[i]=0;shut64[i]=gone64[i]=false;}}
  // this lid is back and may be taken; a memory is looked at first
@@ -24,6 +24,7 @@ public partial class PeelStudio {
  int Next64{get{int id=-1;float x=9;for(int i=0;i<laidOut;i++)if(Ready64(i)&&Seat63(i).x<x){x=Seat63(i).x;id=i;}return id;}}
  void Take64(int i,float y){if(i<0)return;grab64=i;grabY64=y;press64[i]=.001f;Pitch63(tap,.32f,.75f+.06f*closed64);}
  void Shut63Input(float dt,bool real){
+  if(rush67){RushLids67(dt,!real||Input.GetMouseButton(0)||Input.GetKey(KeyCode.Space));if(real&&Input.GetMouseButton(0)){V m=Input.mousePosition;rushWave67=Min(1.5f,rushWave67+(m-rushMouse67).magnitude/Max(1,Screen.height)*4);rushMouse67=m;}return;}
   if(!real){autoWait64-=dt;if(autoWait64<=0&&Side63>LastPop63+LidTime63+(memory63>=0?1.4f:goldOpen63?.7f:.16f)){int n=Next64;if(n>=0){Take64(n,0);autoWait64=film63?.30f:.17f;}}return;}
   float x=Input.mousePosition.x/Max(1,Screen.width),y=Input.mousePosition.y/Max(1,Screen.height),radius=Size63/(5.05f*Tan(cam.fieldOfView*Deg2Rad/2)*2)*1.05f;bool held=Input.GetMouseButton(0),down=Input.GetMouseButtonDown(0);
   // a button still held from the pull counts again only after a stroke downwards
@@ -41,8 +42,8 @@ public partial class PeelStudio {
   Shut63Input(dt,real);bool all=true;
   for(int i=0;i<laidOut;i++){
    over64[i]=Lerp(over64[i],real&&i==near64&&press64[i]<=0&&Ready64(i)?1:0,1-Exp(-dt*16));
-   if(!shut64[i]&&press64[i]>0){press64[i]+=dt*Min(1.7f,Sqrt(Speed63))/PushTime;if(press64[i]>=1)Click64(i);}
-   if(shut64[i]&&!gone64[i]){doneAge64[i]+=dt;if(doneAge64[i]>=.13f)Hop64Go(i);}
+   if(!shut64[i]&&press64[i]>0){press64[i]+=dt*(rush67?2.6f:Min(1.7f,Sqrt(Speed63)))/PushTime;if(press64[i]>=1)Click64(i);}
+   if(shut64[i]&&!gone64[i]){doneAge64[i]+=dt;if(doneAge64[i]>=(rush67?.05f:.13f))Hop64Go(i);}
    if(!gone64[i])all=false;
   }
   if(!all)return false;
@@ -75,7 +76,7 @@ public partial class PeelStudio {
  }
 
  void Shut63Hud(){
-  if(prize<0||d.motion63==0||leave63>=0||jackpot63>.9f&&jackpot63<7.4f)return;
+  if(rush67||prize<0||d.motion63==0||leave63>=0||jackpot63>.9f&&jackpot63<7.4f)return;
   int open=Open64;
   if(open>0&&Side63>LastPop63+LidTime63*.8f){float y=memory63>=0?H-66:14;PatchAt(ticketBlue,new Rect(W/2-215,y,430,50));Txt(open>1?"ふたを 1個ずつ 押し込んで閉める　　あと "+open+" 個":"ふたを下へ押し込んで閉める",W/2-210,y+3,420,42,20,Paper);
    int n=near64>=0&&Ready64(near64)?near64:Next64;if(n>=0){V v=Lid64View(n);float up=Size63*.95f/(5.05f*Tan(cam.fieldOfView*Deg2Rad/2)*2),bob=9*Abs(Sin(Time.time*5));Txt("▼",v.x*W-30,(1-v.y-up)*H-88+bob,60,50,34,Sun);}}
@@ -84,7 +85,7 @@ public partial class PeelStudio {
 
  // ---- the basket for the empty ones
  struct Hop64{public Transform t;public MeshRenderer dye;public V from;public Q spin;public float u,wait,size;public int seat,tone;}
- const int Seats64=26;readonly Hop64[] hop64=new Hop64[40];Transform crate64;float crateKick64,crateAge64=99;int crateShown64,crateCount64;
+ const int Seats64=26;readonly Hop64[] hop64=new Hop64[48];Transform crate64;float crateKick64,crateAge64=99;int crateShown64,crateCount64;
  string ToneInk64(int tone)=>tone>=6?GoldInk63:colors[Clamp(tone,0,5)];
  V Crate64At{get{float half=5.05f*Tan(cam.fieldOfView*Deg2Rad/2)*cam.aspect;return P(Min(2.30f,half-.52f),-1.14f,.10f);}}
  V Seat64(int i){int layer=i/8,k=i%8;return P((k%4-1.5f)*.215f+(layer%2==0?0:.05f),.43f+layer*.175f,(k/4-.5f)*.30f+.02f*(k%2));}

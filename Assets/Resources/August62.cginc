@@ -70,8 +70,10 @@ float3 Sky62(float3 day,float2 uv,float3 ray){
  }
  return color;
 }
+float _Lamp63;
+// in the trial every floor is lit as the 8th; only the town beyond the windows keeps its own hour
 float3 Light62(float3 color,float3 w,float outside,float kind){
- float f=_Summer62;
+ float real=_Summer62,f=_Lamp63>.5&&outside<.5&&_SummerDeck<.5&&real>=0?7:real;
  if(f<0)return color;
  float west=1-smoothstep(-18,2,w.x);
  float3 tint=1;
@@ -93,7 +95,7 @@ float3 Light62(float3 color,float3 w,float outside,float kind){
    if(f==4)color+=west*_Flash62*float3(.146,.063,.025);
    if(f==3&&outside>.5)color*=float3(.44,.54,.67);
    if(f==2&&outside>.5)color=lerp(color,float3(.584,.58,.74),.28);
-   if(outside<.5 && w.y>=0 && w.y<3.8 && (f==1||f==5||f==7)){
+   if(outside<.5 && w.y>=0 && w.y<3.8 && (f==1||f==5||f==7) && (real==1||real==5||real==7||real==0)){
     float slope=f==7?.48:f==5?.142:.208;
     float z=w.z+(w.x+18)*(f==1?-.42:.28);
     float height=w.y+(w.x+18)*slope;
