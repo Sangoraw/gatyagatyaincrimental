@@ -11,19 +11,22 @@ public partial class PeelStudio {
  bool Fever68=>d.fuku68>0;
  float Pass68(int k)=>Fever68?.35f:d.floor==7?.25f:d.floor==6?.20f:d.floor==5?.17f:.155f;   // more balls on the way down, so fewer of a hundred get through
  int Dry68=>d.floor==7?26:d.floor==6?44:d.floor==5?64:80;
- int Full68=>d.jackpots63==0?75:d.floor==7?300:d.floor==6?1000:d.floor==5?1350:1550;
+ // somebody who takes it slowly sends fewer balls: from six and a half minutes after the last jackpot the old machine tips by itself, too
+ float Wait68=>Max(0,d.play63-d.lastWin68);
+ int Full68=>RoundToInt((d.jackpots63==0?75:d.floor==7?300:d.floor==6?1000:d.floor==5?1350:1550)*Lerp(1,.22f,(Wait68-390)/330));
+ float tiltSaid68=-1;
  int SwampSeen68(int balls)=>RoundToInt(balls*Min(1f,(float)SwampMax/SwampFull63));
  static readonly string[] heatInk68={"15524C","B3160E","C98A12"};
  int callHeat68;Material aura68;Transform auraForm68;
  int Heat68(bool win){float r=R63;return win?r<.50f?2:r<.85f?1:0:r<.05f?2:r<.30f?1:0;}
  string Third68(int heat,int pay)=>(heat==2?"激アツ！！　三段目　＋":heat==1?"あつい！　三段目　＋":"三段目！　＋")+pay.ToString("N0");
  void Tip68(float was){ // the weight has gone up by one ball
-  float now=Tilt63;if(jackpot63>=0||Fever68)return;
+  float now=Tilt63;if(tiltSaid68>=0)was=Min(was,tiltSaid68);tiltSaid68=now;if(jackpot63>=0||Fever68)return;
   if(was<1&&now>=1){Call63("台が傾ききった！　次は必ず入る",3);callHeat68=2;Voice63("creak",1,.85f);swampKick=5;if(menu==Page.None&&!AtDesk)Tell("屋上の台が傾ききった！　次に三段目へ行けば、必ず入る");}
   else if(was<.7f&&now>=.7f){Call63("台が大きく傾いた",2);Voice63("creak",.9f,1);swampKick=4;}
   else if(was<Lean63Start&&now>=Lean63Start){Call63("台が傾きはじめた",2);Voice63("creak",.8f,1.15f);swampKick=3;}
  }
- void FeverStart68(){d.chain68=feverTry68?d.chain68+1:1;feverTry68=false;d.fuku68=Fuku68;}
+ void FeverStart68(){d.chain68=feverTry68?d.chain68+1:1;feverTry68=false;d.fuku68=Fuku68;d.lastWin68=d.play63;tiltSaid68=0;}
  bool feverTry68;
  void FeverBall68(){feverTry68=d.fuku68>0;if(feverTry68)d.fuku68--;}
  void FeverLost68(){if(feverTry68&&d.fuku68==0)Call63(d.chain68>1?"福タイム　おわり　　"+d.chain68+" 連でした":"福タイム　おわり",2);feverTry68=false;}

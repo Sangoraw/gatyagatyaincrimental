@@ -139,6 +139,15 @@ public partial class PeelStudio {
     int id=NearbyLetter();Check(id>=0&&messages[id].Length==8,"a letter on the "+(f+1)+"th floor: "+id);TurnLetter(id);yield return end;Shot("k"+(f+1)+"-letter");NextLetter();Check(letter<0,"it is put away");eye=P(-5.4f,1.64f,-2.6f);Face(P(Lift,1.3f,2));for(int i=0;i<4;i++)NumaStep(1f/30);titleClock=toastTime=news=0;WalkCamera();ReflectFloor();yield return null;yield return end;Shot("k"+(f+1)+"-way");Check(!Blocked(P(Lift,1.64f,-1.5f))&&!Blocked(P(-11.3f,1.64f,-1.5f)),"the way to the stairs stays open");}
    Show(Page.Diary);yield return end;Shot("k-album");Show(Page.None);Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaW: a slow player is not left waiting (24 balls a minute on the 7th floor)
+  if(Arg63("-numaW")){
+   string gaps="";float most=0;foreach(bool help in new[]{false,true}){gaps="";most=0;float all=0;int n=0;
+    for(int run=0;run<16;run++){d=Fresh();d.boardSeed=71+run*6151;d.floor=d.bottom=6;d.jackpots63=2;d.returns63=9;wake63=9;rolls63.Clear();flying63=0;reach63=-1;star63=null;jackpot63=-1;swampOnWay=0;tiltSaid68=-1;int balls=0;
+     for(int g=0;g<26000&&d.jackpots63==2;g++){d.queue63=30;d.stored=0;int pot=d.pot63;Numa63(.05f);if(d.pot63>pot){balls+=d.pot63-pot;d.play63=help?balls*2.5f:0;}}
+     float t=balls*2.5f/60;gaps+=" "+t.ToString("0.0");most=Max(most,t);all+=t;n++;if(run%4==3)yield return null;}
+    Debug.Log("SLOW "+(help?"with":"without")+" the help: mean "+(all/n).ToString("0.0")+" longest "+most.ToString("0.0")+" |"+gaps);}
+   Check(most<14.5f,"the longest wait of a slow player is "+most.ToString("0.0")+" minutes");Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};
