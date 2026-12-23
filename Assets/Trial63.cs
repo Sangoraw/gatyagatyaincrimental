@@ -23,7 +23,7 @@ public partial class PeelStudio {
  int Core63(int f)=>d.item63[First63(f)];
  int Items63{get{int n=0;foreach(int v in d.item63)n+=v;return n;}}
  int Kinds63{get{int n=0;foreach(int v in d.item63)if(v>0)n++;return n;}}
- float Mult63=>Pow(1.07f,d.up63[0])*(1+.05f*Items63+.1f*Replied68)*(Core63(0)>0?2:1);
+ float Mult63=>Pow(1.07f,d.up63[0])*(1+.05f*Items63+.1f*Replied68+.25f*Giants68)*(Core63(0)>0?2:1);
  // what a capsule holds on each floor: twice as much per floor at first, then less steeply, so that the purse never reaches its limit
  static readonly int[] base63={560,380,250,160,100,52,26,13};
  int Base63=>base63[Depth68];
@@ -69,7 +69,7 @@ public partial class PeelStudio {
   for(int k=0;k<Cells;k++)a.stack[k]=a.stack[k].Substring(0,a.heights[k]);
   a.done=Skip63;a.auto=false;a.rule67=1;old67=false;
  }
- bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
+ bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
   saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
@@ -357,7 +357,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);}
+  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);}
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();
@@ -441,7 +441,7 @@ public partial class PeelStudio {
  void Shelf63Page(float x,float y){
   int rows=ItemKinds63/6;if(shelfTop68<0)shelfTop68=Clamp(7-d.floor-1,0,rows-4);
   if(shelfTop68>0&&Btn("▲ 上の階",x+338,y+6,84,30))shelfTop68=Max(0,shelfTop68-2);if(shelfTop68<rows-4&&Btn("▼ 下の階",x+428,y+6,84,30))shelfTop68=Min(rows-4,shelfTop68+2);
-  Txt("見つけた品　"+Kinds63+" / "+ItemKinds63+"　コイン ＋"+(5*Items63+10*Replied68)+"%",x,y-9,510,32,17,BoardInk,true);
+  Txt("見つけた品　"+Kinds63+" / "+ItemKinds63+"　コイン ＋"+(5*Items63+10*Replied68+25*Giants68)+"%",x,y-9,510,32,17,BoardInk,true);
   for(int r=0;r<4;r++){int f=shelfTop68+r;
    Txt((8-f)+"階　"+departments[7-f],x,y+30+r*103,300,24,15,RedInk,true);
    for(int i=0;i<6;i++){
@@ -487,7 +487,7 @@ public partial class PeelStudio {
   if(Btn(sure?"もう一度押すと消えます":"最初から遊ぶ",x+346,y+360,250,56,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
  }
  void Restart63(){
-  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;later68=-1;trayLevel68=-1;lostAge68=99;
+  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
   mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 

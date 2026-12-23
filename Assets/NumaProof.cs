@@ -221,6 +221,14 @@ public partial class PeelStudio {
     }
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaQ: the giant capsule of every floor
+  if(Arg63("-numaGi")){
+   for(int f=7;f>=0;f--){trial=true;int first=f==7?Skip63:Goal(f+1),cut=first+(Goal(f)-first)*6/10;trial=false;StageTower(cut,f);trial=true;d.floor=d.visited=d.bottom=f;d.rooftop=false;RoofVisit(false);SyncDeck();
+    BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;Stand(GiantAt+P(-3.6f,1.64f,-1.9f),GiantAt+P(0,1.1f,1.2f));Check(GiantDue68(f),"due on "+(f+1)+" at "+Progress68(f));int at=0;long had=d.coins;
+    for(int k=0;k<60*9;k++){NumaStep(1f/60);Giant68Tick(1f/60);if(f==7&&(k==30||k==60||k==100)){yield return end;titleClock=toastTime=news=0;Shot("g8-in"+k);}if(giantAge68>3.2f&&giantBurst68<0&&k%14==0){PullGiant68();if(giantPull68==4){yield return end;Shot("g"+(f+1)+"-pull");}at=k;}if(giantBurst68>=0&&k>at){int m=RoundToInt(giantBurst68*60);if(m==20||m==66||m==130){titleClock=toastTime=news=0;yield return end;Shot("g"+(f+1)+"-b"+m);}}}
+    Check(GiantGot68(f)&&d.coins>had&&Valid63(d)&&giantBurst68<0,"opened on "+(f+1));Check(Blocked(GiantAt+V.up*1.64f),"the stand is solid");yield return end;titleClock=toastTime=news=0;Shot("g"+(f+1)+"-stand");}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};

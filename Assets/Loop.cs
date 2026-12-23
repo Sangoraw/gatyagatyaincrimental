@@ -104,7 +104,7 @@ public partial class PeelStudio {
  bool Blocked(V p){
   if(d.rooftop)return RoofBlock(p);if(tour)return MallBlock(p);
   bool Inside(float x,float z,float w,float depth)=>Abs(p.x-x)<w&&Abs(p.z-z)<depth;
-  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.78f,.40f,1.46f,1.12f)||(P(p.x,0,p.z)-RigAt).sqrMagnitude<4.62f||InBox66(p-RigAt):Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||HelperBlock68(p)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
+  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.78f,.40f,1.46f,1.12f)||(P(p.x,0,p.z)-RigAt).sqrMagnitude<4.62f||InBox66(p-RigAt):Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||HelperBlock68(p)||GiantBlock68(p)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
   if(Inside(.67f,.61f,1.82f,.91f)||d.annex&&Inside(.67f,.61f+Far,1.82f,.91f))return true;
   return InStock(p);
  }
@@ -134,6 +134,7 @@ public partial class PeelStudio {
   if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),Lit63&&d.floor==Last63?Last63+"階は工事中　試作の結果を見る":CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
   if(d.floor<7)Test(9,P(Lift,1.44f,11.84f),P(2.7f,4,1.37f),(d.floor+2)+"階へ戻る");
   lostAim68=false;if(trial&&!d.rooftop)for(int i=0;i<LostEach68;i++)if(Lost68Here(i)&&(lostAt68[d.floor*LostEach68+i]-eye).sqrMagnitude<42){float was=best;Test(13+i,lostAt68[d.floor*LostEach68+i]+V.up*.36f,P(1.05f,1.05f,1.05f),"落とし物をひらく");if(best<was)lostAim68=true;}
+  if(trial&&!d.rooftop&&giantIn68&&giantBurst68<0&&giantAge68>2.6f)Test(20,GiantAt+V.up*.95f,V.one*1.8f,"大玉を引っぱる　連打");
   if(d.floor==0)Test(10,P(0,1.5f,-7.8f),P(5,3,.5f),"正面玄関");
   if(big59&&big59.gameObject.activeInHierarchy){
    var localRay=new Ray(big59.InverseTransformPoint(r.origin),big59.InverseTransformDirection(r.direction));
@@ -163,6 +164,7 @@ public partial class PeelStudio {
    else {Save();TurnLetter(FinalTicket);}
    return;
   }
+  if(target==20){PullGiant68();return;}
   if(target>=13&&target<13+LostEach68){PickLost68(target-13);return;}
   if(target==7){Show(Page.Bingo);return;}
   if(target==11){SendShells63();return;}

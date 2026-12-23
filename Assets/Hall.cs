@@ -105,7 +105,7 @@ public partial class PeelStudio {
   Machine(vendor,rose,2);
   Round(vendor,navy,0,2.25f,0,1.59f,.37f,.16f,.13f);Word(vendor,"アビリティガチャ",P(0,2.26f,-.088f),.147f);}
   InitPile();LineModel();BuildBingo();
-  BakeFixtures();if(trial){Shelf63(world);MakeLost68();}
+  BakeFixtures();if(trial){Shelf63(world);MakeLost68();MakeGiant68();}
   PlayerLens();
  }
  void PlayerLens(){
