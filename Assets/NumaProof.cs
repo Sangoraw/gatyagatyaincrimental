@@ -158,6 +158,15 @@ public partial class PeelStudio {
      float fps=n/2f;low=Min(low,fps);Debug.Log("SPEED "+(f+1)+"F "+(healed==1?"healed":"closed")+" view "+k+": "+fps.ToString("0")+" fps, slowest frame "+(worst*1000).ToString("0.0")+" ms, "+Screen.width+"x"+Screen.height);}}
    Check(low>60,"every floor draws faster than 60 a second: "+low.ToString("0"));Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaV: the roof camera stays in front of the machine whatever happens, also when one ball after another reaches the third bowl
+  if(Arg63("-numaV")){
+   d.returns63=9;wake63=9;d.jackpots63=2;d.floor=d.bottom=6;Show(Page.Bingo);float close=99;int seen=0;var used=new System.Collections.Generic.HashSet<int>();string where="";
+   for(int run=0;run<4;run++){d.boardSeed=33+run*977;d.pot63=run*200;rolls63.Clear();flying63=0;reach63=-1;star63=null;jackpot63=-1;swampOnWay=0;
+    for(int g=0;g<9000;g++){d.queue63=40;d.stored=0;d.fuku68=run>1?Fuku68:d.fuku68;Numa63(1f/30);Director63(1f/30);used.Add(shot63);seen++;
+     for(int k=0;k<3;k++){V n=Quaternion.Euler(-BowlLean,0,0)*V.up,off=shotAt63-bowlAt[k];float height=V.Dot(off,n);float flat=(off-n*height).magnitude;if(flat<bowlR[k]+.35f&&height<close){close=height;where="shot "+shot63+" bowl "+k+" age "+cutAge63.ToString("0.0");}}}
+    yield return null;}
+   Debug.Log("ROOF CAMERA "+seen+" moments, shots "+string.Join(",",used)+", nearest over a plate "+close.ToString("0.00")+" ("+where+")");Check(close>.9f,"the roof camera never goes into or behind a plate");Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};

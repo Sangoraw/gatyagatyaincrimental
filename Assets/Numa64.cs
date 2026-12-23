@@ -79,10 +79,10 @@ public partial class PeelStudio {
    case 1:at=P(ball.x*.35f-.5f,Lerp(14.6f,ball.y,.5f)-.4f,-9.8f);to=P(ball.x*.55f,Lerp(14.4f,ball.y,.55f)-.2f,0);fov=44;break;
    case 2:side=-1;at=bowlAt[0]+P(-1.2f,3.5f,-7.2f);to=V.Lerp(bowlAt[0],ball,.3f);fov=40;break;
    case 3:at=bowlAt[1]+P(2.7f,3.4f,-6.0f);to=V.Lerp(bowlAt[1],ball,.3f);fov=40;break;
-   case 5:at=bowlAt[2]+P(2.6f*Cos(cutAge63*.22f),4.0f-.12f*cutAge63,-7.0f+.18f*cutAge63);to=V.Lerp(bowlAt[2],ball,.35f);fov=42;break;
-   case 6:{V hole=BowlPoint(2,HoleRing(2),HoleAngle(2,0),0);at=hole+P(.55f-.08f*cutAge63,1.75f,-2.6f+.16f*cutAge63);to=V.Lerp(hole,ball,.45f);fov=44-2.2f*Min(4,cutAge63);break;}
+   case 5:at=bowlAt[2]+P(2.6f*Cos(cutAge63*.22f),4.0f-.12f*Min(9,cutAge63),-7.0f+.18f*Min(9,cutAge63));to=V.Lerp(bowlAt[2],ball,.35f);fov=42;break;
+   case 6:{V hole=BowlPoint(2,HoleRing(2),HoleAngle(2,0),0);at=hole+P(.55f-.08f*Min(6,cutAge63),1.75f,-2.6f+.16f*Min(6,cutAge63));to=V.Lerp(hole,ball,.45f);fov=44-2.2f*Min(4,cutAge63);break;}
    case 10:{V hole=BowlPoint(2,HoleRing(2),HoleAngle(2,b.hole),0);at=hole+P(.2f,2.7f,-4.2f);to=V.Lerp(hole,ball,b.u>.46f?.55f:.1f);fov=b.u<.46f?40-14*b.u:46;break;}
-   case 7:at=shotAt63+P(0,-dt*.5f,-dt);to=V.Lerp(shotTo63,ball,.12f);fov=52;break;
+   case 7:at=shotAt63+(cutAge63<3?P(0,-dt*.5f,-dt):V.zero);to=V.Lerp(shotTo63,ball,.12f);fov=52;break;
    case 8:{V hole=BowlPoint(2,HoleRing(2),0,0);at=hole+P(0,1.4f,-2.0f);to=hole;fov=40-10*jackpot63;break;}
    case 9:{float s=jackpot63-.8f;at=P(1.1f*Sin(s*.6f),2.5f+.10f*s,-9.4f-.25f*s);to=P(0,3.9f+.25f*s,0);fov=68;break;}
    default:{float t=Time.time*.07f;at=P(-3.4f+1.6f*Sin(t),6.4f+.5f*Sin(t*1.7f),-18.5f);to=P(.3f,9.9f,0);fov=56;break;}
