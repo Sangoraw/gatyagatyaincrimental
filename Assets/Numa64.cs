@@ -120,7 +120,7 @@ public partial class PeelStudio {
  }
  void Hut63Look(){
   float beat=jackpot63>=0?13:reach63==2?7:reach63==1?4:1.5f;
-  for(int i=0;i<3;i++){bool lit=wake63>.5f&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*15)%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
+  for(int i=0;i<3;i++){bool lit=wake63>.5f&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*(d.calm63?3:15))%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
   LeftSign63();string pot="貯まった賞金　"+Coin68(PotShown63)+" コイン";potText64.gameObject.SetActive(menu!=Page.Bingo);if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
  }
  int PotShown63=>jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:RoundToInt(Min(1.9e9f,d.potCoin63));

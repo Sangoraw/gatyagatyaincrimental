@@ -285,7 +285,7 @@ public partial class PeelStudio {
   Run(top63);Run(low63);
  }
  void Clear63(){
-  sweep63=leave63=-1;unswept63=coins63=sinceSweep63=0;hold63=0;memory63=-1;System.Array.Clear(level63,0,level63.Length);
+  hitY63=hitV63=0;sweep63=leave63=-1;unswept63=coins63=sinceSweep63=0;hold63=0;memory63=-1;System.Array.Clear(level63,0,level63.Length);
   foreach(var c in coin63)c.t.gameObject.SetActive(false);foreach(var h in top63)h.t.gameObject.SetActive(false);foreach(var h in low63)h.t.gameObject.SetActive(false);
   foreach(var t in item63)t.gameObject.SetActive(false);foreach(var g in glow63)g.gameObject.SetActive(false);foreach(var g in halo63)g.gameObject.SetActive(false);foreach(var g in rays63)g.gameObject.SetActive(false);
   RushDrop67();rushRays67.gameObject.SetActive(false);rushBells67=0;tray63.gameObject.SetActive(false);Lids64Clear();crate64.gameObject.SetActive(false);foreach(var h in hop64)h.t.gameObject.SetActive(false);
@@ -407,8 +407,8 @@ public partial class PeelStudio {
  void Gain63Draw(){
   if(gainAge63>1.5f||gain63<1)return;float a=gainAge63,pop=1+.42f*Exp(-a*13)*Cos(a*34),out63=Clamp01((a-1.15f)/.35f);
   int size=RoundToInt(Min(78,38+5*gainPops63+3.2f*Log(1+gain63,2))*pop*(1-.3f*out63));if(size<8||out63>=1)return;
-  bool board63=jackpot63>=0&&jackpot63<7.4f;bool card=memory63>=0&&prize>=0;float x=W*(card?.80f:.5f),y=H*(board63?.41f:card?.30f:.255f)-14*Smooth(a*3)-30*out63;if(card)size=Min(size,46);string say="+"+Coin68(RoundToInt(gain63));Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
-  if(gainPops63>1)InkLabel(gainPops63+" 個",Min(W-110,x+size*(1.1f+.36f*Coin68(RoundToInt(gain63)).Length)),y-4,160,44,24,"FF8A5A",-6);
+  bool board63=jackpot63>=0&&jackpot63<7.4f;bool card=memory63>=0&&prize>=0;float x=W*(card?.80f:.5f),y=H*(board63?.41f:card?.30f:.255f)-14*Smooth(a*3)-30*out63;if(card)size=Min(size,46);string say="+"+Coin68(RoundToInt(Min(gain63,2e9f)));Swell63(say,x,y,size,68,"3A1610");Swell63(say,x-3,y-5,size,68,gainPops63>=3?"FFE45A":"FFF3C4");
+  if(gainPops63>1)InkLabel(gainPops63+" 個",Min(W-110,x+size*(1.1f+.36f*Coin68(RoundToInt(Min(gain63,2e9f))).Length)),y-4,160,44,24,"FF8A5A",-6);
  }
  void DeskHud63(){
   if(!rush67&&rushOver67>2.5f||rush67&&rushAge67>1.1f)Gain63Draw();Gold63Hud();Tough68Hud();Tray68Hud();Rush67Hud();
@@ -495,7 +495,7 @@ public partial class PeelStudio {
  }
  void Restart63(Ledger lap=null){
   var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;if(lap!=null)KeepLap68(lap);orderSay68=orderDone68=99;orderStep68=99;feverTry68=false;againTill68=0;fullSeen68=-1;later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
-  mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
+  mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;foreach(var f in spill63)f.t.gameObject.SetActive(false);gate63.localPosition=P(0,2.62f,-1.58f);RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 
  // ---------------------------------------------------------------- the check: play both floors by itself

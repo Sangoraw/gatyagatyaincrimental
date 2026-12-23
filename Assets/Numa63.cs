@@ -243,7 +243,7 @@ public partial class PeelStudio {
   Care63();swampKick*=Exp(-dt*7);if(jackpot63<0||jackpot63>5.4f)Swamp63(SwampSeen68(d.pot63));Aura68();
   lean63=Lerp(lean63,Tilt63,1-Exp(-dt*1.6f));numaBody.localEulerAngles=P(0,0,-1.9f*lean63+.16f*swampKick*Sin(Time.time*40));bowl63[2].localEulerAngles=P(-BowlLean-3.5f*lean63,0,0);
   float beat=jackpot63>=0?14:reach63==2?7:Fever68?9:reach63==1?4:1.6f;
-  for(int i=0;i<3;i++){bool lit=wake63>.5f+.45f*i&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*16)%2==0;lamps63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
+  for(int i=0;i<3;i++){bool lit=wake63>.5f+.45f*i&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*(d.calm63?3:16))%2==0;lamps63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
   float g=(wake63>1.9f?1:.25f)*(.75f+.25f*Sin(Time.time*(reach63==2?15:4)));fuku63.SetColor("_Tint",new Color(1*g,.80f*g,.22f*g));
  }
  // ---- everything pours out

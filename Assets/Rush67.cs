@@ -41,15 +41,17 @@ public partial class PeelStudio {
   RushFill67();dirty=true;if(RushHeat67>.3f)Pitch63(grandChime,.35f*RushHeat67,1.5f);
  }
  void RushEnd67(){
-  rush67=false;rushOver67=0;rushOut67=Needed==0&&d.bag.Count==0;d.rushes67++;d.rushBest67=Max(d.rushBest67,rushCount67);dirty=true;
+  rush67=false;d.rush67=0;rushOver67=0;rushOut67=Needed==0&&d.bag.Count==0;d.rushes67++;d.rushBest67=Max(d.rushBest67,rushCount67);dirty=true;
   float loud=.55f+.45f*RushHeat67;Pitch63(bell,.8f*loud,1);Pitch63(sparkle,.8f*loud,1);Open63Voice("coins",.9f*loud,1);if(RushHeat67>.3f)Open63Voice("omake",.8f*loud,1);StartSweep63();
  }
  // getting up half way keeps what is left of it
- void RushDrop67(){if(!rush67)return;rush67=false;d.rush67=Clamp(RoundToInt(RushNeed67*Clamp01(rushLeft67/RushTime67)),0,RushNeed67);rushOver67=99;}
+ void RushDrop67(){if(!rush67)return;rush67=false;d.rush67=RushRest67;rushOver67=99;}
+ // kept in the save all the while, so quitting in the middle of it costs nothing
+ int RushRest67=>Clamp(RoundToInt(RushNeed67*Clamp01(rushLeft67/RushTime67)),0,RushNeed67);
  float RushEnter67(){return rushAge67<.05f?-1.0f:rushOver67<.05f?-2.0f:rush67?-.02f:-.13f;}
  void RushTick67(float dt){
   rushAge67+=dt;rushOver67+=dt;rushWave67*=Exp(-dt*7);
-  if(rush67&&rushAge67>1.0f)rushLeft67-=dt;
+  if(rush67&&rushAge67>1.0f)rushLeft67-=dt;if(rush67)d.rush67=RushRest67;
   if(rushBells67>0){rushRing67-=dt;if(rushRing67<=0){rushRing67=.105f;rushBells67--;Pitch63(bell,.62f,rushBells67%2==0?1.62f:1.44f);}}
   float want=rush67&&!d.calm63?1:rushOver67<1.6f&&!d.calm63?1-rushOver67/1.6f:0;
   bool on=want>.01f&&AtDesk;if(rushRays67.gameObject.activeSelf!=on)rushRays67.gameObject.SetActive(on);

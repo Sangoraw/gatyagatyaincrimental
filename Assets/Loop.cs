@@ -158,6 +158,7 @@ public partial class PeelStudio {
   if(target==8&&!CanDown&&opening==0){Show(Page.Gate);return;}
   if(target==8||target==9){StartRide(target==8?-1:1);return;}
   if(target==10){
+   if(trial&&(opening!=0||recall68>=0||later68>=0))return;
    if(trial&&!Lit63){if(!Gate63())Tell(NoGate68);}
    else if(trial&&d.finish)OpeningRoof();
    else if(Left>0||Loose>0)Tell("残りを開封し、空の殻を返却しよう");

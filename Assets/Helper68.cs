@@ -47,7 +47,7 @@ public partial class PeelStudio {
   bool on=Helper68On&&!d.rooftop;if(on&&helper68==null)HelperMake68();if(helper68==null)return;
   bool see=on&&!riding;if(helper68.root.gameObject.activeSelf!=see){helper68.root.gameObject.SetActive(see);helperBox68.gameObject.SetActive(see);}if(!see)return;
   if(!helperOut68){helperOut68=true;if(d.helperMet68==0){d.helperMet68=1;dirty=true;Tell("青い腕のロボットが、開封台の横で手伝いはじめた！");}Voice63("robo",.9f);helperStep68=0;helperAge68=0;helperGoal68=P(3.0f,0,1.5f);}
-  d.helper68=Clamp(d.helper68,0,Max(0,Needed));bool work=d.floor==d.bottom&&opening==0&&HelperRoom68>0;
+  if(d.floor==d.bottom)d.helper68=Clamp(d.helper68,0,Max(0,Needed));bool work=d.floor==d.bottom&&opening==0&&HelperRoom68>0;
   helperAge68+=dt;float swing=0,reach=0;V to=helperGoal68-helperAt68;to.y=0;bool there=to.magnitude<.05f;
   switch(helperStep68){
    case 0: // on the way to the heap, or waiting beside the crate
