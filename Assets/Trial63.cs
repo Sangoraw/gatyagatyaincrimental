@@ -455,8 +455,9 @@ public partial class PeelStudio {
  int Deep63=>trial?Max(Last63,d.bottom):d.bottom;
  void Rest63(float dt){
   if(!Lit63||d.ended63||opening!=0||riding||AtDesk||menu!=Page.None||jackpot63>=0||letter>=0||recall68>=0)return;
-  rest63+=dt;if(rest63>11){d.ended63=true;dirty=true;Save();Show(Page.Gate);}
+  rest63+=dt;if(rest63>25&&NearbyLetter()<0){d.ended63=true;dirty=true;Save();Show(Page.Gate);}
  }
+ float sureTill68;   // starting again throws the save away: it takes a second press
  void Result63(){
   float x=W/2-330,y=H/2-222;
   Pad(0,0,W,H,"122625",.5f,0);Pad(x,y,660,444,"133F3E",.99f,14);
@@ -466,8 +467,9 @@ public partial class PeelStudio {
   string[] left={"遊んだ時間","開けたカプセル","かせいだコイン","金のカプセル","見つけた品","強化した回数"};
   string[] right={min+" 分 "+((int)d.play63%60)+" 秒",(d.done-Skip63).ToString("N0")+" 個",(d.earned63+d.board63).ToString("N0"),d.gold63+" 個",Kinds63+" / "+ItemKinds63+" 種類（"+Items63+" 個）",d.buys63+" 回"};
   for(int i=0;i<6;i++){Txt(left[i],x+110,y+112+i*39,230,38,19,Paper,true);Txt(right[i],x+330,y+112+i*39,260,38,21,Sun,true);}
-  if(Btn("もう少し続ける",x+64,y+360,250,56)){Show(Page.None);return;}
-  if(Btn("最初から遊ぶ",x+346,y+360,250,56,true,true)){Restart63();}
+  bool sure=Time.unscaledTime<sureTill68;
+  if(Btn("もう少し続ける",x+64,y+360,250,56,true,!sure)){sureTill68=0;Show(Page.None);return;}
+  if(Btn(sure?"もう一度押すと消えます":"最初から遊ぶ",x+346,y+360,250,56,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
  }
  void Restart63(){
   var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;
@@ -544,7 +546,7 @@ public partial class PeelStudio {
    if(trips%6==0)yield return null;
   }
   if(reel){Application.Quit(0);yield break;}
-  toastTime=0;Check(Gate63()&&opening==Last63,"the last shutter opens");for(int i=0;i<170;i++){SlideDoor(1f/30);if(i==70||i==110)Shot("29-heal7-"+i);}Check(Restored&&Lit63&&HasPhoto(Last63)&&d.bottom==Last63-1,"the last floor lit");Face(P(6,1.4f,6));Shot("29-lit7");for(int i=0;i<400&&menu==Page.None;i++)Rest63(1f/30);Check(menu==Page.Gate&&d.ended63,"result page");StartRide(-1);Check(!riding,"the floor below stays shut");Shot("30-result");Show(Page.None);
+  toastTime=0;Check(Gate63()&&opening==Last63,"the last shutter opens");for(int i=0;i<170;i++){SlideDoor(1f/30);if(i==70||i==110)Shot("29-heal7-"+i);}Check(Restored&&Lit63&&HasPhoto(Last63)&&d.bottom==Last63-1,"the last floor lit");Face(P(6,1.4f,6));Shot("29-lit7");for(int i=0;i<900&&menu==Page.None;i++)Rest63(1f/30);Check(menu==Page.Gate&&d.ended63,"result page");StartRide(-1);Check(!riding,"the floor below stays shut");Shot("30-result");Show(Page.None);
   eye=wheel+P(-.6f,.29f,-3.6f);Face(wheel);Shot("31-shelf-end");
   Check(Core63(6)>0&&Core63(7)>0&&Core63(5)>0&&Core63(4)>0&&Kinds63>=18,"both memories and most things found: "+Kinds63);
   // saving: a broken main file goes back one step and says so; both broken starts over and keeps the pieces
