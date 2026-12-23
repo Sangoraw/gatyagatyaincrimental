@@ -75,7 +75,7 @@ public partial class PeelStudio {
   }
   col=chosenC;layer=chosenY;
   void Test(int c,int j){
-   float ds=(Current58(c,j)-centre).sqrMagnitude;
+   float ds=(Current58(c,j)-centre).sqrMagnitude;if(pickTone68>=0&&d.stack[c][j]-'0'!=pickTone68)ds+=7;
    if(ds>=closest)return;
    closest=ds;chosenC=c;chosenY=j;
   }

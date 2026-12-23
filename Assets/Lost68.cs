@@ -57,7 +57,7 @@ public partial class PeelStudio {
  void Lost68Hud(){
   if(d.rooftop||riding||opening!=0||AtDesk||menu!=Page.None)return;
   if(lostAge68<4.6f&&lostItem68>=0){
-   float a=Smooth(lostAge68/.3f)*Smooth((4.6f-lostAge68)/.35f),w=640,h=118,x=W/2-w/2,y=76;int id=lostItem68,e=Entry63(id);
+   float a=Smooth(lostAge68/.3f)*Smooth((4.6f-lostAge68)/.35f),w=CardW68,h=118,x=CardX68(w),y=76;int id=lostItem68,e=Entry63(id);
    Pad(x+4,y+6,w,h,"2A1410",.45f*a,6);Pad(x,y,w,h,"F7EBCD",a,6);Pad(x,y,9,h,"C5342B",a,3);
    if(a>.6f){Txt(itemName63[id]+(lostNew68?"":"　 "+d.item63[id]+"つ目"),x+26,y+9,w-190,38,24,"843428",true);Txt(itemDate63[id][e],x+w-176,y+12,160,32,16,"7A5A48");Txt(itemLine63[id][e],x+26,y+48,w-46,34,19,"412D22",true);
     Txt("落とし物の中から　　もらえるコイン ＋5%　　＋"+Coin68(lostPay68)+" コイン",x+26,y+h-34,w-46,28,16,"1F6B66",true);}

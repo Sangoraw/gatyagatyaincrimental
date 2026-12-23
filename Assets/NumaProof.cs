@@ -222,6 +222,16 @@ public partial class PeelStudio {
     }
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaOrder: the loudspeakers ask for a colour
+  if(Arg63("-numaOrder")){
+   for(int f=7;f>=0;f--){int first=f==7?Skip63:Goal(f+1);trial=false;StageTower(first+(Goal(f)-first)*3/10,f);trial=true;d.floor=d.visited=d.bottom=f;d.rooftop=false;RoofVisit(false);d.up63[1]=(7-f)*3;d.up63[3]=Min(7,7-f);SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;rushOver67=99;orderDone68=99;Stand(P(-4.2f,1.64f,1.6f),P(-1.2f,1.1f,8));
+    for(int i=0;i<30&&!Order68;i++)Order68Tick(.1f);Check(Order68&&Valid63(d),"asked on "+(f+1)+": "+orderText68+" "+d.orderNeed68+" of "+BagMax);orderSay68=1;yield return end;Shot("o"+(f+1)+"-ask");
+    long had=d.coins;int clicks=0,other=0,want=d.orderNeed68,piled=Piled;orderSay68=9;
+    while(Order68&&clicks++<60){int id=-1;for(int i=0;i<exposed.Count;i++)if(exposed[i].tone==d.orderTone68){id=i;break;}if(id<0){id=0;other++;}if(d.bag.Count>=BagMax){d.done+=d.bag.Count;d.bag.Clear();}Pick(id);BuildPile();if(clicks==1){yield return end;Shot("o"+(f+1)+"-some");}}
+    Check(!Order68&&d.orders68==1&&d.coins>had&&d.coins-had==orderPay68&&Valid63(d)&&SoundSave(d),"filled on "+(f+1)+" in "+clicks+" picks, "+(piled-Piled)+" taken for "+want);orderDone68=1;toastTime=0;yield return end;Shot("o"+(f+1)+"-thanks");
+    Order68Tick(.1f);Check(!Order68,"not at once again");d.orderNeed68=5;d.orderHave68=1;d.bottom=f-1;Order68Tick(.1f);Check(!Order68,"the light ends it");}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaLap: the summer once more
   if(Arg63("-numaLap")){
    trial=false;StageTower(Count,0);trial=true;d.done=Count;d.pending=d.stored=d.sent=0;d.floor=0;d.bottom=-1;d.finish=d.ended63=true;d.memories=255;d.lost68=(1<<24)-1;d.big68=255;d.coins=1900000000;d.play63=5000;d.opens63=4000;d.helperMet68=1;for(int i=0;i<ItemKinds63;i++){d.item63[i]=1+i%4;d.home68[i]=i%6>0&&i%3==0?2:0;}for(int i=0;i<Ups63;i++)d.up63[i]=Min(20,upMax63[i]);RoofVisit(false);SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;Show(Page.Gate);yield return end;yield return end;Shot("lap-result");

@@ -69,7 +69,7 @@ public partial class PeelStudio {
   for(int k=0;k<Cells;k++)a.stack[k]=a.stack[k].Substring(0,a.heights[k]);
   a.done=Skip63;a.auto=false;a.rule67=1;old67=false;
  }
- bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
+ bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.orderTone68>=0&&a.orderTone68<6&&a.orderNeed68>=0&&a.orderNeed68<=60&&a.orderHave68>=0&&a.orderHave68<=a.orderNeed68&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
   saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
@@ -357,7 +357,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);FullShelf68Tick();}
+  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);Order68Tick(dt);FullShelf68Tick();}
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();
@@ -493,7 +493,7 @@ public partial class PeelStudio {
   if(Btn(sure?"もう一度押すと消えます":"最初から遊ぶ",x+346,y+360,250,56,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
  }
  void Restart63(Ledger lap=null){
-  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;if(lap!=null)KeepLap68(lap);fullSeen68=-1;later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
+  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;if(lap!=null)KeepLap68(lap);orderSay68=orderDone68=99;orderStep68=99;fullSeen68=-1;later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
   mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 

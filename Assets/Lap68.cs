@@ -13,7 +13,7 @@ public partial class PeelStudio {
  float Lap68=>1+.5f*Min(d.lap68,LapMost68);
  bool CoreDue68(int first)=>d.lap68>0?(d.core68&(1<<d.floor))==0:d.item63[first]==0;
  // in a later summer the line that was read least comes first
- int Unread68(int first,int id){if(d.lap68==0||Next(100)>=80)return id;for(int k=0;k<5;k++){int c=first+1+k;if(d.item63[c]<d.item63[id])id=c;}return id;}
+ int Unread68(int first,int id){if(d.lap68==0||Next(100)>=96)return id;for(int k=0;k<5;k++){int c=first+1+k;if(d.item63[c]<d.item63[id])id=c;}return id;}
  // the shelf when every line has been read: a row of lamps round the sign, a ribbon, and one word about it
  Transform fullShelf68;Material fullLamp68;int fullSeen68=-1;
  void MakeFullShelf68(Transform shelf){

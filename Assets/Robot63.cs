@@ -24,7 +24,7 @@ public partial class PeelStudio {
  IEnumerator Robot63(){
   Application.runInBackground=true;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;Time.captureFramerate=20;Input.on=true;muted=true;
   const float Beat=.05f;string dir=Path.Combine(Folder,"Robot");Directory.CreateDirectory(dir);{int seed=1;foreach(string s in System.Environment.GetCommandLineArgs())if(s.StartsWith("-seed"))int.TryParse(s.Substring(5),out seed);UnityEngine.Random.InitState(seed);}
-  float lostTry=0,giantTry=0;int lostOn=-1;bool look66=false;int watched66=0;float planAge=99,t=0,wait=1.2f,stuck=0,nextShot=0,nextPeek=70,press=0,watch=0,idle=0,lastChange=0;V last=eye;int shots=0,frames=0,buys=0,lastJack=0,lastReach=0,lastOpen=0;string log="";V detour=V.zero;float detourTime=0;long state0=0;
+  int orders0=0;float lostTry=0,giantTry=0;int lostOn=-1;bool look66=false;int watched66=0;float planAge=99,t=0,wait=1.2f,stuck=0,nextShot=0,nextPeek=70,press=0,watch=0,idle=0,lastChange=0;V last=eye;int shots=0,frames=0,buys=0,lastJack=0,lastReach=0,lastOpen=0;string log="";V detour=V.zero;float detourTime=0;long state0=0;
   void Say(string s){log+=(t/60).ToString("0.0")+" min  "+s+"\n";Debug.Log("ROBOT "+(t/60).ToString("0.0")+" min "+s);}
   void Key(KeyCode k){Input.down.Add(k);}
   var avoid=new List<Vector4>();int chase=-1;float chased=0;
@@ -95,6 +95,7 @@ public partial class PeelStudio {
     continue;}
    Input.m0=false;
    if(!d.rooftop&&giantIn68&&giantBurst68<0&&giantTry<40){giantTry+=Beat;V g=GiantAt+V.up*.95f;V fl=g-eye;fl.y=0;if(fl.magnitude<2.35f||target==20){if(Aim63(g,200)&&target==20){Key(KeyCode.E);wait=.2f;if(giantPull68==0)Say("giant capsule on floor "+(d.floor+1));}}else Route(P(g.x,eye.y,g.z),2.2f);if(giantTry>=40)Say("GAVE UP on the giant from "+eye);continue;}
+   if(d.orders68!=orders0){orders0=d.orders68;Say("order "+orders0+" filled, +"+orderPay68);}
    if(giantBurst68>=0){giantTry=0;continue;}
    if(!d.rooftop&&d.floor>d.bottom&&d.bag.Count==0&&Loose==0&&LostFound68(d.floor)<LostEach68&&lostTry<40){
     if(lostOn!=d.floor){lostOn=d.floor;lostTry=0;}lostTry+=Beat;int near=-1;float nb=1e9f;for(int i=0;i<LostEach68;i++)if(Lost68Here(i)){float m=(lostAt68[d.floor*LostEach68+i]-eye).sqrMagnitude;if(m<nb){nb=m;near=i;}}
@@ -115,7 +116,7 @@ public partial class PeelStudio {
    if(look66){look66=false;if(target==12){Key(KeyCode.E);wait=.5f;watched66++;Say("watches the machine");continue;}}
    if(d.coins>=Cheapest63()){Key(KeyCode.U);wait=.6f;continue;}
    // the pile: nearest one that can be reached from here
-   {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f);if(q<best){best=q;id=i;}}
+   {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f)+(Order68&&exposed[i].tone!=d.orderTone68?5:0);if(q<best){best=q;id=i;}}
     if(id<0){idle+=Beat;if(idle>8){Say("no capsule can be seen");idle=0;Walk(P(-4.4f,0,3),.4f);}continue;}
     if(exposed[id].key!=chase){chase=exposed[id].key;}chased+=Beat;if(chased>9){V bad=Visible(exposed[id]);avoid.Add(new Vector4(bad.x,bad.y,bad.z,t+60));chased=0;}
     V aim=Visible(exposed[id]);V feet=eye;feet.y=0;V flat=aim;flat.y=0;
