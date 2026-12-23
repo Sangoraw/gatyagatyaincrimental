@@ -144,7 +144,7 @@ public partial class PeelStudio {
    }
   }
  }
- int ShownCoins=>trial?Shown63:AtDesk&&prize>=0&&earn>0?Max(0,d.coins-RoundToInt(earn*(1-Smooth((age-Unlatch-ReleaseDelay-.24f)/.42f)))):d.coins;
+ long ShownCoins=>trial?Shown63:AtDesk&&prize>=0&&earn>0?System.Math.Max(0L,d.coins-RoundToInt(earn*(1-Smooth((age-Unlatch-ReleaseDelay-.24f)/.42f)))):d.coins;
  AudioClip ChuteKnock(){
   var b=new float[13230];var random=new System.Random(282);
   for(int i=0;i<b.Length;i++){

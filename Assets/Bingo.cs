@@ -153,7 +153,7 @@ public partial class PeelStudio {
   if(trial){Stow();SendShells63();return;}
   int count=Loose,prev=d.medals;Stow();FeedShells(d.stored);
   int stars=d.medals-prev;
-  if(trial){int before=d.coins;Convert63();d.returns63++;Tell("殻 "+count+" 個で ＋"+(d.coins-before).ToString("N0")+" コイン　　大台で抽選中");if(d.returns63==1)Show(Page.Bingo);}
+  if(trial){long before=d.coins;Convert63();d.returns63++;Tell("殻 "+count+" 個で ＋"+(d.coins-before).ToString("N0")+" コイン　　大台で抽選中");if(d.returns63==1)Show(Page.Bingo);}
   else Tell("殻 "+count+" 個　★ ＋"+stars+" 枚　抽選中");Save();
  }
  void CabinetFilm(){

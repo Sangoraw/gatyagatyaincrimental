@@ -32,10 +32,10 @@ public partial class PeelStudio {
  int Scoop63=>1+(Core63(7)>0?1:0)+d.up63[3];
  int Batch63=>reelBatch63>0?reelBatch63:rush67?RushRow67:1+d.up63[4]+(Core63(6)>0?1:0);
  float Speed63=>(1+.06f*d.up63[2])*(rush67?1.4f+.3f*RushHeat67:1);
- int Price63(int i)=>RoundToInt(Min(1.9e9f,upBase63[i]*Pow(upGrow63[i],d.up63[i])));
+ long Price63(int i)=>(long)System.Math.Round(System.Math.Min(9e15,upBase63[i]*System.Math.Pow((double)(decimal)upGrow63[i],d.up63[i])));
  // long numbers are written with 万 and 億, and no purse can run over
- static string Coin68(long n)=>n<10000000?n.ToString("N0"):n<100000000?(n/10000).ToString("N0")+"万":(n/1000000/100f).ToString("0.00")+"億";
- void Earn68(int v,bool board){d.coins=(int)System.Math.Min(2000000000L,(long)d.coins+v);if(board)d.board63+=v;else d.earned63+=v;}
+ static string Coin68(long n)=>n<10000000?n.ToString("N0"):n<100000000?(n/10000).ToString("N0")+"万":n<1000000000000?(n/1000000/100.0).ToString(n<100000000000?"0.00":"N0")+"億":(n/10000000000/100.0).ToString("0.00")+"兆";
+ void Earn68(int v,bool board){d.coins=System.Math.Min(9000000000000000L,d.coins+v);if(board)d.board63+=v;else d.earned63+=v;}
  bool Open63(int i)=>i==4?d.opens63>0:i==6?d.rushes67>0:i==7?d.item63[12]>0:i==8?d.bottom<=3||d.up63[8]>0:i!=5||d.jackpots63>0||d.up63[5]>0;
  float Pot63=>1+.12f*d.up63[5];
  bool Full63(int i)=>d.up63[i]>=upMax63[i];
@@ -54,12 +54,12 @@ public partial class PeelStudio {
   }
  }
  bool Buy63(int i){
-  int cost=Price63(i);
+  long cost=Price63(i);
   if(Full63(i)||!Open63(i)||d.coins<cost)return false;
   if(i==1){previousSlots=BagMax;basketGlow=1.55f;}
   d.coins-=cost;d.up63[i]++;d.buys63++;dirty=true;Pitch63(bell,.4f,1+.03f*(d.up63[i]%8));return true;
  }
- int Cheapest63(){int n=int.MaxValue;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i))n=Min(n,Price63(i));return n;}
+ long Cheapest63(){long n=long.MaxValue;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i))n=System.Math.Min(n,Price63(i));return n;}
  void Convert63(){
   if(!trial||d==null||d.medals<=0)return;
   int got=d.medals*Star63;d.medals=0;Earn68(got,true);dirty=true;
@@ -381,7 +381,7 @@ public partial class PeelStudio {
  float healR67;
  void Heal63Set(){bool on=trial&&opening!=0;float r=on?40*Pow(Clamp01((slide-.10f)/.88f),1.45f):0;healR67=r-.4f;Shader.SetGlobalVector("_Heal",new Vector4(healAt63.x,healAt63.z,r-.4f,on?1:0));}
  float gainAge63=99,gain63;int gainPops63;
- int Shown63=>Max(0,d.coins-(sweep63>=0?RoundToInt(unswept63*(1-Clamp01((sweep63-.25f)/.55f))):unswept63)-(jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:0));
+ long Shown63=>System.Math.Max(0L,d.coins-(sweep63>=0?RoundToInt(unswept63*(1-Clamp01((sweep63-.25f)/.55f))):unswept63)-(jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:0));
  void Cash63(){
   PatchAt(ticketBlue,new Rect(W-262,15,245,61),1);
   float bump=sweep63>.3f?3*Abs(Sin(sweep63*26)):0;
@@ -430,7 +430,7 @@ public partial class PeelStudio {
  void Upgrade63(float x,float y){
   Txt("コインで、いつでも何度でも強化できます",x,y-8,700,34,17,BoardInk,true);
   for(int i=0;i<Ups63;i++){
-   float Y=y+22+i*43;bool open=Open63(i),full=Full63(i);int cost=Price63(i);bool can=open&&!full&&d.coins>=cost;
+   float Y=y+22+i*43;bool open=Open63(i),full=Full63(i);long cost=Price63(i);bool can=open&&!full&&d.coins>=cost;
    Pad(x,Y,950,40,open?"FFF7DF":"D9CDB4",.9f,6);PrintAt(stickers[upIcon63[i]],new Rect(x+18,Y+1,38,38));
    Txt(upName63[i],x+84,Y-3,250,27,19,open?RedInk:"6A5C52",true);Txt(d.up63[i]>0?"Lv."+d.up63[i]:"",x+84,Y+20,120,20,14,BoardInk,true);
    Txt(Effect63(i),x+300,Y-1,425,42,i==7?16:18,BoardInk,true);
@@ -541,7 +541,7 @@ public partial class PeelStudio {
     Check(id>=0,"a capsule is in reach");Pick(id);clock+=.5f;walk+=.5f;Roof(.5f);
    }
    if(pileDirty)BuildPile();HideCatch();clock+=9/(1+.02f*d.up63[2]);walk+=9;Roof(9/(1+.02f*d.up63[2]));
-   int owed=d.coins;EnterDesk();Check(AtDesk,"at the desk");
+   long owed=d.coins;EnterDesk();Check(AtDesk,"at the desk");
    int guard=0;
    while(AtDesk&&guard++<20000){
     bool film=!filmed&&trips==1||laidOut>=3&&!filmedBatch||memory63>=0&&!filmedMemory&&trips>1;
@@ -558,7 +558,7 @@ public partial class PeelStudio {
     if(guard%200==0)yield return null;
    }
    bool post=Core63(3)>0;Check(!AtDesk&&d.pending==0&&(d.stored>0||post)&&unswept63==0&&d.coins>=owed,"trip closes");
-   if(post&&d.stored==0){Roof(.6f);Check(d.queue63>0,"the empties went by themselves");}else{eye=Stand64(3.3f);Face(Mouth64);Check(target==11,"the hopper is in reach");int c0=d.coins;QuickDeposit();clock+=.6f;Roof(.6f);Check(d.queue63>0&&way64>0&&d.coins>c0&&d.stored==0,"capsules go into the contraption");}
+   if(post&&d.stored==0){Roof(.6f);Check(d.queue63>0,"the empties went by themselves");}else{eye=Stand64(3.3f);Face(Mouth64);Check(target==11,"the hopper is in reach");long c0=d.coins;QuickDeposit();clock+=.6f;Roof(.6f);Check(d.queue63>0&&way64>0&&d.coins>c0&&d.stored==0,"capsules go into the contraption");}
    if(trips==1){Check(menu==Page.None,"the first ones are watched on their way");for(int i=0;i<900&&menu==Page.None;i++)Roof(1f/30);Check(menu==Page.Bingo&&way64<d.queue63+1,"the first one up shows the board");for(int i=0;i<90;i++){Update63(1f/30);roofClock+=1f/30;}Shot("10-board");Show(Page.None);}
    while(true){int best=-1;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best<0)break;
     if(d.buys63==0||d.buys63==20){Show(Page.Up);Shot("11-up"+d.buys63);Show(Page.None);}
@@ -582,7 +582,7 @@ public partial class PeelStudio {
   // saving: a broken main file goes back one step and says so; both broken starts over and keeps the pieces
   saveFile=Path.Combine(dir,"trial63.json");
   Check(Store(saveFile)&&Store(saveFile),"stored twice");
-  int keep=d.coins,kept=Items63;
+  long keep=d.coins,kept=Items63;
   File.WriteAllText(saveFile,"{broken");Load63(saveFile);
   Check(d.coins==keep&&Items63==kept&&noticeTime63>0&&File.Exists(saveFile+".broken"),"a broken save goes back one step and says so");
   var done=d;noticeTime63=0;File.WriteAllText(saveFile,"{broken");File.WriteAllText(saveFile+".bak","{broken");if(File.Exists(saveFile+".tmp"))File.Delete(saveFile+".tmp");

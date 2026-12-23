@@ -360,7 +360,7 @@ public partial class PeelStudio {
   Check(selectedPlastic.shader.isSupported&&reflection.IsCreated()&&Shader.GetGlobalTexture("_ArcadeRoom")!=null,"material and floor render");
   for(int f=7;f>0;f--){
    StageTower(Goal(f)-1,f);Check(ReachSurface(),"manual reach at threshold "+f);
-   Pick(pickId);BuildPile();d.rolls=KeyNeed*2;int balance=d.coins;
+   Pick(pickId);BuildPile();d.rolls=KeyNeed*2;long balance=d.coins;
    Check(ReadyGate&&UnlockGate(false)&&d.coins==balance&&SoundSave(d),"key ability "+f);SlideDoor(2);
    StageTower(Goal(f)+119,f);Check(ReachSurface(),"emergency reach "+f);Pick(pickId);BuildPile();d.coins=0;
    Check(UnlockGate(false)&&SoundSave(d),"free path "+f);SlideDoor(2);

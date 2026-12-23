@@ -34,7 +34,7 @@ public partial class PeelStudio {
   public float px,py,vx,vy; public int pinSteps,missed;
   public float motion;
   public bool special;
-  public int version=15,coins,medals,done,pending,dry,rolls,autoDone,skin;
+  public long coins;public int version=15,medals,done,pending,dry,rolls,autoDone,skin;
   public int[] heights=new int[Cells],owned=new int[33],skill=new int[cap.Length],powers=new int[6];
   public List<int> bag=new List<int>();
   public bool music=true,sound=true,auto=true,finish,annex;
