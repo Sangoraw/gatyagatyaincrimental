@@ -92,7 +92,7 @@ public partial class PeelStudio {
   Finery67();
   celebration=Group(tower,"Opening ribbons");
   for(int f=0;f<8;f++){
-   var p=Group(celebration,"Ribbon "+f,V.up*4*f);
+   var p=Group(celebration,"Ribbon "+f,V.up*4*f);if(trial&&!tour&&f>4)continue;
    for(int i=-13;i<=13;i++)Box(p,i%2==0?peach:milk,i*.515f,2.95f,-5.71f,.517f,.78f,.039f);
    Box(p,peach,0,2.96f,-5.645f,4.91f,.66f,.061f);
    Word(p,"祝　八 花 百 貨 店　開 店",P(0,2.97f,-5.598f),.293f,"FFF7CA",180);

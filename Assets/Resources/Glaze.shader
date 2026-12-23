@@ -83,7 +83,7 @@ SubShader {
  void Mend63(float3 w){mend=1;edge63=0;if(_Heal.w<.5)return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
  float3 PeriodLight(float3 c,float3 w,float2 uv,float nv){
   if(abs(_WorldSpaceCameraPos.z+5.1)<.2 && abs(_WorldSpaceCameraPos.y-.55)<.1)return c;
-  float f=_Years.x,age=_Years.y*mend;
+  float f=_Years.x,age=_Years.y*lerp(_Shine67.z,1,mend);
   float outside=step(18.25,-w.x)+step(36.25,w.x)+step(19.4,abs(w.z-11));
   outside=saturate(outside);
   bool inside67=_Lamp63>.5&&outside<.5&&_SummerDeck<.5;float hour67=f;if(inside67)f=7;
@@ -106,7 +106,7 @@ SubShader {
     c+=float3(.13,.108,.083)*age*smoothstep(.6,.67,dirt);
     if(_Kind==3)c*=1-age*.9*step(.35,hash21(floor(w.xz)));
   }
-  float lamp63=_Lamp63*rain*(1-outside)*(1-smoothstep(.0,.12,_Patina*mend));
+  float lamp63=_Lamp63*rain*(1-outside)*(1-smoothstep(.25,.42,_Patina*lerp(_Shine67.z,1,mend)));
   c*=lerp(float3(1,1,1),float3(.87,.965,1.06),rain*(1-lamp63));
   if(lamp63>.001){
    float2 cell=(frac((w.xz-float2(0,11))/float2(5.2,4.6)+.5)-.5)*float2(5.2,4.6);float pool=exp(-dot(cell,cell)*.34),low=smoothstep(3.6,.2,w.y);
@@ -151,7 +151,7 @@ SubShader {
    float sun=sunlight*slit*pane;
    c*=1-.095*sunlight+.27*sun;
    c+=float3(.126,.098,.056)*sun;
-   float _PatinaHere=_Patina*mend;
+   float _PatinaHere=_Patina*lerp(_Shine67.z,1,mend);
    if(_PatinaHere>.001 && (_Kind==0||_Kind==7||_Kind==10||_Kind==22||_Kind==23||_Kind==50)){
     float2 st=w.xz+w.y*float2(.67,1.08);
     float pitted=.51*grain(st*2.1)+.29*grain(st*9)+.14*grain(st*39)+.06*grain(st*104);
@@ -452,7 +452,7 @@ SubShader {
   float2 cover=abs(frac(q*2.35)-.5);
   stone*=1-carpet*(.146+.085*step(.39,max(cover.x,cover.y))-.145*pores);
   float gleam67=_SummerDeck<.5?_Shine67.x*(1-mend)+_Shine67.y*mend:0;stone=lerp(stone,stone*1.12+.03,gleam67*(1-carpet));
-  c=lerp(stone,mirror,saturate((.21+fr*.2+.04*wear)*(1+.75*gleam67)*(1-.87*_Patina*mend)*(1-.91*carpet)))+spec*.072;
+  c=lerp(stone,mirror,saturate((.21+fr*.2+.04*wear)*(1+.75*gleam67)*(1-.87*_Patina*lerp(_Shine67.z,1,mend))*(1-.91*carpet)))+spec*.072;
   c*=1-.30*(1-groutMask)*(1-carpet);
   float2 loc=q;loc.y-=_Annex>0&&loc.y>11?21.5:0;
   float counter=length(max(abs(loc-float2(.67,.61))-float2(1.56,.60),0));

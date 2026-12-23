@@ -244,6 +244,7 @@ public partial class PeelStudio {
   flag.triangles=new[]{0,1,2,2,1,0};flag.normals=new[]{V.back,V.back,V.back};
   flag.uv=new[]{Vector2.up,Vector2.one,Vector2.right*.5f};
   for(int j=0;j<4;j++){
+   if(trial&&!tour&&j!=1)continue;   // one old string on the 8th floor; the others come floor by floor
    float z=2.52f+j*5.87f;
    for(int i=-23;i<=23;i++){
     float x=i*.56f,h=4.22f+.0035f*x*x;
