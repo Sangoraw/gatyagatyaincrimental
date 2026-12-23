@@ -58,7 +58,7 @@ public partial class PeelStudio {
   bool wild=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wild");float wildClock=0;string wildKeys="";int wildDone=d.done;
   KeyCode[] all63={KeyCode.W,KeyCode.A,KeyCode.S,KeyCode.D,KeyCode.W,KeyCode.LeftShift,KeyCode.E,KeyCode.E,KeyCode.F,KeyCode.T,KeyCode.L,KeyCode.U,KeyCode.B,KeyCode.M,KeyCode.Tab,KeyCode.Escape,KeyCode.Escape,KeyCode.Space,KeyCode.Return,KeyCode.Q,KeyCode.R,KeyCode.C,KeyCode.V,KeyCode.G,KeyCode.H,KeyCode.P,KeyCode.Alpha1,KeyCode.Alpha2,KeyCode.Alpha3,KeyCode.Alpha7,KeyCode.Alpha8,KeyCode.Alpha9,KeyCode.LeftArrow,KeyCode.RightArrow,KeyCode.UpArrow,KeyCode.DownArrow,KeyCode.J,KeyCode.K,KeyCode.X,KeyCode.Z,KeyCode.Keypad1,KeyCode.F1,KeyCode.F3,KeyCode.F11};
   Say("start on the roof: "+d.rooftop+", done "+d.done);
-  while(t<130*60&&frames<230000){
+  while(t<(Arg63("-again")?260:130)*60&&frames<(Arg63("-again")?460000:230000)){
    yield return null;frames++;t+=Beat;Input.Clear();if(press<=0)Input.held.Clear();press-=Beat;
    if(frames%20==0){if(!SoundSave(d)||!Valid63(d)){Say("BROKEN SAVE STATE");Debug.Log("ROBOT FAIL state");break;}
     long now=d.coins*7L+d.done*31L+d.bag.Count*17L+d.stored*13L+d.buys63*101L+d.floor*1009L+(menu==Page.None?0:5)+(AtDesk?3:0)+d.queue63+d.pot63*3L+d.lost68*7L+giantPull68*3L;if(now!=state0){state0=now;lastChange=t;}if(t-lastChange>45){Say("NOTHING CHANGES at "+eye+" menu "+menu+" desk "+AtDesk+" state "+state+" bag "+d.bag.Count+" loose "+Loose+" target "+target+" needed "+Needed);Capture();File.WriteAllBytes(Path.Combine(dir,"stuck.jpg"),capture.EncodeToJPG(88));Debug.Log("ROBOT FAIL stuck");break;}}
