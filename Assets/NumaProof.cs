@@ -58,7 +58,7 @@ public partial class PeelStudio {
   }
   if(Arg63("-numaA")){
    for(int f2=7;f2>=6;f2--){trial=false;StageTower(f2==7?300:Goal(7)+900,f2);trial=true;d.returns63=5;d.bottom=f2;d.rooftop=false;RoofVisit(false);UpdateGates();BuildPile();SyncDeck();Era();titleClock=news=0;yield return end;for(int i=0;i<5;i++)NumaStep(.05f);
-    Stand(P(-7.49f,1.64f,-4.85f),P(-5,1.5f,3));d.bag.Clear();d.stored=4;d.empty64="3614";Carry(.02f);Shot("A"+f2+"-front");d.stored=0;Carry(.02f);Stand(Stand64(3.0f),Rig64Point(P(0,1.75f,0)));Shot("A"+f2+"-near");Stand(Rig64Point(P(-.3f,1.64f,-2.25f)),Rig64Point(P(0,6f,0)));Shot("A"+f2+"-up");Stand(Rig64Point(P(-.9f,1.64f,-2.0f)),Rig64Point(P(0,-2f,0)));Shot("A"+f2+"-down");Stand(P(-9.5f,1.64f,-2.6f),P(-9.5f,1.2f,3));Shot("A"+f2+"-stairs");Stand(P(-4.7f,1.64f,-2.5f),P(-4.7f,1.5f,3));Shot("A"+f2+"-aisle");}
+    Stand(P(-7.49f,1.64f,-4.85f),P(-5,1.5f,3));d.bag.Clear();d.stored=4;d.empty64="3614";Carry(.02f);Shot("A"+f2+"-front");d.stored=0;Carry(.02f);Stand(Stand64(3.0f),Rig64Point(P(0,1.75f,0)));Shot("A"+f2+"-near");d.stored=3;d.empty64="301";for(int i=0;i<60;i++)NumaStep(1f/30);Stand(Stand64(2.75f),Mouth64);for(int i=0;i<40;i++)NumaStep(1f/30);Shot("A"+f2+"-ask");d.stored=0;for(int i=0;i<60;i++)NumaStep(1f/30);Shot("A"+f2+"-wait");Stand(Stand64(3.0f),Rig64Point(P(0,1.75f,0)));Stand(Rig64Point(P(-.3f,1.64f,-2.25f)),Rig64Point(P(0,6f,0)));Shot("A"+f2+"-up");Stand(Rig64Point(P(-.9f,1.64f,-2.0f)),Rig64Point(P(0,-2f,0)));Shot("A"+f2+"-down");Stand(P(-9.5f,1.64f,-2.6f),P(-9.5f,1.2f,3));Shot("A"+f2+"-stairs");Stand(P(-4.7f,1.64f,-2.5f),P(-4.7f,1.5f,3));Shot("A"+f2+"-aisle");}
   }
   if(Arg63("-numa9")){
    d.returns63=5;V from=Stand64(3.1f),mid=Rig64Point(P(0,1.75f,0));
@@ -76,6 +76,13 @@ public partial class PeelStudio {
    for(int q=0;q<4;q++){Step1(12);Shot("C"+(m++).ToString("00"));}
    int[] who={1,1,3,1,3,4,4,2,4,2,2,2};for(int q=0;q<24;q++){int k=who[q/2];Stand(Rig64Point(eyes[k]),Rig64Point(looks[k]));Step1(12);Shot("D"+q.ToString("00")+"-"+k);}
    Stand(Rig64Point(Ring64(-50,2.7f,1.5f)),Rig64Point(Ring64(-72,1.72f,1.3f)));Shot("E4");Stand(Rig64Point(Ring64(88,2.75f,1.5f)),Rig64Point(Ring64(HeadA,HeadR,1.4f)));Shot("E5");Step1(60*14);All("done");d.stored=20;d.empty64="30142530142533014253";Stand(Rig64Point(eyes[0]),Rig64Point(looks[0]));LookFor();SendShells63();for(int q=0;q<8;q++){Step1(11);Shot("F"+q);}
+  }
+  if(Arg63("-numaG")){ // the station master of every floor: resting, hungry, biting, blowing his whistle; then with the lights back
+   d.returns63=5;d.bag.Clear();void Step1(int n,float q=1f/60){for(int i=0;i<n;i++)NumaStep(q);}
+   V stand=Rig64Point(Stand64(2.75f)-RigAt),close=Mouth64+(stand-Mouth64).normalized*1.45f;close.y=Mouth64.y-.02f;V see=Mouth64+V.up*.06f;var seen=new System.Collections.Generic.HashSet<string>();
+   for(int lit=0;lit<2;lit++){d.bottom=lit==0?7:6;for(int k=7;k>=0;k--){show65=k;d.stored=0;d.empty64="";Stand(close,see);LookFor();Step1(lit==0&&k==7?420:100);Shot("G"+lit+k+"-a");Check(shown65==k&&hat65[k].gameObject.activeSelf,"master "+(k+1)+"F dressed");seen.Add(say64);if(lit==1)continue;
+     d.stored=3;d.empty64="301";Step1(50);Shot("G"+lit+k+"-b");Stand(stand,Mouth64);LookFor();Step1(8);Shot("G"+lit+k+"-p");Stand(close,see);LookFor();Throw64(false);Step1(27);Shot("G"+lit+k+"-c");Step1(26);Throw64(false);Step1(60);Throw64(false);for(int i=0;i<400&&depart64>.3f;i++)Step1(1);Step1(16);Shot("G"+lit+k+"-d");Step1(500);}}
+   Check(seen.Count>=8,"each says his own words "+seen.Count);show65=-1;d.bottom=7;
   }
   if(Arg63("-numa8")){
    foreach(int n in new[]{1,4}){

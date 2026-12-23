@@ -68,6 +68,18 @@ public partial class PeelStudio {
    V a9=Stand64(3.1f),l9=Rig64Point(P(0,1.3f,0)),b9=Rig64Point(P(-.5f,1.64f,-2.3f)),u9=Rig64Point(P(0,4.6f,.1f)),w9=Rig64Point(P(1.4f,1.64f,-4.4f));Stand(a9,l9);yield return Hold(.1f);SendShells63();for(int i=0;i<60*5;i++)Climb64(1f/60);
    yield return Go(w9,Rig64Point(P(0,2.1f,0)),a9,l9,2.2f);yield return Go(a9,l9,b9,u9,2.0f);yield return Hold(4.0f);
   }
+  if(F(10)){ // the station master, one floor after another
+   d.returns63=9;wake63=9;d.up63[0]=5;d.coins=240;d.sent64=412;d.pot63=30;d.potCoin63=980;d.bag.Clear();V stand=Stand64(2.75f),close=Mouth64+(stand-Mouth64).normalized*1.62f;close.y=1.88f;V see=Mouth64+V.up*.13f;
+   for(int k=7;k>=0;k--){
+    if(k==6){trial=false;StageTower(Goal(7)+260,6);trial=true;d.returns63=9;wake63=9;d.bottom=6;d.rooftop=false;RoofVisit(false);UpdateGates();BuildPile();SyncDeck();Era();titleClock=news=0;d.bag.Clear();d.sent64=530;}
+    if(k==5){d.ended63=true;d.bottom=5;UpdateGates();Era();titleClock=news=0;test65=.92f;}
+    show65=k;d.nice64=0;d.stored=0;d.empty64="";sayAge64=99;greeted65=k==7?255:0;Stand(close,see);LookFor();muted=true;for(int i=0;i<60*(k==7?9:1);i++){sayAge64=99;if(k!=7)greeted65=255;Climb64(1f/60);}if(k!=7)greeted65=0;muted=false;Debug.Log("MASTER "+(k+1)+" "+f);
+    yield return Hold(k==7?1.5f:1.15f);d.stored=2;d.empty64=(k%6)+""+((k+3)%6);yield return Hold(k==7?1.1f:.5f);Throw64(false);yield return Hold(.62f);Throw64(false);yield return Hold(k==7?2.1f:1.55f);
+    if(k==7){muted=true;for(int i=0;i<60*9;i++)Climb64(1f/60);muted=false;Debug.Log("MASTER lit "+f);yield return Hold(.5f);d.bottom=6;Era();greeted65=255;sayAge64=99;yield return Hold(2.6f);}
+    muted=true;for(int i=0;i<60*12;i++)Climb64(1f/60);muted=false;
+   }
+   Debug.Log("MASTER end "+f);show65=-1;test65=-1;
+  }
   if(F(6)){ // the family restaurant gets its lights back
    trial=false;StageTower(Goal(7)+2000,6);trial=true;d.bottom=6;d.done=Goal(6);d.pending=d.stored=d.sent=0;d.memories=1<<7;d.item63[0]=1;d.item63[1]=1;UpdateGates();BuildPile();SyncDeck();Era();
    eye=P(-7.49f,1.64f,-4.85f);yaw=62;pitch=2;WalkCamera();d.returns63=9;wake63=9;yield return Hold(1.2f);Debug.Log("F6 ready "+ReadyGate+" needed "+Needed);Gate63();yield return Hold(5.6f);
