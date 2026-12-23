@@ -254,7 +254,7 @@ public partial class PeelStudio {
  }
  void Pip63Draw(){
   if(!Pip63){pipOpen63=0;return;}pipOpen63=Min(1,pipOpen63+Time.deltaTime*(Event.current.type==EventType.Repaint?5:0));
-  bool high=reach63==2||jackpot63>=0;float w=(high?404:292)*Smooth(pipOpen63),h=w*.75f,x=22,y=AtDesk?memory63>=0&&prize>=0?178:84:H-h-96;if(w<20)return;
+  bool high=reach63==2||jackpot63>=0;float w=(high?404:292)*Smooth(pipOpen63),h=w*.75f,x=22,y=AtDesk?memory63>=0&&prize>=0?178:154:H-h-96;if(w<20)return;
   bool blink=high&&(int)(Time.time*6)%2==0;Pad(x-8,y-8,w+16,h+16,blink?"FFD54A":"7A2A1A",1,14);PrintAt(tvPicture63,new Rect(x,y,w,h));
   if(pipOpen63<1)return;Reach63Band(x,y+h*.45f,w,.62f);
   Pad(x,y+h-28,w,28,"102B2C",.82f,0);Txt(jackpot63>=0?"屋上中継　大当たり！":Fever68?"福タイム　あと "+d.fuku68+" 回":"屋上中継　　賞金 "+PotShown63.ToString("N0"),x+8,y+h-28,w-100,28,15,Sun,true);Txt("T  大きく",x+w-94,y+h-28,88,28,14,Paper);

@@ -144,7 +144,7 @@ public partial class PeelStudio{
   }
   // Main summer fair display, opposite the lifts.
   Counter(24.97f,18.47f,180,
-    new[]{"ご 贈 答 承 り","お 包 み 処","お 会 計","ご 相 談","修 理 受 付","夏 の 福 引","食 券 売 場","メ ダ ル 交 換"}[g]);
+    new[]{"ご 贈 答 承 り","お 包 み 処","お 会 計","ご 相 談","修 理 受 付","夏 の 福 引","食 券 売 場","メ ダ ル 交 換"}[f]);
   if(g==6){
    for(int i=0;i<3;i++)for(int j=0;j<4;j++){
     var table=Group(p,"Table card",P(22.38f+i*5.162f,0,new[]{-3.91f,5.92f,16.08f,25.91f}[j]));

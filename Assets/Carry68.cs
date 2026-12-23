@@ -11,7 +11,6 @@ public partial class PeelStudio {
  }
  // the first trials had far smaller heaps on the 8th and 7th floors: what they left above the 6th floor is taken away at once
  void Settle68(Ledger a){
-  if(a.rule67!=0){old67=false;return;}
   int goal=Skip63+floorCap63[1];if(a.heights==null||a.stack==null)return;var free=new List<int>();
   for(int guard=0;a.done+a.bag.Count<goal&&guard<goal;guard++){int best=-1;for(int i=0;i<Cells;i++)if(a.heights[i]>0&&(best<0||a.heights[i]>a.heights[best]))best=i;if(best<0)break;a.heights[best]--;a.stack[best]=a.stack[best].Substring(0,a.heights[best]);a.done++;}
   a.rule67=1;old67=false;

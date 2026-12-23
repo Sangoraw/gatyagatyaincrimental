@@ -121,6 +121,18 @@ public partial class PeelStudio {
    d.floor=d.bottom=5;d.visited=5;trial=false;StageTower(Goal(6)+200,5);trial=true;d.bottom=5;d.up63[7]=3;d.item63[12]=1;SyncDeck();BuildPile();UpdateGates();Era();eye=P(5.6f,1.5f,-.4f);Face(P(3.0f,.75f,1.9f));for(int i=0;i<60*26;i++){NumaStep(1f/60);if(i%30==0)yield return null;if(i==90||i==200||i==330||i==430||i==560||i==760||i==1000||i==1500){titleClock=toastTime=news=0;Shot("g-robot"+i);}}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaL: saves of the earlier trials go on (the folder is in CAPSAVES)
+  if(Arg63("-numaL")){
+   foreach(string path in Directory.GetFiles(System.Environment.GetEnvironmentVariable("CAPSAVES"),"*.json")){
+    string name=Path.GetFileNameWithoutExtension(path),own=Path.Combine(dir,name+".json");File.Copy(path,own,true);noticeTime63=0;d=Fresh();Load63(own);
+    Check(noticeTime63<=0&&SoundSave(d)&&Valid63(d),name+" is read: floor "+(d.floor+1)+" bottom "+(d.bottom+1)+" done "+d.done+" things "+Items63);
+    d.rooftop=false;RoofVisit(false);SyncDeck();BuildPile();RefreshShelf63();UpdateGates();Era();HelperReset68();titleClock=toastTime=news=0;for(int i=0;i<20;i++)NumaStep(1f/30);
+    if(d.bottom==5&&d.floor==6){Check(!Lit63&&CanDown,name+": the way to the 6th floor is open");eye=P(Lift,1.64f,2);StartRide(-1);for(int i=0;i<160&&riding;i++)Ride(1f/30);Check(d.floor==5&&!riding&&Needed>0,name+": on the 6th floor, "+Needed+" to go");}
+    if(d.floor==6&&d.bottom==6&&d.rule67==0){while(Needed>0){d.bag.Clear();for(int g=0;g<60&&Needed>0;g++)RushFill67();d.done+=d.bag.Count;d.bag.Clear();}Check(Gate63(),name+": an old 7th floor is finished");for(int i=0;i<170;i++)SlideDoor(1f/30);Check(d.done==Goal(6)&&SoundSave(d),name+": what was left above is gone, done "+d.done);}
+    BuildPile();eye=P(-4.4f,1.64f,2.2f);Face(P(2,1,11));WalkCamera();toastTime=titleClock=news=0;yield return null;yield return end;Shot("L-"+name);Check(Store(own),name+" is stored again");
+   }
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};

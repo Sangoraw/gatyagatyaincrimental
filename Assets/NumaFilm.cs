@@ -7,13 +7,13 @@ using V=UnityEngine.Vector3;
 public partial class PeelStudio {
  IEnumerator NumaFilm(){
   yield return null;var end=new WaitForEndOfFrame();yield return end;string dir=Path.Combine(Folder,"Film");Directory.CreateDirectory(dir);saveFile=Path.Combine(dir,"film.json");
-  RoofVisit(false);titleClock=news=0;BuildPile();film63=true;muted=false;int f=0;const float dt=1f/60;
+  RoofVisit(false);titleClock=news=0;BuildPile();film63=true;muted=false;int f=0;const float dt=1f/60;bool rushNoted=false,tenseNoted=false;
   Hear63Note(theme,0,1);Hear63Note(Clip63("roll"),0,1);
   void Tick(){
    filmAt63=f/60f;NumaStep(dt);if(AtDesk)Desk63(dt,false);Feedback(dt);if(menu==Page.None)SlideDoor(dt);
    if(Pip63)pipOpen63=Min(1,pipOpen63+dt*5);
    float want=0,pitch=1;if(star63!=null&&star63.on&&star63.phase==3){float u=star63.u;want=(star63.bowl==2?.8f:.45f)*(WatchBig63?1:.6f)*(u>.6f?1-Smooth((u-.6f)/.28f):1);pitch=1.25f-.6f*u;}
-   float hush=jackpot63>=0&&jackpot63<6.5f?.12f:star63!=null&&star63.on&&star63.phase==3&&star63.bowl==2?Lerp(1,.06f,Smooth(star63.u*2.2f)):1;hush63=MoveTowards(hush63,hush,dt*(hush<hush63?1.6f:.35f));
+   float hush=jackpot63>=0&&jackpot63<6.5f?.12f:star63!=null&&star63.on&&star63.phase==3&&star63.bowl==2?Lerp(1,.06f,Smooth(star63.u*2.2f)):recall68>=0?.10f:rush67?0:1;if(rush67&&!rushNoted){Hear63Note(Clip63("rush"),.34f,1);}rushNoted=rush67;bool tense68=star63!=null&&star63.on&&star63.bowl==2&&star63.phase==3&&star63.u>.30f&&star63.hope;if(tense68&&!tenseNoted){Hear63Note(Clip63("doki"),.8f,1.15f);}tenseNoted=tense68;if(recall68>=0)Recall68Tick(dt);hush63=MoveTowards(hush63,hush,dt*(hush<hush63?1.6f:.35f));
    heard63.Append(filmAt63.ToString("0.0000")+" ROLL "+want.ToString("0.000")+" "+pitch.ToString("0.000")+" "+hush63.ToString("0.000")+"\n");
    Capture();File.WriteAllBytes(Path.Combine(dir,(f++).ToString("00000")+".jpg"),capture.EncodeToJPG(91));
   }
@@ -56,6 +56,23 @@ public partial class PeelStudio {
    d.returns63=9;wake63=9;d.up63[0]=8;d.up63[2]=6;d.up63[4]=1;d.opens63=20;d.rushes67=2;if(Arg63("-first")){d.up63[0]=4;d.up63[2]=2;d.up63[4]=0;d.rushes67=0;}else if(Arg63("-late")){d.up63[4]=3;d.up63[6]=8;}BuildPile();foreach(int c in new[]{3,0,2,1})d.bag.Add(c);d.done+=0;d.dry=0;d.rush67=RushNeed67-4;Stand(P(-1.2f,1.64f,-2.2f),desk);yield return Hold(.3f);EnterDesk();
    for(int g=0;g<60*34&&AtDesk;g++){if(prize<0&&leave63<0&&enter63>.1f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*3f);else{dragging=true;rushWave67=rush67?.6f:0;Strain((state==PeelStudio.Step.Open?0:age)+(rush67?2.0f*Speed:2.4f)*dt);}}Tick();if(f%40==0)yield return null;}
    Stand(P(-4.4f,1.64f,-3.2f),P(1.5f,1.5f,9));yield return Hold(.8f);
+  }
+  if(Arg63("-numaFR")){ // one floor comes back, and then that day comes up
+   int g=Arg63("-on5")?4:Arg63("-on6")?5:Arg63("-on7")?6:7;d.floor=g;d.bottom=g;d.visited=g;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;eye=P(-7.49f,1.64f,-4.85f);yaw=24;pitch=0;WalkCamera();yield return Hold(.9f);
+   d.bottom--;OpenPartition(g);Voice63("heal",1);Voice63("swap",.9f);healAt63=eye+P(1.2f,0,1.6f);float y0=yaw;for(float k=0;k<4.9f&&recall68<0;k+=dt){titleClock=news=0;yaw=y0+30*Smooth(k/4.9f);WalkCamera();Tick();if(f%30==0)yield return null;}
+   while(recall68>=0){Tick();if(f%30==0)yield return null;}for(float k=0;k<1.2f;k+=dt){titleClock=news=toastTime=0;yaw=y0+30+8*Smooth(k/1.2f);WalkCamera();Tick();}
+  }
+  if(Arg63("-numaFH")){ // the robot at work
+   trial=false;StageTower(Goal(6)+200,5);trial=true;d.floor=d.bottom=d.visited=5;d.up63[7]=2;d.item63[12]=1;d.helperMet68=1;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;d.returns63=9;wake63=9;for(int i=0;i<60*4;i++)NumaStep(1f/60);
+   for(float k=0;k<9.5f;k+=dt){titleClock=news=toastTime=0;float u=Smooth(k/9.5f);Stand(V.Lerp(P(5.9f,1.25f,.2f),P(4.9f,1.15f,-1.0f),u),V.Lerp(P(2.9f,.75f,2.2f),P(3.0f,.70f,1.3f),u));Tick();if(f%40==0)yield return null;}
+  }
+  if(Arg63("-numaFT")){ // hot, all but lost, and back again
+   d.returns63=9;wake63=9;d.up63[0]=8;d.jackpots63=2;d.pot63=240;d.potCoin63=8380;lean63=Tilt63;d.opens63=20;Stand(near,tv);d.queue63=9;Show(Page.Bingo);Roll63 b=null;
+   for(int g=0;g<900&&b==null;g++){NumaStep(dt);foreach(var q in rolls63)if(q.on&&q.phase==1&&q.late>4)b=q;}foreach(var q in rolls63)if(q!=b&&q.phase<2){q.slot=0;q.win=q.prize=false;}
+   b.slot=1;b.phase=2;b.bowl=2;b.u=.45f;b.len=1.2f;b.a=bowlAt[1]+P(.4f,-.6f,-.4f);b.b=BowlPoint(2,bowlR[2]*.90f,PI*.75f,BallR);d.queue63=flying63;bool set=false;
+   for(int g=0;g<60*34;g++){if(b.phase==3&&!set){set=true;b.win=b.back=b.hope=true;b.heat=2;b.hole=1;b.lip=0;b.spin=1;b.turn0=PI*.75f;b.len=7.4f;float lip=HoleAngle(2,0)-(HoleR*.92f/HoleRing(2));b.span=Repeat(lip-b.turn0,2*PI)+6*PI;Call63(Third68(2,1240),3);callHeat68=2;Voice63("hot",.9f);reach63=2;star63=b;}
+    foreach(var q in rolls63)if(q!=b&&q.phase==3&&q.bowl==2&&q.on)q.win=false;Tick();if(f%40==0)yield return null;if(set&&!b.on&&jackpot63<0&&callAge63>1.6f)break;}
+   yield return Hold(.8f);
   }
   if(Arg63("-numaFB")){ // the same shop, floor by floor: worn, and then as it was
    foreach(int g in Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=g;d.bottom=g;d.visited=g;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;eye=P(-7.49f,1.64f,-4.85f);yaw=24;pitch=0;WalkCamera();yield return Hold(1.0f);
