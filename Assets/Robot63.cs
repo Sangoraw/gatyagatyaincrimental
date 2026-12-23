@@ -75,7 +75,7 @@ public partial class PeelStudio {
    if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
    if(menu==Page.Up){int best=-1;for(int i=0;i<7;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
    if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
-   if(riding||opening!=0||watch66)continue;
+   if(recall68>=0){if(wait<=0&&UnityEngine.Random.value<.004f)Key(KeyCode.E);continue;}if(riding||opening!=0||watch66)continue;
    if(Pip63&&reach63==2&&UnityEngine.Random.value<.02f){Key(KeyCode.T);watch=0;continue;}
    if(AtDesk){
     if(rush67){if(!Input.m0)Input.m0Down=true;Input.m0=true;Input.pos=P(sw*(.5f+.10f*Sin(t*7)),sh*(.45f+.20f*Sin(t*15)));if(!rushSaid67){rushSaid67=true;Say("time service "+(d.rushes67+1));}continue;}

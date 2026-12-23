@@ -2,7 +2,7 @@ Shader "Capsule/Finish" {
 Properties { _MainTex("",2D)="white"{} }
 CGINCLUDE
 #include "UnityCG.cginc"
-sampler2D _MainTex,_CameraDepthTexture,_Shade,_Glow;float4 _MainTex_TexelSize,_Shade_TexelSize;float4 _Lens;float _Amount,_Bloom,_Look;float2 _Way;
+sampler2D _MainTex,_CameraDepthTexture,_Shade,_Glow;float4 _MainTex_TexelSize,_Shade_TexelSize;float4 _Lens;float _Amount,_Bloom,_Look,_Recall;float2 _Way;
 struct v2f{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float2 d:TEXCOORD1;};
 v2f vert(appdata_img v){v2f o;o.p=UnityObjectToClipPos(v.vertex);o.uv=v.texcoord;o.d=v.texcoord;
 #if UNITY_UV_STARTS_AT_TOP
@@ -64,6 +64,12 @@ SubShader { Cull Off ZWrite Off ZTest Always
   c+=tex2D(_Glow,i.d).rgb*_Bloom*(1-c);
   float3 s=c*c*(3-2*c);c=lerp(c,s,.26*_Look);float g=dot(c,float3(.3,.59,.11));c=lerp(g.xxx,c,1-.05*_Look);c*=lerp(1,float3(1.025,1.0,.965),_Look);
   float2 q=i.uv-.5;c*=1-_Look*.34*smoothstep(.22,.78,dot(q,q)*1.75);
+  if(_Recall>0){ // how one remembers it: warm, a little too bright, soft at the edge
+   float r=dot(q,q)*2;float3 soft=0;float2 px=_MainTex_TexelSize.xy*(1.5+16*r);
+   [unroll]for(int k=0;k<12;k++){float a=k*2.39996;soft+=tex2D(_MainTex,i.uv+float2(cos(a),sin(a))*sqrt((k+.5)/12)*px).rgb;}soft/=12;
+   float3 m=lerp(c,soft,saturate(.35+r*1.6))+tex2D(_Glow,i.d).rgb*.75;float l=dot(m,float3(.3,.59,.11));
+   m=lerp(l*float3(1.16,.98,.70),m*float3(1.10,1.0,.80),.52);m=.075*float3(1,.80,.52)+m*.98;m=lerp(m,float3(1,.95,.82),smoothstep(.30,1.0,r)*.62);
+   m+=(hash(i.p.xy+frac(_Time.y*7.3)*61)-.5)*.045;c=lerp(c,m,_Recall);}
   return float4(c,1);
  } ENDCG }
 }

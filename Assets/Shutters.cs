@@ -52,7 +52,7 @@ public partial class PeelStudio {
    d.memories|=1<<f;notice=pageIndex=f;news=4.4f;dirty=true;
    Tell((f+1)+"階"+(f==7?"と屋上":"")+"に明かりが戻った");Save();
   }
-  Era();
+  Era();if(trial&&!tour&&(!proof||film63))StartRecall68(f);
  }
  bool UnlockGate(bool pay){
   if(!ReadyGate||d.bottom!=d.floor)return false;

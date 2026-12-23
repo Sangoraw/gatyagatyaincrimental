@@ -59,7 +59,7 @@ public partial class PeelStudio {
  void WalkCamera(){
   signage.mainTexture=font.material.mainTexture;
   roomCam.targetTexture=null;roomCam.aspect=(float)sw/sh;roomCam.fieldOfView=69;
-  roomCam.transform.SetPositionAndRotation(eye+V.up*.023f*Sin(walkBob),Q.Euler(pitch,yaw,0));Watch66Blend();
+  roomCam.transform.SetPositionAndRotation(eye+V.up*.023f*Sin(walkBob),Q.Euler(pitch,yaw,0));Watch66Blend();Recall68Blend();
  }
  void View(){
   bool book=menu==Page.Book;
@@ -293,6 +293,7 @@ public partial class PeelStudio {
    }
    return;
   }
+  if(recall68>=0&&Recall68Tick(dt)){Feedback(dt);return;}
   if(watch66&&Watch66Tick(dt)){Feedback(dt);return;}
   if(Input.GetKeyDown(KeyCode.M)&&(!AtDesk||!flight&&!dragging&&!holding&&(prize<0||Shell))){Show(Page.Diary);return;}
   if(Input.GetKeyDown(KeyCode.Escape)){if(AtDesk)Leave();else Show(Page.Options);return;}

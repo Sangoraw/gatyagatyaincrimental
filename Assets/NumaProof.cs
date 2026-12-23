@@ -113,6 +113,13 @@ public partial class PeelStudio {
      Era();WalkCamera();ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("n"+(f+1)+"-"+i+"-"+m);}}
    hideUI=false;Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaR: the memories that come up with the lights
+  if(Arg63("-numaR")){
+   RoofVisit(false);foreach(int f in Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();Era();StartRecall68(f);
+    foreach(float at in new[]{.12f,.7f,2.4f,3.6f,5.4f,6.4f,8.6f}){recallAge68=at-.001f;Recall68Tick(.001f);titleClock=toastTime=0;ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("r"+(f+1)+"-"+(int)(at*100));}
+    recallAge68=99;Recall68Tick(.01f);}
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaM: where one can walk, and the shop from many places
   if(Arg63("-numaM")){
    RoofVisit(false);int whole=d.done;

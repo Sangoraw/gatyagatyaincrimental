@@ -117,6 +117,7 @@ public partial class PeelStudio {
   if(riding&&Veil62>.001f&&menu==Page.None&&!paused){Crossing62();return;}
   if(aboard){CabinHUD();return;}
   if(letter>=0){LetterHUD();return;}
+  if(recall68>=0&&menu==Page.None&&!paused){Recall68Hud();return;}
   if(!tour&&Healing63Hud())return;
   if(trial&&menu==Page.None&&!AtDesk&&!d.rooftop&&!riding&&jackpot63>.95f&&jackpot63<7.3f&&HutSeen63&&(HutAt-eye).magnitude<6.5f){Cash();BigWin63();return;}   // nothing between the eye and the coins
   if(watch66&&menu==Page.None&&!paused){Watch66Hud();return;}
