@@ -100,12 +100,14 @@ public partial class PeelStudio {
   Contact(x,z,1.44f,1.23f);Detail(pot22,Paint("AC6140",.17f),P(x,.016f,z),V.one);
   Disc(soil22,x,.446f,z,.266f,.034f);
   Disc(gold,x,.436f,z,.304f,.009f);
+  int was67=age67;if(Ages67){age67=2;for(int j=0;j<8;j++)Detail(leafBlade,Paint("6B4E2C",.05f,46),P(x,.44f,z),P(.42f,.86f+.12f*Sin(j*5),.36f),52+j*4,j*137.5f,14*Sin(j));age67=1;}
   for(int j=0;j<17;j++){
    float a=j*137.508f;
    var m=Paint(new[]{"385C32","497633","254D32","6B913D"}[j%4],.27f,46);
    m.SetFloat("_Sides",0);
    Detail(leafBlade,m,P(x,.453f,z),P(.76f+.2f*Sin(j),1.22f+.38f*Sin(j*5),.65f+.31f*Cos(j*4)),j*3.2f-44,a,9*Sin(j));
   }
+  age67=was67;
  }
  Material soil22=>Paint("322319",.07f);
  void Garment(float x,int i,int k){

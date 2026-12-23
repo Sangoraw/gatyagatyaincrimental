@@ -65,7 +65,7 @@ public partial class PeelStudio {
   led=Paint("FFDA82",0,3);rose=Paint("CA5542",.48f);shade=Paint("160E0A",0,4,.76f);
   var butter=Paint("FFF6A6",0,3);var pink=Paint("FFA362",0,3);var panel=Paint("5A5048",.2f);
   tower=Group(world,"Department store");
-  still=Group(tower,"Atrium");BuildMall();BakeFixtures();RoofSet();
+  still=Group(tower,"Atrium");if(Ages67)for(int f=0;f<8;f++)Ages67Set(tower,f);BuildMall();BakeFixtures();RoofSet();
   if(tour){PlayerLens();return;}
   still=Group(world,"Service");
   var hallRoot=still;still=Group(hallRoot,"Opening booth");

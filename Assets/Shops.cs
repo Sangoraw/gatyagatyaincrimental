@@ -27,15 +27,17 @@ public partial class PeelStudio {
  }
  void BaseAt(Transform p,float x,float y,float z,float yaw=0){origin=p.localToWorldMatrix*Matrix4x4.TRS(P(x,y,z),Q.Euler(0,yaw,0),V.one);}
  void Detail(Mesh m,Material mat,V position,V scale,float pitch=0,float yaw=0,float roll=0){
+  if(age67==2&&!Ages67)return;var fittings=age67!=0&&Ages67?parts67[age67]:this.fittings;
   if(!fittings.TryGetValue(mat,out var parts))fittings[mat]=parts=new List<CombineInstance>();
   parts.Add(new CombineInstance{mesh=m,transform=origin*Matrix4x4.TRS(position,Q.Euler(pitch,yaw,roll),scale)});
  }
  void D(Material m,float x,float y,float z,float w,float h,float l,float roll=0)=>Detail(cube,m,P(x,y,z),P(w,h,l),0,0,roll);
  void Oval(Material m,float x,float y,float z,float w,float h,float l,float roll=0)=>Detail(bead,m,P(x,y,z),P(w,h,l),0,0,roll);
  void Disc(Material m,float x,float y,float z,float r,float h,bool front=false)=>Detail(drum,m,P(x,y,z),P(2*r,h*.5f,2*r),front?90:0);
- void LabelArt(int id,float x,float y,float z,float w,float h)=>Detail(quad,shopPrints[id],P(x,y,z),P(w,h,1));
+ void LabelArt(int id,float x,float y,float z,float w,float h)=>Print67(shopPrints[id],P(x,y,z),P(w,h,1));
  void Contact(float x,float z,float w,float l)=>Detail(quad,shade,P(x,.021f,z),P(w,l,1),90);
  void FinishShop(){
+  if(Ages67)FlushAges67();
   foreach(var pair in fittings){
    Mesh m=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
    m.CombineMeshes(pair.Value.ToArray(),true,true,false);
@@ -60,10 +62,11 @@ public partial class PeelStudio {
   D(jet,u,1.43f,-.29f,.816f,.84f,.035f);
   D(chrome,u,.16f,-.401f,.82f,.04f,.023f);
   if(game){
-   LabelArt(4+id,u,1.43f,-.314f,.77f,.782f);
+   int was=age67,look=sheets67++%5;age67=1;LabelArt(4+id,u,1.43f,-.314f,.77f,.782f);D(lightBox,u,1.858f,-.318f,.80f,.022f,.02f);
+   if(look!=2)Sheet67(u,-.02f,.975f,2.06f+.03f*look,1.42f,100+look);else if(was==0&&Ages67)Paper67(u,1.42f,-.322f,.44f,.30f,"故 障 中",.075f,-4);
+   age67=1;for(int j=-4;j<=4;j++)Oval(j%2==0?lightBox:lemon,u+.091f*j,1.94f,-.364f,.030f,.030f,.026f);age67=was;
    D(cream,u,1.934f,.045f,.93f,.13f,.76f);
    D(gold,u,1.94f,-.338f,.87f,.082f,.03f);
-   for(int j=-4;j<=4;j++)Oval(j%2==0?lightBox:lemon,u+.091f*j,1.94f,-.364f,.024f,.024f,.023f);
    D(jet,u,.9f,-.45f,.92f,.093f,.41f);D(cream,u,.84f,-.45f,.9f,.062f,.38f);
    Disc(chrome,u-.23f,1,-.51f,.018f,.14f);Oval(peach,u-.23f,1.08f,-.51f,.064f,.064f,.064f);
    for(int j=0;j<2;j++){Disc(steel,u+.09f+j*.141f,.949f,-.53f,.063f,.024f);Disc(j==0?lemon:peach,u+.09f+j*.141f,.97f,-.53f,.052f,.034f);}

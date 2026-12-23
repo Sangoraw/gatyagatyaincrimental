@@ -132,7 +132,7 @@ public partial class PeelStudio {
   if(visitors.gameObject.activeSelf!=crowd)visitors.gameObject.SetActive(crowd);
   float wear=d.rooftop?0:.18f*patina;
   Shader.SetGlobalVector("_Years",new Vector4(f,wear,deckY,0));
-  if(music)music.pitch=(.99f-.28f*wear)*(rush67?1.16f:1);
+  if(music)music.pitch=(.99f-.28f*wear)*(rush67?1.06f+.10f*RushHeat67:1);
   for(int k=0;k<2;k++)entrance[k].localPosition=P((1-2*k)*(restored?2.48f*Smooth(1-openingDay/4):0),0,11);
   if(crowd){
    visitors.localPosition=V.forward*(2.49f*Smooth(1-openingDay/4));

@@ -2,12 +2,17 @@ using UnityEngine;
 using static UnityEngine.Mathf;
 using V=UnityEngine.Vector3;
 // タイムサービス: every so many capsules a hand bell rings at the counter. For a few seconds the capsules come down from
-// the top of the heap in whole rows; keep the button down and wave, and row after row flies open and shut again.
+// the top of the heap in whole rows; keep the button down and wave, and row after row flies open and shut again. The first one is a small affair - four at a
+// time for six seconds, two strokes of the bell -; まとめ開封 and its own upgrade make it longer, wider and louder.
 public partial class PeelStudio {
  bool rush67,rushSaid67,rushOut67;float rushLeft67,rushAge67=99,rushOver67=99,rushWave67,rushRing67;int rushCount67,rushCoin67,rushRounds67,rushBells67;Transform rushRays67;Material rushRayMat67;
  int RushNeed67=>d.rushes67==0?15:Min(40,22+4*d.rushes67);
- float RushTime67=>10+d.up63[6];
- int RushRow67=>Min(11,8+d.up63[4]+(Core63(6)>0?1:0));
+ float RushTime67=>6+d.up63[6];
+ int RushRow67=>RushRowAt67(d.up63[6]);
+ int RushRowAt67(int level)=>Min(11,4+d.up63[4]+(Core63(6)>0?1:0)+level/2);
+ // 0 for the first ones, 1 once the rows are ten wide
+ float RushHeat67=>Clamp01((RushRow67-4)/6f);
+ string RushText67(int level)=>RushRowAt67(level)+" 個ずつ "+(6+level)+" 秒";
  bool RushReady67=>d.motion63>0&&!rush67&&d.rush67>=RushNeed67&&Needed+d.bag.Count>=8;
  void RushMake67(){
   rushRayMat67=new Material(Paint("FFD978",0,4,.5f));rushRayMat67.SetFloat("_Sides",0);
@@ -32,12 +37,12 @@ public partial class PeelStudio {
   if(RushReady67&&(jackpot63<0||jackpot63>7.4f)&&reach63<2)RushStart67();
  }
  void RushStart67(){
-  d.rush67=0;rush67=true;rushAge67=0;rushLeft67=RushTime67;rushCount67=rushCoin67=rushRounds67=0;rushWave67=0;rushBells67=7;rushRing67=0;gain63=0;gainPops63=0;gainAge63=99;
-  RushFill67();dirty=true;Pitch63(grandChime,.35f,1.5f);
+  d.rush67=0;rush67=true;rushAge67=0;rushLeft67=RushTime67;rushCount67=rushCoin67=rushRounds67=0;rushWave67=0;rushBells67=3+RoundToInt(4*RushHeat67);rushRing67=0;gain63=0;gainPops63=0;gainAge63=99;
+  RushFill67();dirty=true;if(RushHeat67>.3f)Pitch63(grandChime,.35f*RushHeat67,1.5f);
  }
  void RushEnd67(){
   rush67=false;rushOver67=0;rushOut67=Needed==0&&d.bag.Count==0;d.rushes67++;d.rushBest67=Max(d.rushBest67,rushCount67);dirty=true;
-  Pitch63(bell,.8f,1);Pitch63(sparkle,.8f,1);Open63Voice("coins",.9f,1);Open63Voice("omake",.8f,1);StartSweep63();
+  float loud=.55f+.45f*RushHeat67;Pitch63(bell,.8f*loud,1);Pitch63(sparkle,.8f*loud,1);Open63Voice("coins",.9f*loud,1);if(RushHeat67>.3f)Open63Voice("omake",.8f*loud,1);StartSweep63();
  }
  // getting up half way keeps what is left of it
  void RushDrop67(){if(!rush67)return;rush67=false;d.rush67=Clamp(RoundToInt(RushNeed67*Clamp01(rushLeft67/RushTime67)),0,RushNeed67);rushOver67=99;}
@@ -48,7 +53,7 @@ public partial class PeelStudio {
   if(rushBells67>0){rushRing67-=dt;if(rushRing67<=0){rushRing67=.105f;rushBells67--;Pitch63(bell,.62f,rushBells67%2==0?1.62f:1.44f);}}
   float want=rush67&&!d.calm63?1:rushOver67<1.6f&&!d.calm63?1-rushOver67/1.6f:0;
   bool on=want>.01f&&AtDesk;if(rushRays67.gameObject.activeSelf!=on)rushRays67.gameObject.SetActive(on);
-  if(on){rushRays67.localEulerAngles=P(0,0,Time.time*26);float beat=1+.05f*Sin(rushAge67*9)+.10f*Clamp01(rushWave67);rushRays67.localScale=V.one*7.2f*beat*Smooth(Clamp01(rushAge67/.4f));var c=C("FFC25A");c.a=.34f*want;rushRayMat67.SetColor("_Tint",c);}
+  if(on){rushRays67.localEulerAngles=P(0,0,Time.time*26);float beat=1+.05f*Sin(rushAge67*9)+.10f*Clamp01(rushWave67);rushRays67.localScale=V.one*(4.6f+2.6f*RushHeat67)*beat*Smooth(Clamp01(rushAge67/.4f));var c=C("FFC25A");c.a=(.10f+.24f*RushHeat67)*want;rushRayMat67.SetColor("_Tint",c);}
  }
  // hold and wave: the same movement opens a row and shuts it
  void RushHand67(float dt,bool held,float move){
@@ -63,16 +68,16 @@ public partial class PeelStudio {
  void Rush67Hud(){
   bool board=jackpot63>.9f&&jackpot63<7.4f;if(board)return;
   if(rush67){
-   float a=rushAge67,warn=rushLeft67<3?.5f+.5f*Sin(rushLeft67*18):0,slide=Smooth(a/.22f);
+   float a=rushAge67,heat=RushHeat67,big=.62f+.38f*heat,warn=rushLeft67<3?.5f+.5f*Sin(rushLeft67*18):0,slide=Smooth(a/.22f);
    Pad(0,0,W,78*slide,"C4281C",.96f,0);Pad(0,74*slide,W,4,"FFD978",slide,0);
-   for(int i=0;i<33;i++){bool lit=(i+(int)(a*9))%3==0;Pad(i*W/32f-8,70*slide-2,14,14,lit?"FFF3B0":"E8883A",slide,7);}
+   for(int i=0;i<33;i++){if(heat<.3f&&i%4!=0||heat<.6f&&i%2!=0)continue;bool lit=(i+(int)(a*(4+5*heat)))%3==0;Pad(i*W/32f-8,70*slide-2,14,14,lit?"FFF3B0":"E8883A",slide,7);}
    Txt("タイムサービス",26,8,330,54,31,"FFF0B8",true);
    float bar=Clamp01(rushLeft67/RushTime67);Pad(362,25,W-362-300,24,"5A120C",1,12);Pad(365,28,Max(8,(W-368-300)*bar),18,warn>.5f?"FFFFFF":"FFCB33",1,9);
    Txt(rushCount67+" 個",W-286,8,250,54,33,Paper);
-   if(a<1.15f){float s=1+1.5f*Exp(-a*11),o=Clamp01((a-.85f)/.3f);if(o<1){float X=W/2-W*1.1f*o*o,Yb=H*.34f;Pad(-W*1.1f*o*o,Yb,W,150*Smooth(a/.12f),"C4281C",.93f,0);Swell63("タイムサービス！",X+5,Yb+78,84*s,84,"5A120C");Swell63("タイムサービス！",X,Yb+72,84*s,84,"FFF0B8");}}
+   if(a<1.15f){float s=(1+1.5f*heat*Exp(-a*11))*big,o=Clamp01((a-.85f)/.3f);if(o<1){float X=W/2-W*1.1f*o*o,Yb=H*.34f;Pad(-W*1.1f*o*o,Yb+75-75*big,W,150*big*Smooth(a/.12f),"C4281C",.93f,0);Swell63("タイムサービス！",X+5,Yb+78,84*s,84,"5A120C");Swell63("タイムサービス！",X,Yb+72,84*s,84,"FFF0B8");}}
    else if(d.rushes67<3&&rushRounds67<2||!dragging&&prize<0&&enter63>.8f){float b=6*Sin(Time.time*15);PatchAt(ticketBlue,new Rect(W/2-270+b,H-88,540,62));Txt("押したまま、ぶんぶん振る！",W/2-262+b,H-84,524,52,28,Sun);}
   }else if(rushOver67<2.5f){
-   float a=rushOver67,o=Clamp01((a-2.1f)/.4f),s=1+.9f*Exp(-a*10);
+   float a=rushOver67,o=Clamp01((a-2.1f)/.4f),s=(1+.9f*RushHeat67*Exp(-a*10))*(.7f+.3f*RushHeat67);
    Pad(0,H*.26f,W,214*Smooth(a/.12f)*(1-o),"C4281C",.93f,0);if(o<.5f){
     Txt(rushOut67?"売 り 切 れ ！":"タイムサービス　終了",0,H*.26f+8,W,50,30,"FFF0B8");
     int coin=RoundToInt(rushCoin67*Smooth(Clamp01(a/.8f)));Swell63("+"+coin.ToString("N0"),W/2+4,H*.26f+104,82*s,82,"5A120C");Swell63("+"+coin.ToString("N0"),W/2,H*.26f+99,82*s,82,"FFE45A");

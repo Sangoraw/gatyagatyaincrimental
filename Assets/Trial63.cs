@@ -28,7 +28,7 @@ public partial class PeelStudio {
  static int BagAt63(int l)=>l<4?3+l:Min(30,6+(l-3)*2);
  int Scoop63=>1+(Core63(7)>0?1:0)+d.up63[3];
  int Batch63=>reelBatch63>0?reelBatch63:rush67?RushRow67:1+d.up63[4]+(Core63(6)>0?1:0);
- float Speed63=>(1+.06f*d.up63[2])*(rush67?1.7f:1);
+ float Speed63=>(1+.06f*d.up63[2])*(rush67?1.4f+.3f*RushHeat67:1);
  int Price63(int i)=>RoundToInt(upBase63[i]*Pow(upGrow63[i],d.up63[i]));
  bool Open63(int i)=>i==4?d.opens63>0:i==6?d.rushes67>0:i!=5||d.jackpots63>0||d.up63[5]>0;
  float Pot63=>1+.20f*d.up63[5];
@@ -41,7 +41,7 @@ public partial class PeelStudio {
    case 2:return "開ける速さ ＋"+6*l+"%"+(Full63(i)?"":"　→　＋"+6*(l+1)+"%");
    case 3:return "一度に "+Scoop63+" 個"+(Full63(i)?"":"　→　"+(Scoop63+1)+" 個");
    case 5:return Open63(5)?"貯まる賞金 ＋"+20*l+"%"+(Full63(i)?"":"　→　＋"+20*(l+1)+"%"):"屋上の台で大当たりを出すと使えます";
-   case 6:return Open63(6)?RushTime67+" 秒間"+(Full63(i)?"":"　→　"+(RushTime67+1)+" 秒間"):"一度タイムサービスを迎えると使えます";
+   case 6:return Open63(6)?RushText67(d.up63[6])+(Full63(i)?"":"　→　"+RushText67(d.up63[6]+1)):"一度タイムサービスを迎えると使えます";
    default:return Open63(4)?"一度に "+Batch63+" 個"+(Full63(i)?"":"　→　"+(Batch63+1)+" 個"):"一つ開けると使えます";
   }
  }
@@ -393,7 +393,8 @@ public partial class PeelStudio {
  // The floor comes back in a ring that starts where the player stands.
  V healAt63;
  float Progress63{get{int f=d.floor;float first=f==7?Skip63:Goal(f+1),last=Goal(f);return Clamp01((d.done-first)/Max(1,last-first));}}
- void Heal63Set(){bool on=trial&&opening!=0;float r=on?40*Pow(Clamp01((slide-.10f)/.88f),1.45f):0;Shader.SetGlobalVector("_Heal",new Vector4(healAt63.x,healAt63.z,r-.4f,on?1:0));}
+ float healR67;
+ void Heal63Set(){bool on=trial&&opening!=0;float r=on?40*Pow(Clamp01((slide-.10f)/.88f),1.45f):0;healR67=r-.4f;Shader.SetGlobalVector("_Heal",new Vector4(healAt63.x,healAt63.z,r-.4f,on?1:0));}
  float gainAge63=99,gain63;int gainPops63;
  int Shown63=>Max(0,d.coins-(sweep63>=0?RoundToInt(unswept63*(1-Clamp01((sweep63-.25f)/.55f))):unswept63)-(jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:0));
  void Cash63(){

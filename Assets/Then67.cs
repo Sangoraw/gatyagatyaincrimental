@@ -1,0 +1,172 @@
+using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.Mathf;
+using V=UnityEngine.Vector3;
+using Q=UnityEngine.Quaternion;
+// The shop has two ages. Closed: machines under dust sheets, shutters down, posters bleached and torn, litter, dead lamps.
+// When the ring of light passes, each of these gives way, right where the ring is, to what stood there while the shop was open
+// (the user, 2026-12-24: "あかりが戻ったら当時のものに変えたい"). Things drawn with age67=1 belong to the open shop, 2 to the closed one.
+public partial class PeelStudio {
+ bool Ages67=>trial&&!tour;
+ int age67,built67,sheets67;                                             // built67: the floor being built; 8 = what stands beside the player on any floor
+ readonly Transform[,] ages67=new Transform[3,9];
+ readonly Dictionary<Material,List<CombineInstance>>[] parts67={null,new Dictionary<Material,List<CombineInstance>>(),new Dictionary<Material,List<CombineInstance>>()};
+ readonly Dictionary<Material,Material>[] mats67={null,new Dictionary<Material,Material>(),new Dictionary<Material,Material>()};
+ readonly List<(Transform t,int f,int age)> words67=new List<(Transform,int,int)>();
+ Material Aged67(Material m,int age){if(!mats67[age].TryGetValue(m,out var a)){a=new Material(m);a.SetFloat("_Era",age);mats67[age][m]=a;}return a;}
+ void Ages67Set(Transform holder,int f){for(int a=1;a<3;a++){ages67[a,f]=Group(holder,(a==1?"Open shop ":"Closed shop ")+(f+1));}}
+ void FlushAges67(){
+  for(int a=1;a<3;a++){
+   foreach(var pair in parts67[a]){var m=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};m.CombineMeshes(pair.Value.ToArray(),true,true,false);Form(ages67[a,built67],m,Aged67(pair.Key,a),V.zero,V.one,"Things");}
+   parts67[a].Clear();
+  }
+ }
+ // parts made as objects of their own are baked and handed to one age
+ void BakeAge67(Transform g,int age,int f){
+  var was=still;still=g;int had=g.childCount;BakeFixtures();still=was;for(int i=had;i<g.childCount;i++)g.GetChild(i).SetPositionAndRotation(V.zero,Q.identity);
+  foreach(var w in g.GetComponentsInChildren<TextMesh>())words67.Add((w.transform,f,age));
+  foreach(Transform t in g.GetComponentsInChildren<Transform>(true))if(t.TryGetComponent<MeshRenderer>(out var r)&&!t.GetComponent<TextMesh>()){if(!r.enabled)Destroy(t.gameObject);else r.sharedMaterial=Aged67(r.sharedMaterial,age);}
+ }
+ void Word67(int age,string msg,V pos,float size,string color="FFF6D9",float yaw=0){
+  if(!Ages67)return;var p=ages67[age,built67];Word(p,msg,P(0,0,0),size,color,yaw);var t=p.GetChild(p.childCount-1);
+  t.SetPositionAndRotation(origin.MultiplyPoint3x4(pos),origin.rotation*Q.Euler(0,yaw,0));words67.Add((t,built67,age));
+ }
+ // a poster: as printed, and bleached and torn (the shader tears it)
+ void Print67(Material m,V pos,V scale,float pitch=0,float yaw=0){
+  if(!Ages67||age67!=0){Detail(quad,m,pos,scale,pitch,yaw);return;}
+  age67=1;Detail(quad,m,pos,scale,pitch,yaw);age67=2;Detail(quad,m,pos,scale,pitch,yaw);age67=0;
+ }
+ Mesh sheetMesh67,drapeMesh67;Material sheet67;
+ void Sheet67(float x,float z,float w,float h,float l,int seed){
+  if(!sheetMesh67){
+   sheetMesh67=Grid(72,16,(u,t)=>{
+    float a=2*PI*u,c=Cos(a),s=Sin(a),k=t<.80f?1:Sqrt(Max(0,1-Pow((t-.80f)/.20f,2))),hang=Pow(1-Min(1,t/.80f),1.3f);
+    float fold=1+hang*(.05f*Cos(11*a+1)+.035f*Cos(17*a+2.3f)+.05f)+.012f*Cos(5*a+7*t);
+    return P(.5f*Sign(c)*Pow(Abs(c),.38f)*k*fold,t<.80f?t/.80f*.955f+hang*.016f*Sin(7*a):.955f+.045f*(1-k*k)+.012f*Sin(3*a)*k,.5f*Sign(s)*Pow(Abs(s),.38f)*k*fold);});
+   // over a machine: it lies on the counter in front and climbs the back
+   drapeMesh67=Grid(96,26,(u,t)=>{
+    float a=2*PI*u,c=Cos(a),s=Sin(a),k=t<.86f?1:Sqrt(Max(0,1-Pow((t-.86f)/.14f,2))),h=t<.86f?t/.86f*.965f:.965f+.035f*(1-k*k),hang=Pow(1-Min(1,t/.86f),.8f);
+    float front=Lerp(.52f,.185f,Smooth((h-.40f)/.13f))+.035f*Sin(3*a+h*5)*(1-hang),z=Sign(s)*Pow(Abs(s),.34f),x=Sign(c)*Pow(Abs(c),.34f);
+    float fold=.030f*hang*(Cos(13*a+1)+.7f*Cos(23*a+2.1f+h*2))+.012f*Cos(7*a+9*h);
+    return P((.492f+.6f*fold)*x*k,h+hang*.012f*Sin(9*a),(z<0?z*(front+fold):z*(.40f+.4f*fold))*k);});
+   foreach(var m in new[]{sheetMesh67,drapeMesh67}){var uv=m.uv;for(int i=0;i<uv.Length;i++)uv[i]*=3.2f;m.uv=uv;}
+   sheet67=new Material(Paint("C6BCA6",.04f,24));sheet67.SetFloat("_Sides",0);
+  }
+  int was=age67;age67=2;Detail(seed>=100?drapeMesh67:sheetMesh67,sheet67,P(x,.03f,z),P(w,h,l),0,seed>=100?0:seed%2*180);age67=was;
+ }
+ // a paper stuck on, a little askew
+ void Paper67(float x,float y,float z,float w,float h,string msg,float size,float roll=2){
+  int was=age67;age67=2;D(Paint("D9CDB2",.05f),x,y,z,w,h,.006f,roll);for(int s=-1;s<=1;s+=2)D(Paint("B79B5C",.2f),x+s*w*.44f,y+h*.47f,z-.004f,.09f,.035f,.006f,roll+s*24);age67=was;Word67(2,msg,P(x,y,z-.012f),size,"5A3A2C");
+ }
+ void Shutter67(float w,float h){
+  int was=age67;age67=2;var slat=Paint("8E9089",.35f);D(Paint("5C5E5A",.2f),0,h/2,-.105f,w,h,.03f);int n=RoundToInt(h/.135f);for(int i=0;i<n;i++)D(slat,0,(i+.5f)*h/n,-.135f,w,h/n*.80f,.028f);
+  D(Paint("6D6A60",.3f),0,.05f,-.15f,w,.1f,.06f);D(jet,0,.62f,-.158f,.24f,.05f,.03f);age67=was;
+ }
+ // ---- things of those days, each under a sheet until its floor is alight
+ static readonly V[] spots67={P(12,0,-.95f),P(7,0,-6.35f),P(10.9f,0,-6.35f),P(-6.4f,180,-6.35f),P(-12.9f,0,-6.35f),P(-12,0,19.1f),P(12,0,19.1f)};
+ bool Spot67(V p){if(!Ages67)return false;foreach(V s in spots67)if(Abs(p.x-s.x)<1.06f&&Abs(p.z-s.z)<.98f)return true;return false;}
+ int Thing67(int f,int i)=>f==7?new[]{0,3,1,2,4,1,3}[i]:f==6?new[]{5,6,9,8,7,8,5}[i]:(i*3+(7-f)*4)%10;
+ void Things67(Transform p,int f){
+  for(int i=0;i<spots67.Length;i++){
+   V s=spots67[i];float yaw=s.z<-5?180:0;BaseAt(p,s.x,0,s.z,yaw);age67=1;Contact(0,0,2.1f,1.8f);Thing(Thing67(f,i));
+   Sheet67(0,0,1.45f+.12f*(i%2),1.62f+.16f*(i%3),1.18f,i+f);age67=2;Contact(0,0,2.2f,1.9f);age67=0;
+  }
+ }
+ void Thing(int k){
+  Material red=Paint("D63B2A",.55f),white=Paint("FFF6E4",.4f),blue=Paint("3E8FC4",.5f),pink=Paint("FF9DB8",.35f),yellow=Paint("FFC93C",.5f),sky=Paint("93C8E4",.4f),brown=Paint("7A4526",.4f),lime=Paint("58B368",.6f),glow=lightBox;
+  void Coin(float x){D(red,x,.48f,-.42f,.25f,.9f,.25f);D(gold,x,.95f,-.42f,.29f,.06f,.29f);D(jet,x,.78f,-.553f,.04f,.11f,.015f);D(white,x,.60f,-.552f,.17f,.13f,.012f);Word67(1,"10円",P(x,.60f,-.566f),.075f,"B3261E");}
+  void Board(string msg,float y,float w,Material back,float size=.17f){for(int s=-1;s<=1;s+=2)Disc(gold,s*w*.42f,y/2,.42f,.022f,y);D(gold,0,y,.40f,w+.07f,.37f,.05f);D(back,0,y,.372f,w,.30f,.03f);for(int j=0;j<9;j++)Oval(glow,(j-4)*w/8.6f,y+.215f,.385f,.028f,.028f,.028f);Word67(1,msg,P(0,y,.35f),size);}
+  void Base(Material m){Disc(steel,0,.05f,0,.62f,.1f);Disc(m,0,.15f,0,.55f,.12f);Disc(chrome,0,.38f,0,.075f,.4f);}
+  switch(k){
+   case 0: // a rocket to ride
+    Base(blue);Oval(white,0,1.02f,0,.74f,.31f,.31f);Oval(red,-.60f,1.02f,0,.27f,.215f,.215f);Disc(gold,-.02f,.70f,0,.2f,.08f);
+    D(red,.60f,1.32f,0,.30f,.46f,.05f,-24);for(int s=-1;s<=1;s+=2){D(red,.58f,.98f,s*.29f,.34f,.05f,.30f);Oval(sky,-.27f,1.13f,s*.265f,.095f,.095f,.05f);Oval(yellow,.12f,1.04f,s*.305f,.075f,.075f,.03f);}
+    Oval(yellow,.80f,1.02f,0,.13f,.15f,.15f);Oval(red,.88f,1.02f,0,.09f,.10f,.10f);D(jet,.10f,1.31f,0,.36f,.07f,.32f);D(chrome,-.16f,1.42f,0,.03f,.16f,.36f);Coin(.74f);Board("う ち ゅ う 号",1.93f,1.42f,blue);break;
+   case 1: // an elephant to ride
+    Base(yellow);Oval(sky,.06f,.93f,0,.50f,.40f,.36f);Oval(sky,-.50f,1.16f,0,.29f,.29f,.27f);for(int s=-1;s<=1;s+=2){Oval(blue,-.40f,1.20f,s*.30f,.20f,.25f,.045f);Oval(jet,-.70f,1.24f,s*.145f,.035f,.045f,.03f);for(int q=-1;q<=1;q+=2)Disc(sky,.06f+q*.30f,.54f,s*.20f,.10f,.36f);}
+    for(int j=0;j<6;j++)Oval(sky,-.76f-.05f*Sin(j*.6f),1.10f-.085f*j,0,.092f-.007f*j,.085f,.085f);
+    D(red,.10f,1.28f,0,.52f,.05f,.52f);D(gold,.10f,1.25f,0,.56f,.03f,.56f);D(jet,.12f,1.34f,0,.34f,.07f,.30f);Coin(.76f);Board("ぞ う さ ん",1.93f,1.3f,red);break;
+   case 2: // cotton candy
+    D(pink,0,.50f,0,1.16f,.86f,.72f);for(int j=-4;j<=4;j++)D(white,j*.128f,.50f,-.365f,.062f,.84f,.02f);Disc(chrome,0,1.0f,0,.40f,.17f);
+    for(int j=0;j<7;j++)Oval(j%2==0?pink:white,.22f*Cos(j*.9f),1.13f+.05f*(j%3),.22f*Sin(j*.9f),.17f,.12f,.17f);for(int s=-1;s<=1;s+=2){Disc(white,s*.47f,1.13f,-.2f,.012f,.42f);Oval(s<0?pink:sky,s*.47f,1.42f,-.2f,.17f,.20f,.16f);}
+    Board("わ た が し",1.93f,1.34f,red);break;
+   case 3: // balloons
+    Disc(red,0,.13f,0,.34f,.26f);Disc(white,0,.28f,0,.36f,.05f);Disc(gold,0,.95f,0,.022f,1.35f);D(white,0,.80f,-.05f,.62f,.32f,.03f);Word67(1,"ふうせん",P(0,.80f,-.075f),.125f,"B3261E");
+    for(int j=0;j<15;j++){float a=j*2.4f,r=.13f+.115f*Sqrt(j);V at=P(r*Cos(a),1.94f-.05f*Sqrt(j)*(j%3-.2f),r*Sin(a)*.8f);Oval(Paint(colors[j%6],.85f),at.x,at.y,at.z,.165f,.20f,.165f);Disc(cream,at.x*.5f,1.48f,at.z*.5f,.004f,.5f);}break;
+   case 4: // ring toss
+    for(int t=0;t<3;t++){D(t%2==0?red:white,0,.20f+.21f*t,-.28f+.30f*t,1.36f,.40f+.42f*t,.30f);D(gold,0,.41f+.42f*t,-.28f+.30f*t,1.40f,.025f,.32f);
+     for(int j=0;j<4;j++){float x=(j-1.5f)*.33f,y=.42f+.42f*t;var m=Paint(colors[(j+t*2)%6],.6f);if((j+t)%3==0){Oval(m,x,y+.11f,-.28f+.30f*t,.10f,.11f,.10f);Oval(m,x,y+.27f,-.28f+.30f*t,.075f,.075f,.075f);}else if((j+t)%3==1){Disc(m,x,y+.10f,-.28f+.30f*t,.075f,.20f);Disc(cream,x,y+.215f,-.28f+.30f*t,.05f,.03f);}else{D(m,x,y+.10f,-.28f+.30f*t,.18f,.20f,.13f);D(cream,x,y+.10f,-.352f+.30f*t,.13f,.12f,.01f);}}}
+    Board("わ な げ",2.02f,1.3f,blue);break;
+   case 5: // the giant soft ice
+    Disc(red,0,.10f,0,.50f,.2f);for(int j=0;j<7;j++)Disc(j%2==0?Paint("D9A25A",.3f):Paint("C48B45",.3f),0,.27f+.105f*j,0,.15f+.033f*j,.105f);Disc(Paint("D9A25A",.3f),0,1.01f,0,.42f,.09f);
+    for(int j=0;j<5;j++)Oval(white,.03f*Cos(j*2.1f),1.17f+.17f*j,.03f*Sin(j*2.1f),.41f-.082f*j,.135f,.41f-.082f*j);Oval(white,.03f,1.97f,0,.05f,.12f,.05f);
+    D(red,0,.47f,-.45f,.86f,.24f,.03f);Word67(1,"ソフトクリーム",P(0,.47f,-.475f),.105f);break;
+   case 6: // the window of wax dishes
+    D(timber,0,.40f,.05f,1.44f,.80f,.70f);D(gold,0,.81f,.05f,1.48f,.03f,.74f);D(red,0,1.30f,.36f,1.44f,1.0f,.06f);D(timber,0,1.83f,.10f,1.50f,.14f,.72f);D(glow,0,1.75f,-.10f,1.30f,.03f,.10f);for(int s=-1;s<=1;s+=2)D(gold,s*.72f,1.30f,-.27f,.03f,.98f,.03f);D(cream,0,1.27f,.14f,1.40f,.025f,.34f);
+    for(int t=0;t<2;t++)for(int j=0;j<4;j++){float x=(j-1.5f)*.33f,y=t==0?.83f:1.29f,z=t==0?-.10f:.13f;Disc(white,x,y+.012f,z,.135f,.02f);int dish=(j+t*2)%4;
+     if(dish==0){Oval(yellow,x,y+.055f,z,.105f,.055f,.075f);D(red,x,y+.105f,z,.12f,.015f,.03f,12);}else if(dish==1){Disc(lime,x,y+.12f,z,.055f,.20f);Oval(white,x,y+.24f,z,.052f,.04f,.052f);Oval(red,x+.02f,y+.285f,z,.018f,.018f,.018f);}
+     else if(dish==2){Disc(yellow,x,y+.065f,z,.062f,.09f);Disc(brown,x,y+.115f,z,.056f,.02f);Oval(white,x,y+.14f,z,.03f,.025f,.03f);}else{Oval(white,x-.04f,y+.05f,z,.06f,.05f,.06f);Oval(brown,x+.05f,y+.045f,z,.06f,.035f,.05f);D(red,x-.04f,y+.14f,z,.06f,.035f,.004f);Disc(cream,x-.07f,y+.115f,z,.003f,.10f);}}
+    Word67(1,"お 食 事 見 本",P(0,1.83f,-.275f),.105f);break;
+   case 7: // juice
+    D(steel,0,.45f,.05f,1.10f,.88f,.62f);D(chrome,0,.90f,.05f,1.16f,.05f,.68f);D(white,0,.52f,-.27f,.90f,.42f,.02f);Word67(1,"つめたい\nジュース",P(0,.52f,-.29f),.135f,"C4281C");
+    for(int s=-1;s<=1;s+=2){Disc(chrome,s*.28f,.98f,.05f,.215f,.12f);Oval(s<0?Paint("FF9A2E",.9f):Paint("8E4FB8",.9f),s*.28f,1.24f,.05f,.215f,.25f,.215f);Disc(chrome,s*.28f,1.49f,.05f,.12f,.05f);Oval(white,s*.28f-.07f,1.36f,-.10f,.03f,.05f,.02f);D(chrome,s*.28f,.985f,-.24f,.05f,.05f,.12f);}Board("オ レ ン ジ ・ グ レ ー プ",1.95f,1.4f,lime,.092f);break;
+   case 8: // shaved ice
+    D(sky,0,.42f,.05f,.96f,.84f,.66f);D(white,0,.86f,.05f,1.02f,.05f,.72f);D(blue,0,1.42f,.12f,.44f,.18f,.36f);Disc(blue,0,1.14f,.26f,.05f,.56f);Disc(chrome,.32f,1.42f,.12f,.19f,.03f,true);Disc(chrome,0,1.29f,.10f,.12f,.16f);
+    Disc(Paint("BFE6EA",.9f),0,.95f,.02f,.15f,.12f);Oval(white,0,1.05f,.02f,.15f,.13f,.15f);Oval(red,0,1.13f,.02f,.10f,.06f,.10f);for(int j=0;j<3;j++){Disc(j==0?red:j==1?lime:yellow,-.36f+.13f*j,.99f,-.18f,.042f,.22f);Disc(white,-.36f+.13f*j,1.12f,-.18f,.02f,.05f);}
+    D(white,0,1.97f,.30f,.92f,.52f,.02f);D(sky,0,1.74f,.285f,.92f,.08f,.02f);Word67(1,"氷",P(0,1.98f,.27f),.42f,"D8301F");for(int s=-1;s<=1;s+=2)Disc(gold,s*.47f,1.1f,.32f,.018f,2.2f);break;
+   default: // the plate for children
+    for(int s=-1;s<=1;s+=2)Disc(timber,s*.42f,.55f,.10f,.03f,1.1f);D(timber,0,1.08f,0,1.24f,.07f,.86f);Oval(white,0,1.14f,0,.55f,.05f,.38f);Oval(Paint("F2A15E",.3f),-.20f,1.24f,.02f,.17f,.15f,.16f);Disc(cream,-.20f,1.47f,.02f,.007f,.30f);D(white,-.105f,1.56f,.02f,.18f,.12f,.008f);Oval(red,-.105f,1.56f,.02f,.04f,.04f,.008f);
+    Oval(brown,.16f,1.20f,.08f,.13f,.06f,.09f);Oval(yellow,.18f,1.20f,-.14f,.13f,.05f,.08f);Oval(red,.34f,1.20f,-.02f,.05f,.05f,.05f);Oval(lime,.05f,1.19f,-.22f,.09f,.04f,.05f);Board("お 子 様 ラ ン チ",1.99f,1.44f,red,.15f);break;
+  }
+ }
+ // ---- the rest of a closed floor: litter, a gap or two in the ceiling, cartons, notices
+ void Closed67(Transform p,int f){
+  BaseAt(p,0,0,0);float top=f==7?5.43f:3.728f;var card=Paint("9A744A",.08f,24);var grime=Paint("1A1512",.05f);
+  age67=2;
+  for(int i=0;i<34;i++){
+   float x=16*Sin(i*54.19f+f*2.1f),z=i<22?-2.9f+3.0f*Sin(i*23.7f+f):23+3.2f*Sin(i*13.37f),y=.026f+i*.0004f,turn=i*47;
+   if(i%3==0)Detail(quad,shopPrints[(i*5+f)%12],P(x,y,z),P(.30f,.40f,1),90,turn);else Detail(cube,Paint(i%3==1?"BFB295":"A79A7E",.05f),P(x,y,z),P(.24f+.1f*(i%2),.004f,.33f),0,turn);
+  }
+  for(int i=0;i<5;i++){float x=new[]{-3.4f,4.6f,9.6f,-13.2f,-1.2f}[i],z=new[]{-3.4f,-4.4f,-1.6f,-2.2f,24.4f}[i];D(grime,x,top,z,1.16f,.012f,1.03f);D(Paint("C9C1AE",.05f,22),x+.52f,top-.17f,z,.05f,.36f,1.0f,14);Disc(jet,x-.25f,top-.32f,z+.2f,.010f,.62f);
+   Detail(cube,Paint("C9C1AE",.05f,22),P(x+.7f,.035f,z+.5f),P(1.05f,.03f,.72f),0,24+i*50);}
+  for(int s=-1;s<=1;s+=2)for(int j=-1;j<=1;j++){float x=12*s,z=11+10*j;
+   for(int k=0;k<3;k++){float h=.30f+.05f*k;Detail(cube,card,P(x-s*.66f,.155f+.31f*k,z+.10f*k),P(.42f-.05f*k,h-.01f,.44f-.06f*k),0,k*9-6);Detail(cube,Paint("C9B27A",.3f),P(x-s*.66f,.155f+.31f*k+h*.5f,z+.10f*k),P(.07f,.006f,.45f-.06f*k),0,k*9-6);}}
+  age67=0;
+  for(int s=-1;s<=1;s+=2)for(int j=-1;j<=1;j++){
+   BaseAt(p,12*s,0,11+10*j);Paper67(0,1.72f,-.44f,.56f,.42f,"閉店のお知らせ",.066f,-2);
+   for(int side=-1;side<=1;side+=2){BaseAt(p,12*s,0,11+10*j,90*side);age67=1;D(gold,0,1.62f,-.440f,.70f,.90f,.02f);age67=0;Print67(shopPrints[(j+s+f+8)%3==0?10:8+(j+2+(side+1)/2)%4],P(0,1.62f,-.456f),P(.64f,.84f,1));}
+  }
+  BaseAt(p,0,0,0);
+ }
+ // ---- what stands beside the player on every floor: the opening counter and the television
+ void Service67(){
+  built67=8;Ages67Set(world,8);
+  Material red=Paint("D63B2A",.5f),white=Paint("FFF6E4",.4f),pink=Paint("FF9DB8",.3f),tape=Paint("B59A62",.25f),card=Paint("9A744A",.08f,24);
+  BaseAt(world,0,0,0);age67=1;
+  for(int k=0;k<17;k++){float x=.68f+(k-8)*.196f;D(k%2==0?red:white,x,2.90f,1.08f,.196f,.20f,.03f);Oval(k%2==0?red:white,x,2.80f,1.08f,.098f,.075f,.016f);}
+  for(int s=-1;s<=1;s+=2)for(int k=0;k<9;k++)Oval(lightBox,.68f+s*1.49f,1.62f+k*.15f,1.155f,.030f,.030f,.030f);
+  D(gold,.67f,.72f,-.075f,3.0f,.035f,.02f);D(gold,.67f,.17f,-.03f,3.0f,.035f,.02f);D(white,1.62f,.44f,-.03f,.92f,.32f,.02f);Word67(1,"ようこそ",P(1.62f,.44f,-.05f),.16f,"C4281C");
+  Disc(Paint("3E8FC4",.8f),-.66f,.96f,.86f,.075f,.20f);for(int k=0;k<9;k++){float a=k*2.4f;Oval(k%3==0?white:k%3==1?red:pink,-.66f+.12f*Cos(a),1.16f+.035f*(k%4),.86f+.10f*Sin(a),.055f,.05f,.055f);Oval(leaf,-.66f+.14f*Cos(a+1),1.09f,.86f+.11f*Sin(a+1),.05f,.03f,.05f);}
+  age67=2;
+  for(int s=-1;s<=1;s+=2)D(tape,1.62f,.44f,-.028f,.62f,.055f,.008f,s*38);
+  for(int k=0;k<3;k++)Detail(cube,card,P(-1.22f+.05f*k,.17f+.33f*k,.72f),P(.46f-.05f*k,.32f,.46f-.05f*k),0,k*11-8);
+  D(tape,-.2f,3.34f,1.105f,.60f,.06f,.008f,-64);age67=0;Paper67(1.62f,3.02f,1.09f,.62f,.30f,"休 業 中",.105f,4);
+  BaseAt(world,HutAt.x,0,HutAt.z);const float y=1.92f;age67=1;
+  for(int s=-1;s<=1;s+=2){Detail(drum,chrome,P(s*.27f,y+1.56f,.06f),P(.018f,.17f,.018f),0,0,-s*38);Oval(red,s*.375f,y+1.695f,.06f,.03f,.03f,.03f);D(gold,-.20f+s*.985f,y,-.437f,.035f,1.46f,.02f);D(gold,-.20f,y+s*.735f,-.437f,2.0f,.035f,.02f);
+   Disc(white,s*1.42f,.16f,-.30f,.16f,.32f);D(red,s*1.42f,.20f,-.30f,.33f,.05f,.33f);for(int k=0;k<11;k++){float a=k*2.4f;Oval(k%3==0?white:k%3==1?red:pink,s*1.42f+.14f*Cos(a),.44f+.055f*(k%4),-.30f+.14f*Sin(a),.07f,.065f,.07f);Oval(leaf,s*1.42f+.17f*Cos(a+1),.37f,-.30f+.17f*Sin(a+1),.07f,.045f,.07f);}}
+  for(int k=0;k<13;k++)Oval(k%2==0?red:white,(k-6)*.19f,y+.885f-.05f*Cos((k%4-1.5f)),-.30f,.10f,.075f,.02f);
+  age67=2;for(int s=-1;s<=1;s+=2)D(tape,.86f,.55f,-.588f,.40f,.05f,.006f,s*40);
+  Detail(sheetMesh67,sheet67,P(-.62f,y+.62f,.05f),P(1.42f,.78f,1.12f));age67=0;
+  FlushAges67();
+ }
+ // which age is to be seen where
+ void Show67(){
+  if(!Ages67||!ages67[1,0])return;
+  float r=healR67;
+  for(int f=0;f<9;f++){
+   int g=f==8?d.floor:f;bool near=!d.rooftop&&Abs(g-d.floor)<=1,turning=opening!=0&&opening==g,lit=g>d.bottom&&!turning||d.finish;
+   for(int a=1;a<3;a++){var t=ages67[a,f];if(!t)continue;bool on=near&&(turning||lit==(a==1));if(t.gameObject.activeSelf!=on)t.gameObject.SetActive(on);}
+  }
+  foreach(var w in words67){int g=w.f==8?d.floor:w.f;bool on=true;if(opening!=0&&opening==g){V at=w.t.position;bool passed=new Vector2(at.x-healAt63.x,at.z-healAt63.z).magnitude+.35f*at.y<r;on=passed==(w.age==1);}if(w.t.gameObject.activeSelf!=on)w.t.gameObject.SetActive(on);}
+ }
+}

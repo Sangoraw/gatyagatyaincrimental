@@ -173,7 +173,7 @@ public partial class PeelStudio {
     float a=i*PI/13;
     for(int k=0;k<2;k++){
      float r=k==0?1.54f:.963f;
-     Oval(Paint(colors[(i+2*k)%6],.71f),r*Sin(a),1.047f+.759f*k,r*Cos(a),.152f,.154f,.152f);
+     if(i%9!=0||k==1)age67=1;Oval(Paint(colors[(i+2*k)%6],.71f),r*Sin(a),1.047f+.759f*k,r*Cos(a),.152f,.154f,.152f);age67=0;
     }
     Disc(lightBox,1.781f*Sin(a),.902f,1.781f*Cos(a),.039f,.033f);
    }

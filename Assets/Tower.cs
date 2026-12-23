@@ -21,7 +21,7 @@ public partial class PeelStudio {
  bool MallBlock(V p){
   float x=Abs(p.x),z=Abs(p.z-11);
   if(d.floor==0&&(Abs(x-4.67f)<.962f&&Abs(p.z+5.87f)<.973f||Abs(p.x-9.23f)<2.71f&&Abs(p.z+5.92f)<.78f))return true;
-  if(LobbyBlock(p))return true;
+  if(LobbyBlock(p)||Spot67(p))return true;
   if(p.x>=14.35f)return EastBlock(p);
   if(x>17.05f||z>18.02f)return true;
   if(z>16.26f&&x<3.34f&&(p.z>11||d.floor!=0))return true;
@@ -93,7 +93,7 @@ public partial class PeelStudio {
   Shader.SetGlobalTexture("_Surfaces",Resources.Load<Texture2D>("DeckSurfaces"));ShopMaterials();HolidayArt();Outside();StorySet();
   for(int f=0;f<8;f++){
    var p=Group(still,departments[f],V.up*4*f);
-   int g=Look67(f);var band=Paint(shades[g]);
+   int g=Look67(f);var band=Paint(shades[g]);built67=f;
    var floor=Paint(g==7?"AB3240":shades[f],0,7);
    void Slab(float x,float z,float w,float l){
     Box(p,floor,x,-.015f,z,w,.03f,l);
@@ -134,6 +134,7 @@ public partial class PeelStudio {
      if(side!=1||f==0)ShopFront(wall,f==0&&side==2?0:g,j,x,depth,window,band);
      if(g==0&&!window&&(Abs(j)!=1||side==1)){BaseAt(wall,x,0,depth);D(timber,0,1.485f,-.129f,7.07f,2.94f,.085f);for(int n=-17;n<=17;n++)D(band,n*.2f,1.528f,-.19f,.176f,2.81f,.055f);for(int n=-1;n<=1;n++){D(brass,2.03f*n,1.796f,-.263f,1.49f,1.49f,.041f);LabelArt(12+(n+j+4)%4,n*2.03f,1.796f,-.292f,1.41f,1.41f);}}
      else if(!window&&(Abs(j)!=1||side==1))Form(wall,quad,pic,P(x,1.61f,depth-.08f),P(7.1f,2.88f,1));
+     if(Ages67&&!window&&Abs(j)!=1){BaseAt(wall,x,0,depth);Shutter67(6.62f,2.84f);if(j!=0)Paper67(.2f*j,1.62f,-.17f,1.3f,.62f,j<0?"長らくのご愛顧\nありがとうございました":"閉 店 い た し ま し た",.125f,j);}
      for(int k=-1;k<=1;k+=2)Box(wall,ivory,x+k*3.53f,1.53f,depth-.19f,.19f,3.06f,.38f);
      if(f==0&&side==2&&j==0){
       for(int s=-1;s<=1;s+=2){
@@ -178,7 +179,7 @@ public partial class PeelStudio {
      else Merchandise(p,g,x,z,90*s,k+3);
     }
    }
-   if(f==0)Exhibition(p,false);WaitingRoom(p,f);Trim(p,f,ceiling,band);EastHall(p,f,ceiling,band);
+   if(f==0)Exhibition(p,false);WaitingRoom(p,f);if(Ages67){Things67(p,f);Closed67(p,f);}Trim(p,f,ceiling,band);EastHall(p,f,ceiling,band);
    for(int i=-3;i<=3;i++)for(int j=-4;j<=4;j++){
     float x=i*4.76f,z=11+4.23f*j;
     if(f==7&&Abs(z-11)<7.3f&&Abs(x)<7.3f)continue;
@@ -244,7 +245,7 @@ public partial class PeelStudio {
   flag.triangles=new[]{0,1,2,2,1,0};flag.normals=new[]{V.back,V.back,V.back};
   flag.uv=new[]{Vector2.up,Vector2.one,Vector2.right*.5f};
   for(int j=0;j<4;j++){
-   if(trial&&!tour&&j!=1)continue;   // one old string on the 8th floor; the others come floor by floor
+   if(Ages67)break;   // they come back with the lights: Deco67.cs
    float z=2.52f+j*5.87f;
    for(int i=-23;i<=23;i++){
     float x=i*.56f,h=4.22f+.0035f*x*x;
@@ -252,6 +253,7 @@ public partial class PeelStudio {
     Form(p,flag,Paint(colors[(i+j+24)%6]),P(x,h,z),V.one).localEulerAngles=P(4*Sin(i),8*Cos(i+j),.4f*x);
    }
   }
+  if(Ages67){built67=7;p=Group(ages67[1,7],"Summer fair",P(0,y,0));}
   for(int s=trial?1:-1;s<=1;s+=2){   // in the trial the contraption stands under the left one
    float x=s<0&&!tour?-8.54f:s*6.87f;
    Box(p,peach,x,3.27f,.13f,1.07f,2.09f,.055f);
@@ -260,5 +262,6 @@ public partial class PeelStudio {
    Ball(p,lemon,x,4.48f,.13f,.41f);
    for(int k=0;k<9;k++)Box(p,Paint(colors[k%6]),x+.071f*(k-4),4.74f,.1f,.039f,1.16f,.03f);
   }
+  if(Ages67)BakeAge67(p,1,7);
  }
 }

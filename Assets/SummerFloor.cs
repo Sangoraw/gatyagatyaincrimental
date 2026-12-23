@@ -35,8 +35,8 @@ public partial class PeelStudio{
     Disc(cord,s*width*.38f,(top+bottom+height)/2,0,.009f,top-bottom-height);
     D(brass,0,bottom+height*.5f+s*height*.5f,0,width+.06f,.024f,.034f);
    }
-   Detail(quad,sign,P(0,bottom+height*.5f,-.006f),P(width,height,1));
-   Detail(quad,sign,P(0,bottom+height*.5f,.006f),P(width,height,1),0,180);
+   Print67(sign,P(0,bottom+height*.5f,-.006f),P(width,height,1));
+   Print67(sign,P(0,bottom+height*.5f,.006f),P(width,height,1),0,180);
   }
   void Pot(float x,float z){
    Foot30(f,x,z,.731f,.731f);BaseAt(p,x,0,z);Plant22(0,0);
@@ -49,7 +49,7 @@ public partial class PeelStudio{
    Shadow(person,0,.021f,0,1.09f,.85f);
   }
   void Balloon(float x,float z,int seed){
-   BaseAt(p,x,0,z);
+   BaseAt(p,x,0,z);int was=age67;age67=1;
    for(int i=0;i<5;i++){
     float a=2.4f*i+seed,h=2.09f+.83f*Abs(Sin(i*1.78f+seed));
     float u=.383f*Cos(a),v=.31f*Sin(a);
@@ -59,6 +59,7 @@ public partial class PeelStudio{
     var m=Paint(colors[(i+seed)%6],.84f);
     Oval(m,u,h,v,.21f,.259f,.214f);Disc(m,u,h-.255f,v,.027f,.059f);
    }
+   age67=was;
   }
   void Wagon(float x,float z,int yaw){
    Foot30(f,x,z,1.39f,.719f,yaw);

@@ -1,5 +1,5 @@
 Shader "Capsule/Glaze" {
-Properties { _MainTex("Label",2D)="white"{}  _Tint("Tint",Color)=(1,1,1,1) _Gloss("Gloss",Float)=0.4 _Kind("Kind",Float)=0 _Depth("Depth",Float)=1 _Sides("Sides",Float)=2 _Care("Care",Float)=0 }
+Properties { _MainTex("Label",2D)="white"{}  _Tint("Tint",Color)=(1,1,1,1) _Gloss("Gloss",Float)=0.4 _Kind("Kind",Float)=0 _Depth("Depth",Float)=1 _Sides("Sides",Float)=2 _Care("Care",Float)=0 _Era("Era",Float)=0 }
 SubShader {
  Tags { "RenderType"="Opaque" }
  Pass {
@@ -12,7 +12,7 @@ SubShader {
  #include "UnityCG.cginc"
  struct vin { float4 v:POSITION; float2 motion:TEXCOORD1; float3 n:NORMAL; float2 uv:TEXCOORD0; float4 col:COLOR; };
  struct vout { float4 p:SV_POSITION; float3 n:TEXCOORD0; float3 w:TEXCOORD1; float2 uv:TEXCOORD2; float4 col:COLOR; };
- float4 _Tint; float _Gloss,_Kind,_Care;
+ float4 _Tint; float _Gloss,_Kind,_Care,_Era;
  sampler2D _MainTex; float _MovingPile;
  vout vert(vin i) {
  if(_Kind==6 && i.uv.y>-2 && _MovingPile>.5)
@@ -80,7 +80,7 @@ SubShader {
  float4x4 _SunLocal;
  float4 _Years; float _Patina; float4 _Heal,_Shine67; static float mend=1,edge63=0;
  // The day a floor comes back: what the ring has passed is as it used to be.
- void Mend63(float3 w){mend=1;edge63=0;if(_Heal.w<.5)return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
+ void Mend63(float3 w){mend=1;edge63=0;if(_Heal.w<.5||_Heal.w>.5&&_Era>.5&&(w.y<-.5||w.y>5.7))return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
  float3 PeriodLight(float3 c,float3 w,float2 uv,float nv){
   if(abs(_WorldSpaceCameraPos.z+5.1)<.2 && abs(_WorldSpaceCameraPos.y-.55)<.1)return c;
   float f=_Years.x,age=_Years.y*lerp(_Shine67.z,1,mend);
@@ -152,6 +152,7 @@ SubShader {
    c*=1-.095*sunlight+.27*sun;
    c+=float3(.126,.098,.056)*sun;
    float _PatinaHere=_Patina*lerp(_Shine67.z,1,mend);
+   if(_Kind==3&&inside67&&(w.y>3.2||w.x>13.5||w.x<-13.5||w.z>14))c*=1-.72*smoothstep(.02,.30,_PatinaHere)*step(.22,hash21(floor(w.xz*.42)));
    if(_PatinaHere>.001 && (_Kind==0||_Kind==7||_Kind==10||_Kind==22||_Kind==23||_Kind==50)){
     float2 st=w.xz+w.y*float2(.67,1.08);
     float pitted=.51*grain(st*2.1)+.29*grain(st*9)+.14*grain(st*39)+.06*grain(st*104);
@@ -179,8 +180,14 @@ SubShader {
   }
   return Light62(c,w,outside,_Kind)*(1-.56*_Years.w)+float3(1,.70,.28)*edge63*.85;
  }
+ // years of sun have taken the colours of a poster, and its lower corner is gone
+ float3 Torn67(float3 c,float2 uv,float3 w){
+  float s=grain(w.xz*.7+w.y*.3+3.1),x=s>.5?uv.x:1-uv.x,tear=.62*s*x+.16*grain(float2(uv.x*6,s*9))+.05*grain(float2(uv.x*31,s*7))-.06;
+  clip(uv.y-tear);float g=dot(c,float3(.299,.587,.114));c=lerp(c,g*float3(.98,.93,.80)+.10,.66);c*=.80+.25*grain(uv*float2(5,9)+s*4);
+  return lerp(float3(.86,.81,.68),c,smoothstep(.0,.022,uv.y-tear));}
  half4 frag(vout i, float face:VFACE):SV_Target {
  Mend63(i.w);
+ if(_Era>.5&&_Heal.w>.5&&i.w.y>-.5&&i.w.y<5.7)clip(_Era<1.5?.5-mend:mend-.5);   // the ring of light changes the closed shop for the open one
  float3 n=normalize(i.n)*sign(face),v=normalize(_WorldSpaceCameraPos-i.w),r=reflect(-v,n);
  if(_SummerDeck>.5 && _Kind!=47 && _Kind!=90 && i.w.y < -15 && (abs(i.w.x)>32 || abs(i.w.z-11)>32))discard;
   if(_Kind==90){
@@ -282,7 +289,8 @@ SubShader {
  if(_Kind>=73 && _Kind<=80){
    float id=_Kind-73;
    float2 uv=(float2(fmod(id,4),1-floor(id*.25))+.024+.952*i.uv)*float2(.25,.5);
-   return float4(PeriodLight(tex2D(_MainTex,uv).rgb*(.93+.08*nv),i.w,i.uv,nv),1);
+   float3 fair=tex2D(_MainTex,uv).rgb*(.93+.08*nv);if(_Era>1.5)fair=Torn67(fair,i.uv,i.w);
+   return float4(PeriodLight(fair,i.w,i.uv,nv),1);
  }
  if(_Kind==72)return float4(RiverView(-v),1);
  if(_Kind>=64&&_Kind<=71){
@@ -374,7 +382,7 @@ SubShader {
   float2 coords=idx>=12?frac(i.uv*float2(2,3)):i.uv;
   float3 print=tex2D(_MainTex,(at+.021+.958*coords)*.25).rgb;
   float textile=step(12,idx);
-  float3 result=print*lerp(.82+.18*l,.52+.55*l,textile)+spec*(.12-.10*textile)+grit;
+  float3 result=print*lerp(.82+.18*l,.52+.55*l,textile)+spec*(.12-.10*textile)+grit;if(_Era>1.5)result=Torn67(result,i.uv,i.w);
   return float4(PeriodLight(result,i.w,i.uv,nv),1);
  }
  if(_Kind==25){

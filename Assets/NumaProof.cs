@@ -104,6 +104,24 @@ public partial class PeelStudio {
    toastTime=0;yield return null;yield return end;Shot("walk");Show(Page.Up);yield return end;Shot("up");
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaN: the things of those days from close by, the counter and the television in both ages
+  if(Arg63("-numaN")){
+   RoofVisit(false);int whole=d.done;hideUI=true;
+   foreach(int f in new[]{7,6}){d.floor=f;d.visited=f;d.bottom=f-1;SyncDeck();BuildPile();UpdateGates();
+    for(int i=0;i<spots67.Length+3;i++)for(int m=0;m<(i==0||i>=spots67.Length?2:1);m++){d.bottom=f-1+m;titleClock=toastTime=news=0;hint="";target=0;
+     if(i<spots67.Length){V s=spots67[i];bool back=s.z<-5;V at=P(s.x,1.0f,s.z);eye=at+P(back?.7f:-.7f,.62f,back?2.5f:-2.5f);Face(at);}else if(i==spots67.Length){eye=P(1.3f,1.64f,-2.6f);Face(P(.68f,1.5f,.4f));}else if(i==spots67.Length+1){eye=HutAt+P(.5f,1.64f,-3.4f);Face(HutAt+V.up*1.6f);}else{eye=P(13.3f,1.64f,15.2f);Face(P(16,1.3f,18.6f));}
+     Era();WalkCamera();ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("n"+(f+1)+"-"+i+"-"+m);}}
+   hideUI=false;Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
+  // -numaM: where one can walk, and the shop from many places
+  if(Arg63("-numaM")){
+   RoofVisit(false);int whole=d.done;
+   foreach(int f in new[]{7,6}){d.floor=f;d.bottom=f;d.visited=f;SyncDeck();BuildPile();UpdateGates();
+    var map="MAP "+(f+1)+"\n";for(float z=29;z>-8;z-=.5f){map+=z.ToString("00.0").PadLeft(5)+" ";for(float x=-18;x<36;x+=.5f)map+=Blocked(P(x,1.64f,z))?'#':'.';map+="\n";}Debug.Log(map);
+    for(int m=0;m<2;m++){d.done=whole;d.bottom=f-m;V[] at={P(-7.5f,1.64f,-4.85f),P(9.5f,1.64f,-5.4f),P(0,1.64f,-6.2f),P(13.6f,1.64f,3),P(10,1.64f,-3),P(-13,1.64f,3),P(20,1.64f,-1),P(0,1.64f,24)};float[] y={30,-30,180,0,60,180,60,0};
+     for(int i=0;i<8;i++){titleClock=toastTime=news=0;hint="";target=0;hideUI=true;eye=at[i];yaw=y[i];pitch=0;Era();WalkCamera();ReflectFloor();for(int q=0;q<2;q++)yield return null;yield return end;Shot("m"+(f+1)+"-"+i+"-"+m);}}}
+   hideUI=false;Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaE: the heap of the 8th floor from close by, as it goes down
   if(Arg63("-numaE")){
    RoofVisit(false);titleClock=toastTime=news=0;for(int k=0;k<5;k++){while(Needed>new[]{400,280,160,60,1}[k]){d.bag.Clear();for(int g=0;g<40&&d.bag.Count<8;g++)RushFill67();d.done+=d.bag.Count;d.bag.Clear();}BuildPile();Era();eye=P(-4.4f,1.64f,2.2f);Face(P(2,1,11));for(int i=0;i<4;i++)yield return null;yield return end;Shot("e"+k);}
