@@ -43,7 +43,7 @@ public partial class PeelStudio {
    if(stuck>.6f){planAge=99;stuck=0;V side=V.Cross(V.up,go.normalized)*(UnityEngine.Random.value>.5f?1:-1);detour=(side*1.3f-go.normalized*.5f)*4;detourTime=.5f+.5f*UnityEngine.Random.value;}
    return false;}
   // the counter and the machine stand in a row: the way behind them is the aisle on the left
-  const float cell=.42f;const int gx=86,gz=112;var from=new int[gx*gz];V planned=P(999,0,0);var way=new List<V>();
+  const float cell=.42f;const int gx=98,gz=112;var from=new int[gx*gz];V planned=P(999,0,0);var way=new List<V>();
   bool Route(V to,float near){
    V flat=eye;flat.y=0;to.y=0;if((to-flat).magnitude<near)return true;planAge+=Beat;
    if((planned-to).sqrMagnitude>.4f||planAge>2.5f||way.Count==0){planned=to;planAge=0;way.Clear();

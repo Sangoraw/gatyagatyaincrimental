@@ -71,6 +71,16 @@ public partial class PeelStudio {
    d.helperMet68=1;toastTime=0;yield return Go(P(.9f,1.64f,-1.5f),P(.4f,1.5f,-7.8f),P(0,1.64f,-5.3f),P(0,1.45f,-7.8f),2.6f);LookFor();yield return Hold(.5f);TurnLetter(FinalTicket);yield return Hold(3.2f);NextLetter();yield return Hold(4.2f);NextLetter();yield return Hold(5.6f);
    OpeningRoof();titleClock=toastTime=0;yaw=-9;WalkCamera();yield return Hold(1.9f);BoardWheel();orbit=.16f;for(float k=0;k<6.4f;k+=dt){WheelView(dt*2.2f);Tick();if(f%40==0)yield return null;}StepOff();TurnLetter(1);yield return Hold(4.4f);NextLetter();yield return Hold(4.6f);NextLetter();yield return Hold(1.8f);Show(Page.None);
   }
+  if(Arg63("-numaFN")){ // what the night added: -n<level> the tray, -nl a bundle, -nh something goes home
+   int lv=-1;for(int i=0;i<=8;i++)if(Arg63("-n"+i))lv=i;int fl=lv>=0?Max(0,7-lv):Arg63("-nl")?4:3;
+   trial=false;StageTower(Goal(Min(7,fl+1))+(fl==7?40:300),fl);trial=true;d.floor=d.visited=fl;d.bottom=lv>=0?7-lv:Arg63("-nl")?fl-1:fl;d.rooftop=false;d.helperMet68=1;for(int i=0;i<ItemKinds63;i++)d.item63[i]=7-i/6>=fl?i%6==0?1:(i*7)%3:0;
+   d.up63[0]=lv<0?20:lv*7;d.up63[4]=lv>=0?new[]{2,3,3,4,5,5,6,8,8}[lv]:5;d.up63[2]=10;d.opens63=lv==0?20:200;d.jackpots63=2;d.returns63=9;wake63=9;SyncDeck();BuildPile();RefreshShelf63();UpdateGates();Era();titleClock=toastTime=news=0;d.dry=0;d.rush67=0;for(int i=0;i<12;i++)NumaStep(1f/30);
+   IEnumerator Open(float t){for(float k=0;k<t&&AtDesk;k+=dt){while(ToughAt68(d.opens63)||GoldAt63(d.opens63)&&false)d.opens63++;d.dry=0;if(prize<0&&leave63<0&&enter63>.24f){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*2.4f);else{dragging=true;Strain((state==PeelStudio.Step.Open?0:age)+1.7f*dt);}}Tick();if(f%40==0)yield return null;}}
+   if(lv>=0){for(int i=0;i<30;i++)d.bag.Add((i*5+lv)%6);EnterDesk();yield return Open(lv==0?3.4f:lv>6?5.2f:3.0f);}
+   if(Arg63("-nl")){int k=LostEach68*fl;V at=lostAt68[k],off=P(-3.4f,1.64f,-4.6f);Stand(at+off,at+P(1.5f,1.2f,3));yield return Go(at+off,at+P(1.5f,1.2f,3),at+P(-.7f,1.64f,-1.9f),at+V.up*.45f,2.4f);LookFor();yield return Hold(.5f);PickLost68(0);yield return Hold(3.4f);}
+   if(Arg63("-nh")){Stand(wheel+P(-.6f,.29f,-3.6f),wheel);yield return Hold(.7f);shelfTop68=-1;Show(Page.Book);selected63=26;Gallery();yield return Hold(1.9f);SendAll68();yield return Hold(1.1f);Show(Page.None);for(int i=0;i<12;i++)d.bag.Add(i%6);EnterDesk();yield return Open(1.2f);d.home68[26]=1;for(int i=0;i<ItemKinds63;i++)if(d.home68[i]==1&&i!=26)d.home68[i]=i%2==0?2:1;int keep=d.home68[1];for(int i=0;i<26;i++)if(d.home68[i]==1)d.home68[i]=2;d.mailAt68=0;mailRest68=9;yield return Open(3.6f);Leave();d.bag.Clear();mail68=-1;PinRefresh68();
+    yield return Go(wheel+P(3.0f,.3f,3.0f),wheel+P(0,.1f,0),wheel+P(.5f,.32f,2.7f),wheel+P(0,.05f,0),2.2f);yield return Hold(1.0f);}
+  }
   if(Arg63("-numaFH")){ // the robot at work
    trial=false;StageTower(Goal(6)+200,5);trial=true;d.floor=d.bottom=d.visited=5;d.up63[7]=2;d.item63[12]=1;d.helperMet68=1;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;d.returns63=9;wake63=9;for(int i=0;i<60*4;i++)NumaStep(1f/60);
    for(float k=0;k<9.5f;k+=dt){titleClock=news=toastTime=0;float u=Smooth(k/9.5f);Stand(V.Lerp(P(5.9f,1.25f,.2f),P(4.9f,1.15f,-1.0f),u),V.Lerp(P(2.9f,.75f,2.2f),P(3.0f,.70f,1.3f),u));Tick();if(f%40==0)yield return null;}

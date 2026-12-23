@@ -133,7 +133,7 @@ public partial class PeelStudio {
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
   if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),Lit63&&d.floor==Last63?Last63+"階は工事中　試作の結果を見る":CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
   if(d.floor<7)Test(9,P(Lift,1.44f,11.84f),P(2.7f,4,1.37f),(d.floor+2)+"階へ戻る");
-  lostAim68=false;if(trial&&!d.rooftop)for(int i=0;i<LostEach68;i++)if(Lost68Here(i)){float was=best;Test(13+i,lostAt68[d.floor*LostEach68+i]+V.up*.36f,P(1.05f,1.05f,1.05f),"落とし物をひらく");if(best<was)lostAim68=true;}
+  lostAim68=false;if(trial&&!d.rooftop)for(int i=0;i<LostEach68;i++)if(Lost68Here(i)&&(lostAt68[d.floor*LostEach68+i]-eye).sqrMagnitude<42){float was=best;Test(13+i,lostAt68[d.floor*LostEach68+i]+V.up*.36f,P(1.05f,1.05f,1.05f),"落とし物をひらく");if(best<was)lostAim68=true;}
   if(d.floor==0)Test(10,P(0,1.5f,-7.8f),P(5,3,.5f),"正面玄関");
   if(big59&&big59.gameObject.activeInHierarchy){
    var localRay=new Ray(big59.InverseTransformPoint(r.origin),big59.InverseTransformDirection(r.direction));
