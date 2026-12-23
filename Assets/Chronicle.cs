@@ -92,7 +92,7 @@ public partial class PeelStudio {
   Finery67();
   celebration=Group(tower,"Opening ribbons");
   for(int f=0;f<8;f++){
-   var p=Group(celebration,"Ribbon "+f,V.up*4*f);if(trial&&!tour&&f>4)continue;
+   var p=Group(celebration,"Ribbon "+f,V.up*4*f);if(trial&&!tour&&f>=Last63)continue;
    for(int i=-13;i<=13;i++)Box(p,i%2==0?peach:milk,i*.515f,2.95f,-5.71f,.517f,.78f,.039f);
    Box(p,peach,0,2.96f,-5.645f,4.91f,.66f,.061f);
    Word(p,"祝　八 花 百 貨 店　開 店",P(0,2.97f,-5.598f),.293f,"FFF7CA",180);
@@ -176,7 +176,7 @@ public partial class PeelStudio {
   if(unlocked){
    PrintAt(prints[f],new Rect(x+360,y+87,612,307));
    for(int j=0;j<4;j++)Txt(notes[f][j],x+361,y+418+j*36,642,35,20,"432C25",true);
-  }else Txt(trial?(f>=6?(f+1)+"階の思い出の品を見つけると読めます":"試作は7階までです"):(f+1)+"階に到着し、累計 "+Milestones[f].ToString("N0")+" 個を開封",x+360,y+176,607,98,20,"5A4034");
+  }else Txt(trial?(f>=Last63?(f+1)+"階の思い出の品を見つけると読めます":"試作は"+(Last63+1)+"階までです"):(f+1)+"階に到着し、累計 "+Milestones[f].ToString("N0")+" 個を開封",x+360,y+176,607,98,20,"5A4034");
  }
  void ChronicleHud(){
   if(tour&&clean)return;

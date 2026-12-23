@@ -34,7 +34,7 @@ public partial class PeelStudio {
   return x>14.75f&&z<13.5f;
  }
  void StartRide(int dir){
-  if(opening!=0||Lit63&&dir<0&&d.floor==6)return;
+  if(opening!=0||Lit63&&dir<0&&d.floor==Last63)return;
   if(riding||dir>0&&d.floor==7||dir<0&&!CanDown){Tell("山からあと "+Needed+" 個取り出そう");return;}
   archive61=false;direction=dir;rideTime=0;riding=true;rideStart=eye;rideView=roomCam.transform.rotation;
   if(!tour){halo.gameObject.SetActive(false);HideCatch();}gathering=false;target=0;hint="";toastTime=0;Play(tap,.54f);

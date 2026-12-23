@@ -103,7 +103,7 @@ public partial class PeelStudio {
  bool Blocked(V p){
   if(d.rooftop)return RoofBlock(p);if(tour)return MallBlock(p);
   bool Inside(float x,float z,float w,float depth)=>Abs(p.x-x)<w&&Abs(p.z-z)<depth;
-  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.78f,.40f,1.46f,1.12f)||(P(p.x,0,p.z)-RigAt).sqrMagnitude<4.62f||InBox66(p-RigAt):Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
+  if(BoardBlock59(p)||MallBlock(p)||(trial?Inside(-2.78f,.40f,1.46f,1.12f)||(P(p.x,0,p.z)-RigAt).sqrMagnitude<4.62f||InBox66(p-RigAt):Inside(-2.6f,-.47f,1.19f,1.53f))||Inside(wheel.x,wheel.z,1.15f,1.18f)||HelperBlock68(p)||(Rate>0&&Inside(5.4f,-5.05f,1.92f,.65f)))return true;
   if(Inside(.67f,.61f,1.82f,.91f)||d.annex&&Inside(.67f,.61f+Far,1.82f,.91f))return true;
   return InStock(p);
  }
@@ -130,7 +130,7 @@ public partial class PeelStudio {
   if(trial&&!d.rooftop&&Loose>0){Test(11,RigAt+P(.1f,1.5f,-.2f),P(3.7f,3.0f,3.7f),"空カプセルを入れる");Test(11,RigAt+P(BoxX,.7f,BoxZ),P(1.15f,1.4f,1.25f),"空カプセルを入れる");}
   Test(4,wheel,P(1.9f,3.55f,1.72f),trial?"思い出の棚を見る":"アビリティガチャ");
   if(Rate>0)Test(5,P(5.4f,.94f,-5.05f),P(3.36f,1.78f,.83f),"設備を強化");
-  if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),Lit63&&d.floor==6?"6階は工事中　試作の結果を見る":CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
+  if(d.floor>0)Test(8,P(Lift,1.42f,3.17f),P(2.7f,4,1.35f),Lit63&&d.floor==Last63?Last63+"階は工事中　試作の結果を見る":CanDown?d.floor+"階へ降りる":ReadyGate?"ロックを解除":"あと "+Needed+" 個で解錠");
   if(d.floor<7)Test(9,P(Lift,1.44f,11.84f),P(2.7f,4,1.37f),(d.floor+2)+"階へ戻る");
   if(d.floor==0)Test(10,P(0,1.5f,-7.8f),P(5,3,.5f),"正面玄関");
   if(big59&&big59.gameObject.activeInHierarchy){
@@ -150,7 +150,7 @@ public partial class PeelStudio {
   halo.gameObject.SetActive(target==6);
  }
  void Use(){
-  if(Lit63&&d.floor==6&&target==8&&opening==0){Show(Page.Gate);return;}
+  if(Lit63&&d.floor==Last63&&target==8&&opening==0){Show(Page.Gate);return;}
   if(trial&&target==8&&!CanDown&&opening==0){if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
   if(target==8&&!CanDown&&opening==0){Show(Page.Gate);return;}
   if(target==8||target==9){StartRide(target==8?-1:1);return;}
@@ -163,12 +163,12 @@ public partial class PeelStudio {
   if(target==11){SendShells63();return;}
   if(target==12){StartWatch66();return;}
   if(target==1||target==3){
-   if(d.pending>0||d.bag.Count>0)EnterDesk();else if(d.stored>0)Tell("空カプセルは開封台の左の回収機へ");else Tell("近くの山から好きなカプセルを拾おう");
+   if(d.pending>0||d.bag.Count>0||trial&&d.helper68>0&&d.floor==d.bottom)EnterDesk();else if(d.stored>0)Tell("空カプセルは開封台の左の回収機へ");else Tell("近くの山から好きなカプセルを拾おう");
   }else if(target==2)Show(Page.Check);else if(target==4)Show(trial?Page.Book:Page.Roll);
   else if(target==5)Show(Page.Up);else if(target==6)Pick(pickId);
  }
  void EnterDesk(){
-  if(trial)Stow();
+  if(trial){Stow();if(!AtDesk)HelperPour68();}
   if(d.pending==0&&d.bag.Count==0)return;
   if(!AtDesk){toastTime=0;if(trial){Clear63();FillCrate64();}}enter63=0;
   HideCatch();
@@ -301,7 +301,7 @@ public partial class PeelStudio {
   if(RoofControls(dt))return;
   if(Input.GetKeyDown(KeyCode.Tab)){Show(AtDesk?Page.Options:Page.Bag);return;}
   if(!AtDesk){
-   if(Lit63&&d.floor==6&&opening==0&&Input.GetKeyDown(KeyCode.L)){Show(Page.Gate);return;}
+   if(Lit63&&d.floor==Last63&&opening==0&&Input.GetKeyDown(KeyCode.L)){Show(Page.Gate);return;}
    if(d.floor>0&&!CanDown&&opening==0&&Input.GetKeyDown(KeyCode.L)){if(!trial)Show(Page.Gate);else if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
    if(Input.GetKeyDown(KeyCode.B)){Show(Page.Book);return;}
    if(Input.GetKeyDown(KeyCode.U)){Show(Page.Up);return;}

@@ -73,7 +73,7 @@ public partial class PeelStudio {
    if(letter>=0){Key(KeyCode.Escape);wait=.4f;continue;}
    if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
    if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
-   if(menu==Page.Up){int best=-1;for(int i=0;i<7;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
+   if(menu==Page.Up){int best=-1;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
    if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
    if(recall68>=0){if(wait<=0&&UnityEngine.Random.value<.004f)Key(KeyCode.E);continue;}if(riding||opening!=0||watch66)continue;
    if(Pip63&&reach63==2&&UnityEngine.Random.value<.02f){Key(KeyCode.T);watch=0;continue;}
@@ -90,7 +90,7 @@ public partial class PeelStudio {
    if(d.rooftop){if(Walk(P(6.5f,eye.y,6.4f),.8f)){Key(KeyCode.E);wait=.8f;Say("down the stairs to the 8th floor");}continue;}
    if(t>nextPeek){nextPeek=t+80+60*UnityEngine.Random.value;KeyCode[] peek={KeyCode.Escape,KeyCode.B,KeyCode.Tab,KeyCode.M};Key(peek[(int)(UnityEngine.Random.value*3.99f)]);wait=1.4f;continue;}
    if(ReadyGate&&d.bag.Count==0&&Loose==0){Key(KeyCode.L);wait=.5f;Say("floor "+(d.floor+1)+" cleared, coins "+d.coins+", things "+Items63+", ups "+string.Join("/",d.up63));continue;}
-   if(Lit63&&d.floor==6){if(d.ended63){Key(KeyCode.L);wait=.5f;}continue;}
+   if(Lit63&&d.floor==Last63){if(d.ended63){Key(KeyCode.L);wait=.5f;}continue;}
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
    if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}

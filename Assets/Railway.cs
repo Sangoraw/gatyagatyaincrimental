@@ -12,6 +12,7 @@ public partial class PeelStudio{
   return OvalTrack((a+InverseLerp(distance30[a],distance30[b],meters))*Deg2Rad);
  }
  void RunTrain(float dt){
+  if(!coaches[0])return;
   trainPosition=Repeat(trainPosition+dt*.91f,distance30[360]);
   for(int i=0;i<coaches.Length;i++){
    float d0=trainPosition-.618f*i;

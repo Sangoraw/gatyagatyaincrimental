@@ -210,7 +210,7 @@ public partial class PeelStudio {
     Txt(ShownLeft.ToString("N0")+" 個",x,y+87,958,112,73,RedInk);
     Pad(x+100,y+225,758,13,"584663");if(d.done>0)Pad(x+100,y+225,758*d.done/(float)Count,13,Mint);
     Txt("山  "+Piled.ToString("N0")+"    /    カゴ  "+d.bag.Count+"    /    開封済み  "+d.done.ToString("N0")+"    /    自動  "+d.autoDone.ToString("N0"),x,y+257,957,52,20,BoardInk);
-    Txt((trial?"思い出の品 "+Kinds63+" / 12 ":"コレクション "+Types+" / 30 ")+(trial?"    ・     空カプセル ":"    ・     空の殻 ")+Loose+" 個"+(trial?"":""),x,y+313,957,52,18,BoardInk);break;
+    Txt((trial?"思い出の品 "+Kinds63+" / "+ItemKinds63+" ":"コレクション "+Types+" / 30 ")+(trial?"    ・     空カプセル ":"    ・     空の殻 ")+Loose+" 個"+(trial?"":""),x,y+313,957,52,18,BoardInk);break;
    case Page.Options:
     if(trial){Options63(x,y);break;}
     if(Btn(d.music?"BGM   ON":"BGM   OFF",x,y+11,201,53)){d.music=!d.music;dirty=true;}

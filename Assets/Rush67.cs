@@ -6,7 +6,7 @@ using V=UnityEngine.Vector3;
 // time for six seconds, two strokes of the bell -; まとめ開封 and its own upgrade make it longer, wider and louder.
 public partial class PeelStudio {
  bool rush67,rushSaid67,rushOut67;float rushLeft67,rushAge67=99,rushOver67=99,rushWave67,rushRing67;int rushCount67,rushCoin67,rushRounds67,rushBells67;Transform rushRays67;Material rushRayMat67;
- int RushNeed67=>d.rushes67==0?15:Min(40,22+4*d.rushes67);
+ int RushNeed67=>d.rushes67==0?15:RoundToInt(Min(40,22+4*d.rushes67)*(Core63(4)>0?.6f:1));
  float RushTime67=>6+d.up63[6];
  int RushRow67=>RushRowAt67(d.up63[6]);
  int RushRowAt67(int level)=>Min(11,4+d.up63[4]+(Core63(6)>0?1:0)+level/2);

@@ -12,7 +12,7 @@ public partial class PeelStudio {
  static readonly V RigAt=P(-7.2f,0,.9f);const float CapR=.112f;
  // angles are in degrees round the well: 0 is the front, more is to the right
  const float WellR=1.40f,WallR=1.84f,WallH=.44f,RailR=1.66f,LoopA=-58,LoopR=.24f,LoopY=.72f,LaneR=1.47f;
- const float SpinR=.90f,EnterA=-190,Pitch64=.80f,Turn64=1.70f,EnterY=.56f,RoofY=5.93f,BellA=-75;const int Bars64=4,Floors64=6;
+ const float SpinR=.90f,EnterA=-190,Pitch64=.80f,Turn64=1.70f,EnterY=.56f,RoofY=5.93f,BellA=-75;const int Bars64=4,Floors64=Last63;
  static readonly float[] part64={1.32f,.46f,1.50f,.62f,.80f};
  static readonly float[] from64=Sums64();static float[] Sums64(){var a=new float[part64.Length+1];for(int i=0;i<part64.Length;i++)a[i+1]=a[i]+part64[i];return a;}
  static float Trip64Of(int floor)=>from64[5]+(RoofY+4*(7-Clamp(floor,Floors64,7))-EnterY+.16f)/Pitch64*Turn64;

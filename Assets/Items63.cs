@@ -135,7 +135,7 @@ public partial class PeelStudio {
      Part63(g,201,()=>Fold63(wing.ToArray()),fold);Part63(g,202,()=>Fold63(tipRed.ToArray()),edge);
      var neck=new List<V>();V nt=P(-.42f,.37f,0),bk=P(-.60f,.245f,0),tl=P(.52f,.40f,0);for(int s=-1;s<=1;s+=2){V n0=P(-.10f,-.10f,.035f*s),n1=P(-.36f,.27f,.018f*s),t0=P(.12f,-.10f,.035f*s);neck.AddRange(new[]{rf,nt,n0,n0,nt,n1,nt,bk,n1,rb,t0,tl});}
      Part63(g,203,()=>Fold63(neck.ToArray()),fold);}break;
-   default:{ // the mould, and what it was for
+   case 11:{ // the mould, and what it was for
      Material tin=Paint("C9D0D2",.95f),custard=Paint("F6C95A",.7f),caramel=Paint("6E3210",1),dish=Paint("FFFDF4",.9f);
      Part63(g,210,()=>Turn63(Pts63(0,-.32f,.20f,-.32f,.24f,-.30f,.44f,-.265f,.455f,-.25f,.44f,-.245f,.25f,-.272f,0,-.278f),48),dish,P(-.10f,0,0));Part63(g,211,()=>Turn63(Pts63(.405f,-.262f,.425f,-.253f,.44f,-.25f),48),Paint("2F7FA8",.8f),P(-.10f,.003f,0));
      Part63(g,212,()=>Turn63(Pts63(0,-.275f,.255f,-.275f,.27f,-.26f,.262f,-.22f,.185f,.04f,.17f,.062f,.14f,.07f,0,.07f),64,16,.05f,-.27f,.05f),custard,P(-.10f,0,0));
@@ -143,6 +143,7 @@ public partial class PeelStudio {
      for(int i=0;i<9;i++){float a=i*.698f+.3f,l=.045f+.05f*((i*5)%7)/7f,r=.206f+.11f*l;Ball(g,caramel,-.10f+r*Sin(a),-.025f-l*.7f,r*Cos(a),.034f,l,.022f).localEulerAngles=P(0,a*Rad2Deg,0);}
      var t=Group(g,"mould",P(.33f,-.10f,-.10f));t.localEulerAngles=P(0,0,-62);t.localScale=V.one*.74f;
      Part63(t,214,()=>Turn63(Pts63(.0f,.30f,.18f,.30f,.205f,.28f,.30f,-.06f,.345f,-.075f,.352f,-.09f,.342f,-.10f,.29f,-.085f,.195f,.265f,0,.275f),64,16,.06f,-.04f,.27f),tin);}break;
+   default:MakeMore63(g,id);break;
   }
   return g;
  }
