@@ -14,7 +14,18 @@ public partial class PeelStudio {
  bool CoreDue68(int first)=>d.lap68>0?(d.core68&(1<<d.floor))==0:d.item63[first]==0;
  // in a later summer the line that was read least comes first
  int Unread68(int first,int id){if(d.lap68==0||Next(100)>=80)return id;for(int k=0;k<5;k++){int c=first+1+k;if(d.item63[c]<d.item63[id])id=c;}return id;}
- bool lapAsk68;
+ // the shelf when every line has been read: a row of lamps round the sign, a ribbon, and one word about it
+ Transform fullShelf68;Material fullLamp68;int fullSeen68=-1;
+ void MakeFullShelf68(Transform shelf){
+  fullShelf68=Group(shelf,"All read");Material gold=Paint("F0C04A",.9f),red=Paint("C5342B",.5f);fullLamp68=new Material(Paint("FFF1BE",0,3));var glow=new Material(Paint("FFC04A",0,4,.8f));
+  for(int i=0;i<23;i++){float x=-1.30f+2.60f*i/22;foreach(float y in new[]{2.605f,2.975f}){Ball(fullShelf68,fullLamp68,x,y,-.375f,.055f,.055f,.055f);Form(fullShelf68,quad,glow,new Vector3(x,y,-.41f),Vector3.one*.24f,"Glow");}}
+  for(int s=-1;s<=1;s+=2){var g=Form(fullShelf68,quad,new Material(Paint("FFD98A",0,4,.4f)),new Vector3(.62f*s,2.79f,-.42f),new Vector3(1.6f,.9f,1),"Glow");Ball(fullShelf68,gold,1.36f*s,2.79f,-.40f,.12f,.12f,.03f);var t=Box(fullShelf68,red,1.33f*s,2.60f,-.35f,.07f,.26f,.02f);t.localRotation=Quaternion.Euler(0,0,14*s);t=Box(fullShelf68,red,1.40f*s,2.60f,-.345f,.07f,.24f,.02f);t.localRotation=Quaternion.Euler(0,0,-12*s);}
+  fullShelf68.gameObject.SetActive(false);
+ }
+ void FullShelf68Tick(){
+  if(!trial||fullShelf68==null)return;int read=LineRead68;if(read==fullSeen68)return;bool full=read>=LineAll68;bool now=full&&fullSeen68>=0&&fullSeen68<LineAll68;fullSeen68=read;fullShelf68.gameObject.SetActive(full);
+  if(now){Tell("品の言葉を、ぜんぶ読んだ！");Voice63("fever",.7f,1);dirty=true;}
+ }
  void NextLap68(){
   if(!d.ended63||!d.finish)return;
   var old=d;Restart63(old);

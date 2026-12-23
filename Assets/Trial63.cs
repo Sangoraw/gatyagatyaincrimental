@@ -120,7 +120,7 @@ public partial class PeelStudio {
    Cyl(p,brass,x,y-.124f,-.12f,.12f,.010f);if(i%6==0)Word(p,(8-i/6)+"階",P(-1.075f,y-.08f,-.40f),.074f,"FFE9A8");
    shelfItem63[i]=MakeItem63(Group(p,"spot",P(x,y,-.12f)),i);shelfItem63[i].localScale=V.one*.27f;
   }
-  Board68(p,wood);RefreshShelf63();
+  Board68(p,wood);MakeFullShelf68(p);RefreshShelf63();
  }
  void RefreshShelf63(){PinRefresh68();for(int i=0;i<ItemKinds63;i++)if(shelfItem63[i])shelfItem63[i].gameObject.SetActive(d.item63[i]>0);}
 
@@ -357,7 +357,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);}
+  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);FullShelf68Tick();}
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();
@@ -493,7 +493,7 @@ public partial class PeelStudio {
   if(Btn(sure?"もう一度押すと消えます":"最初から遊ぶ",x+346,y+360,250,56,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
  }
  void Restart63(Ledger lap=null){
-  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;if(lap!=null)KeepLap68(lap);later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
+  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;if(lap!=null)KeepLap68(lap);fullSeen68=-1;later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
   mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 
