@@ -22,9 +22,9 @@ public partial class PeelStudio {
  string Third68(int heat,int pay)=>(heat==2?"激アツ！！　三段目　＋":heat==1?"あつい！　三段目　＋":"三段目！　＋")+pay.ToString("N0");
  void Tip68(float was){ // the weight has gone up by one ball
   float now=Tilt63;if(tiltSaid68>=0)was=Min(was,tiltSaid68);tiltSaid68=now;if(jackpot63>=0||Fever68)return;
-  if(was<1&&now>=1){Call63("台が傾ききった！　次は必ず入る",3);callHeat68=2;Voice63("creak",1,.85f);swampKick=5;if(menu==Page.None&&!AtDesk)Tell("屋上の台が傾ききった！　次に三段目へ行けば、必ず入る");}
-  else if(was<.7f&&now>=.7f){Call63("台が大きく傾いた",2);Voice63("creak",.9f,1);swampKick=4;}
-  else if(was<Lean63Start&&now>=Lean63Start){Call63("台が傾きはじめた",2);Voice63("creak",.8f,1.15f);swampKick=3;}
+  if(was<1&&now>=1){Call63("台が傾ききった！　次は必ず入る",3);callHeat68=2;Voice63("creak",.62f,.85f);swampKick=5;if(menu==Page.None&&!AtDesk)Tell("屋上の台が傾ききった！　次に三段目へ行けば、必ず入る");}
+  else if(was<.7f&&now>=.7f){Call63("台が大きく傾いた",2);Voice63("creak",.55f,1);swampKick=4;}
+  else if(was<Lean63Start&&now>=Lean63Start){Call63("台が傾きはじめた",2);Voice63("creak",.48f,1.15f);swampKick=3;}
  }
  void FeverStart68(){d.chain68=feverTry68?d.chain68+1:1;feverTry68=false;d.fuku68=Fuku68;d.lastWin68=d.play63;tiltSaid68=0;}
  bool feverTry68;
@@ -41,7 +41,7 @@ public partial class PeelStudio {
  void Pulse68(){
   if(!beat68){beat68=gameObject.AddComponent<AudioSource>();march68=gameObject.AddComponent<AudioSource>();foreach(var a in new[]{beat68,march68}){a.spatialBlend=0;a.playOnAwake=false;}beat68.loop=true;beat68.clip=Clip63("doki");march68.clip=Clip63("rush");}
   bool tense=star63!=null&&star63.on&&star63.bowl==2&&star63.hope&&star63.phase==3&&star63.u>.30f&&jackpot63<0&&!paused&&!muted;float near=d.rooftop||WatchBig63?1:Pip63?.75f:relayNear63*.7f;
-  beat68.volume=MoveTowards(beat68.volume,tense?.85f*near*Loud63:0,Time.deltaTime*3);if(tense&&!beat68.isPlaying&&beat68.clip)beat68.Play();else if(beat68.volume<=0&&beat68.isPlaying)beat68.Stop();if(star63!=null)beat68.pitch=1+.35f*star63.u;
+  beat68.volume=MoveTowards(beat68.volume,tense?.55f*near*Loud63:0,Time.deltaTime*3);if(tense&&!beat68.isPlaying&&beat68.clip)beat68.Play();else if(beat68.volume<=0&&beat68.isPlaying)beat68.Stop();if(star63!=null)beat68.pitch=1+.35f*star63.u;
   bool go=rush67&&!paused&&!muted&&d.music;march68.volume=MoveTowards(march68.volume,go?(.50f+.35f*RushHeat67)*d.volume/.6f*1.2f:0,Time.deltaTime*(go?4:1.6f));if(go&&!march68.isPlaying&&march68.clip){march68.time=0;march68.Play();}else if(march68.volume<=0&&march68.isPlaying&&!go)march68.Stop();
  }
  void Aura68(){ // a ring of light behind the ball that everybody is watching

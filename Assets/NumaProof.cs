@@ -148,6 +148,16 @@ public partial class PeelStudio {
     Debug.Log("SLOW "+(help?"with":"without")+" the help: mean "+(all/n).ToString("0.0")+" longest "+most.ToString("0.0")+" |"+gaps);}
    Check(most<14.5f,"the longest wait of a slow player is "+most.ToString("0.0")+" minutes");Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaX: how fast it draws, floor by floor, closed and healed, with everything there is to see
+  if(Arg63("-numaX")){
+   Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;float low=9999;
+   for(int f=7;f>=Last63;f--)for(int healed=0;healed<2;healed++){
+    d.floor=f;d.visited=f;d.bottom=f-healed;d.up63[7]=3;d.item63[12]=1;d.helperMet68=1;d.returns63=9;wake63=9;d.up63[0]=8;d.queue63=60;RoofVisit(false);SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;
+    foreach(int k in new[]{0,1}){Stand(k==0?P(-7.49f,1.64f,-4.85f):P(13.6f,1.64f,3),k==0?P(2,1.2f,11):P(22,1.2f,14));for(int i=0;i<25;i++){NumaStep(1f/60);yield return null;}
+     float t=Time.realtimeSinceStartup,was=t,worst=0;int n=0;while(Time.realtimeSinceStartup-t<2f){NumaStep(1f/60);yield return null;float now=Time.realtimeSinceStartup;worst=Max(worst,now-was);was=now;n++;}
+     float fps=n/2f;low=Min(low,fps);Debug.Log("SPEED "+(f+1)+"F "+(healed==1?"healed":"closed")+" view "+k+": "+fps.ToString("0")+" fps, slowest frame "+(worst*1000).ToString("0.0")+" ms, "+Screen.width+"x"+Screen.height);}}
+   Check(low>60,"every floor draws faster than 60 a second: "+low.ToString("0"));Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};

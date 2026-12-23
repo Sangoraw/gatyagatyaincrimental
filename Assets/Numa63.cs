@@ -220,7 +220,7 @@ public partial class PeelStudio {
      }
      break;}
     case 6:{
-     float old=b.u-dt/b.len;at=Back68(b,out _);if(old<.20f&&b.u>=.20f)Voice63("gatan",.5f,1.3f);if(old<.46f&&b.u>=.46f){Call63("まだだ！！　復活",3);callHeat68=2;Voice63("back",1);}
+     float old=b.u-dt/b.len;at=Back68(b,out _);if(old<.20f&&b.u>=.20f)Voice63("gatan",.5f,1.3f);if(old<.46f&&b.u>=.46f){Call63("まだだ！！　復活",3);callHeat68=2;Voice63("back",.62f);}
      if(b.u>=1){Settle63(b);StartJackpot63();}
      break;}
     case 5:{
@@ -267,6 +267,6 @@ public partial class PeelStudio {
    f.t.localPosition=f.p;f.t.Rotate(f.s*dt);if(f.life<.3f)f.t.localScale=V.one*BallR*Max(.01f,f.life/.3f);if(f.life<=0)f.t.gameObject.SetActive(false);
   }
   JackpotFloor63(dt,was);
-  if(jackpot63>9.5f){jackpot63=-1;if(Fever68){Call63("福タイム　はじまり！",3);callHeat68=2;Voice63("fever",.9f);}foreach(var f in spill63)f.t.gameObject.SetActive(false);}
+  if(jackpot63>9.5f){jackpot63=-1;if(Fever68){Call63("福タイム　はじまり！",3);callHeat68=2;Voice63("fever",.58f);}foreach(var f in spill63)f.t.gameObject.SetActive(false);}
  }
 }
