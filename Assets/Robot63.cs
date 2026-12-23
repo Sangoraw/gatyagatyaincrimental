@@ -92,7 +92,9 @@ public partial class PeelStudio {
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
    if(full){V spot=P(.45f,0,-1.25f);if(Route(spot,.35f)){if(Aim63(desk+P(.14f,-.3f,0),260)&&target==1){Key(KeyCode.E);wait=.15f;}}continue;}
-   if(Loose>0){V spot=Stand64(2.75f);spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(Rig64Point(P(HopX,1.2f,FrontZ)),260)&&target==11){bool first=d.returns63==0;Key(KeyCode.E);watch=0;wait=first?16:.5f;}}continue;}
+   if(Loose>0){V spot=Stand64(2.75f);spot.y=0;V flat=eye;flat.y=0;if((flat-spot).magnitude<.5f||Route(spot,.45f)){if(Aim63(Mouth64,260)&&target==11){
+     // a few by hand, the rest poured
+     if(Loose>5&&UnityEngine.Random.value<.5f){Input.held.Add(KeyCode.E);if(!throwing64)Key(KeyCode.E);press=1.2f;}else Key(KeyCode.E);watch=0;bool lastOne=Loose<=1;wait=lastOne?d.returns63<=1?18:.6f:press>0?0:.30f+.25f*UnityEngine.Random.value;}}continue;}
    if(d.coins>=Cheapest63()){Key(KeyCode.U);wait=.6f;continue;}
    // the pile: nearest one that can be reached from here
    {if(pileDirty)continue;int id=-1;float best=float.MaxValue;for(int i=0;i<exposed.Count;i++){V v=Visible(exposed[i]);if(v.y+deckY<4*d.bottom-.08f||v.y>2.6f||avoid.Exists(a=>a.w>t&&(new V(a.x,a.y,a.z)-v).sqrMagnitude<3))continue;V origin63=eye.z<.4f?P(-4.8f,1.6f,2.4f):eye;float q=(v-origin63).sqrMagnitude+(v.y-1.2f)*(v.y-1.2f);if(q<best){best=q;id=i;}}

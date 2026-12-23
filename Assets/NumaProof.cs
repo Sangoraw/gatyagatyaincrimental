@@ -32,7 +32,7 @@ public partial class PeelStudio {
    Font.textureRebuilt+=f=>Debug.Log("NUMA sheet "+f.name+" "+f.material.mainTexture.width+"x"+f.material.mainTexture.height+" at jackpot "+jackpot63.ToString("0.00"));
    var shots=new[]{"shop, set in view","shop, looking away","whole screen","desk with the little picture","jackpot in the shop"};string all="";
    for(int k=0;k<5;k++){
-    menu=Page.None;View();if(k==0){d.stored=30;Toss64(30);}Stand(k==1?P(-3f,1.64f,2.5f):HutAt+P(k==0?-2.5f:-.5f,1.64f,-4f),k==1?P(-3,1.6f,8):HutAt+P(k==0?-2.5f:0,1.5f,0));if(k==2)Show(Page.Bingo);if(k==3){for(int i=0;i<4;i++)d.bag.Add(i);d.opens63=9;EnterDesk();}if(k==4){if(AtDesk)Leave();d.bag.Clear();Stand(HutAt+P(-.5f,1.64f,-4f),HutAt+P(0,1.5f,0));StartJackpot63();}
+    menu=Page.None;View();if(k==0){d.stored=30;SendShells63();}Stand(k==1?P(-3f,1.64f,2.5f):HutAt+P(k==0?-2.5f:-.5f,1.64f,-4f),k==1?P(-3,1.6f,8):HutAt+P(k==0?-2.5f:0,1.5f,0));if(k==2)Show(Page.Bingo);if(k==3){for(int i=0;i<4;i++)d.bag.Add(i);d.opens63=9;EnterDesk();}if(k==4){if(AtDesk)Leave();d.bag.Clear();Stand(HutAt+P(-.5f,1.64f,-4f),HutAt+P(0,1.5f,0));StartJackpot63();}
     d.stored=30;Send63(30);if(k==3){reach63=2;sinceEnd63=0;}proof=false;Application.targetFrameRate=-1;QualitySettings.vSyncCount=0;float sum=0,worst=0;int n=0;
     for(int i=0;i<(k==4?900:260);i++){Finish63.probe=k==4;yield return null;string seen=Finish63.marks;Finish63.marks="";Finish63.Mark("after update");if(i>40){sum+=Time.unscaledDeltaTime;worst=Max(worst,Time.unscaledDeltaTime);n++;if(Time.unscaledDeltaTime>.016f)Debug.Log(seen+"\nNUMA slow "+shots[k]+" frame "+i+" "+(Time.unscaledDeltaTime*1000).ToString("0")+" ms at jackpot "+jackpot63.ToString("0.00")+" gc "+System.GC.CollectionCount(0));}}proof=true;all+=" | "+shots[k]+" "+(n/sum).ToString("0")+" fps, slowest "+(worst*1000).ToString("0.0")+" ms";
    }
@@ -66,6 +66,16 @@ public partial class PeelStudio {
    d.stored=9;d.empty64="301265410";LookFor();SendShells63();for(int i=0;i<380;i++){NumaStep(1f/30);if(i<30?i%5==0:i%19==0)Shot("t"+i.ToString("000"));}
    V[] eyes={P(.3f,1.64f,-2.6f),P(-2.0f,1.5f,-2.0f),P(-.5f,1.64f,-2.2f),P(-1.2f,1.64f,-1.9f),P(2.4f,1.7f,-2.0f)},looks={P(-.2f,.95f,0),P(-1.1f,.8f,-.7f),P(0,5.4f,.2f),P(.1f,-1.5f,0),P(1.1f,1.35f,-1.1f)};d.stored=16;SendShells63();for(int i=0;i<150;i++)NumaStep(1f/30);
    for(int q=0;q<3;q++){for(int k=0;k<5;k++){Stand(Rig64Point(eyes[k]),Rig64Point(looks[k]));hint="";Shot("u"+k+"-"+q);}for(int i=0;i<34;i++)NumaStep(1f/30);}
+  }
+  if(Arg63("-numaB")){
+   d.returns63=5;d.sent64=126;void Step1(int n,float q=1f/60){for(int i=0;i<n;i++)NumaStep(q);}
+   V[] eyes={Stand64(2.75f)-RigAt,Ring64(30,3.6f,1.64f),P(-.2f,1.64f,-4.6f),Ring64(70,2.3f,1.64f),Ring64(5,2.6f,1.64f)},looks={Mouth64-RigAt,Ring64(70,1.5f,1.5f),P(0,1.9f,0),Ring64(56,1.66f,1.05f),Ring64(-10,1.66f,.75f)};
+   void All(string n){for(int k=0;k<5;k++){Stand(Rig64Point(eyes[k]),Rig64Point(looks[k]));LookFor();NumaStep(.0001f);Shot("B"+k+"-"+n);}}
+   d.bag.Clear();d.stored=0;d.empty64="";All("rest");d.stored=5;d.empty64="30142";Stand(Rig64Point(eyes[0]),Rig64Point(looks[0]));LookFor();Step1(40);Shot("C00");Check(target==11,"he is in reach");Check(Aim64,"aimed at his mouth");
+   int m=1;for(int t=0;t<5;t++){Throw64(false);for(int q=0;q<4;q++){Step1(q==3?9:6);Shot("C"+(m++).ToString("00"));}}{V face=Mouth64+(eye-Mouth64).normalized*1.15f;V keep=eye;Stand(face,Mouth64);Shot("E0");Step1(9);Shot("E1");Step1(30);Shot("E2");Step1(6);Shot("E3");Stand(keep,Mouth64);}Check(d.nice64==0&&bonus64==1,"five in a row bring a golden one: "+d.nice64+" "+bonus64);
+   for(int q=0;q<4;q++){Step1(12);Shot("C"+(m++).ToString("00"));}
+   int[] who={1,1,3,1,3,4,4,2,4,2,2,2};for(int q=0;q<24;q++){int k=who[q/2];Stand(Rig64Point(eyes[k]),Rig64Point(looks[k]));Step1(12);Shot("D"+q.ToString("00")+"-"+k);}
+   Stand(Rig64Point(Ring64(-50,2.7f,1.5f)),Rig64Point(Ring64(-72,1.72f,1.3f)));Shot("E4");Stand(Rig64Point(Ring64(88,2.75f,1.5f)),Rig64Point(Ring64(HeadA,HeadR,1.4f)));Shot("E5");Step1(60*14);All("done");d.stored=20;d.empty64="30142530142533014253";Stand(Rig64Point(eyes[0]),Rig64Point(looks[0]));LookFor();SendShells63();for(int q=0;q<8;q++){Step1(11);Shot("F"+q);}
   }
   if(Arg63("-numa8")){
    foreach(int n in new[]{1,4}){

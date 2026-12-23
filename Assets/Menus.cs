@@ -36,7 +36,7 @@ public partial class PeelStudio {
  }
  void Hud(){
   Cash();Counter();DrawRush();if(!AtDesk)FloorHud();
-  if(trial){Pip63Draw();BigWin63();}
+  if(trial){Throw64Hud();Pip63Draw();BigWin63();}
   if(!(trial&&AtDesk)&&(ShownLoose>0||ShownChips>0||Running||winTime>0)){
    float yy=trial?39:0;PatchAt(ticketBlue,new Rect(W-333,79+yy,317,44));
    string stock=(trial?"空カプセル ":"殻 ")+ShownLoose+" 個"+(trial?"":"　色玉 "+ShownChips+" 枚");
@@ -79,7 +79,7 @@ public partial class PeelStudio {
      Txt(spotX<103?"◀  "+dest:spotX>W-103?dest+"  ▶":dest+"   ▼",spotX-67,spotY-16,134,32,15,Sun);
     }
    }
-   if(hint!=""){float hy=trial&&target==4?H/2+168:H/2+29;PatchAt(ticketBlue,new Rect(W/2-146,hy,292,43));Txt((target>0?"E   /   ":"")+hint,W/2-146,hy,292,43,17,Mint);}
+   if(hint!=""){float hy=trial&&target==4?H/2+168:trial&&target==11?H/2+112:H/2+29;PatchAt(ticketBlue,new Rect(W/2-146,hy,292,43));Txt((target>0?"E   /   ":"")+hint,W/2-146,hy,292,43,17,Mint);}
    string guide=d.pending>0?"開封台の左にある回収機へ":d.bag.Count>0&&d.bag.Count>=BagMax?"カゴ満杯！  開封台へ":Hand(1)>0?"長押しで山をなぞって連続収集":d.bag.Count>0?"開封台へ運ぼう    Tab で開ける順番を変更":Piled>0?"山の好きなカプセルに照準を合わせてクリック":"片づけ完了！";
    if(d.bag.Count>=2&&d.pending==0)guide=(d.bag.Count>=BagMax?"満杯！ 開封台へ　":"")+"次は "+colorNames[d.bag[0]]+"　　ホイールで順番を変更";
    if(d.pending==0&&d.bag.Count==0&&Piled>0&&d.skill[1]>0&&d.tickets.Length>=3&&d.marked==0)guide="開封台の左にあるビンゴでカラーコインを使えます";
