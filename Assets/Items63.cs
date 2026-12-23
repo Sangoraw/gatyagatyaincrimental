@@ -109,7 +109,7 @@ public partial class PeelStudio {
    case 7:{ // a child's spoon with a little flower pressed in the handle
      g.localEulerAngles=P(-12,18,28);
      float Half(float t)=>t<.36f?.165f*Pow(Max(0,Sin(PI*Clamp01(t/.36f+.0f)*.93f)),.62f)*(1-.12f*t/.36f):Lerp(.030f,.062f,Smooth((t-.45f)/.5f))*(t>.955f?Sqrt(Max(0,1-Pow((t-.955f)/.045f,2))):1);
-     Part63(g,170,()=>Skin63(14,70,(u,v)=>{float w=v<.36f?Max(.03f*Smooth((v-.2f)/.16f),Half(v)):Half(v),x=(u*2-1),y=.46f-v*.96f,bowl=v<.37f?Sin(PI*Clamp01(v/.37f)):0;return P(x*w,y,-.055f*Sin(v*PI)+.12f*bowl*(1-x*x)+(v>.34f?.012f*x*x:0));},.022f),Paint("838C92",.93f));
+     Part63(g,170,()=>Skin63(14,70,(u,v)=>{float w=v<.36f?Max(.03f*Smooth((v-.2f)/.16f),Half(v)):Half(v),x=(u*2-1),y=.46f-v*.96f,bowl=v<.37f?Sin(PI*Clamp01(v/.37f)):0;return P(x*w,y,-.055f*Sin(v*PI)+.12f*bowl*(1-x*x)+(v>.34f?.012f*x*x:0));},.022f),Paint("A9B0B4",.55f));
      for(int i=0;i<5;i++)Ball(g,Paint("F0F6F6",1),.022f*Sin(i*1.2566f),-.40f+.022f*Cos(i*1.2566f),-.035f,.013f,.013f,.007f);Ball(g,gold,0,-.40f,-.038f,.010f,.010f,.007f);}break;
    case 8:{ // the last number of the day
      g.localEulerAngles=P(0,0,-8);Material pink=Paint("F3B8A0",.12f);
