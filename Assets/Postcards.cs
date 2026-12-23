@@ -31,7 +31,7 @@ public partial class PeelStudio {
  int NearbyLetter(){
   if(AtDesk||menu!=Page.None||album||paused||riding||opening!=0)return -1;
   if(d.rooftop)return (tour?previewDay:d.finish)?1:0;
-  if(trial&&!tour){V gap=NoteAt68-eye;gap.y=0;return Restored&&d.floor>=Last63&&gap.magnitude<2.7f?d.floor==7?8:d.floor==6?5:d.floor==5?9:10:-1;}
+  if(trial&&!tour){V gap=NoteAt68-eye;gap.y=0;return Restored&&d.floor>=Last63&&gap.magnitude<2.7f&&V.Dot(gap.normalized,Quaternion.Euler(0,yaw,0)*V.forward)>.72f?d.floor==7?8:d.floor==6?5:d.floor==5?9:10:-1;}
   if(d.floor==0&&Abs(eye.x+12)<5.8f&&eye.z>20)return 3;
   if(eye.x>18&&d.floor==2)return 4;
   if(eye.x>18&&d.floor==6)return 5;
@@ -53,22 +53,24 @@ public partial class PeelStudio {
   }
   TurnLetter(letter==1?2:-1);
  }
+ bool StandNote68=>trial&&!tour&&!d.rooftop;   // the letters on the floors are read with the key for everything else
  bool LetterInput(){
   if(letter>=0){
    if(Input.GetKeyDown(KeyCode.Escape))TurnLetter(-1);
-   else if(Input.GetKeyDown(KeyCode.T)||Input.GetKeyDown(KeyCode.Space)||Input.GetMouseButtonDown(0))NextLetter();
+   else if(Input.GetKeyDown(KeyCode.T)||trial&&Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.Space)||Input.GetMouseButtonDown(0))NextLetter();
    return true;
   }
-  if(!Input.GetKeyDown(KeyCode.T)||trial&&(menu!=Page.None||Pip63))return false;
+  if(StandNote68){if(!Input.GetKeyDown(KeyCode.E)||menu!=Page.None||target!=0||AtDesk||riding||opening!=0)return false;}
+  else if(!Input.GetKeyDown(KeyCode.T)||trial&&(menu!=Page.None||Pip63))return false;
   int id=NearbyLetter();if(id<0)return false;
   TurnLetter(id);return true;
  }
  void LetterHUD(){
   if(letter<0){
-   int id=NearbyLetter();if(id<0||clean)return;
+   int id=NearbyLetter();if(id<0||clean||StandNote68&&(target!=0||riding||opening!=0))return;
    float y=d.rooftop?H-136:H-176;
    Pad(W/2-151,y,302,37,"432A21",.9f,4);
-   Txt("T　"+(id==0?"ポケットの半券を見る":id==1?"帽子の下の手紙を読む":id==3?"町の伝言板を読む":trial?"残っていた手紙を読む":"売り場の写真を見る"),W/2-151,y,302,37,17,Sun);
+   Txt((StandNote68?"E　":"T　")+(id==0?"ポケットの半券を見る":id==1?"帽子の下の手紙を読む":id==3?"町の伝言板を読む":trial?"残っていた手紙を読む":"売り場の写真を見る"),W/2-151,y,302,37,17,Sun);
    return;
   }
   float x=W/2-541,y0=H/2-244;
@@ -83,6 +85,6 @@ public partial class PeelStudio {
   var msg=messages[letter];
   Txt(msg[0],x+488,y0+28,575,60,27,"843428",true);
   for(int i=1;i<8;i++)Txt(msg[i],x+488,y0+70+40*i,580,38,19,"412D22",true);
-  Txt(letter==FinalTicket?"T　裏を読む":letter==FinalNote?"T　扉を開ける":letter==1?"T　翌日へ":"T　しまう",x+786,y0+407,269,53,18,"8A3827");
+  Txt(letter==FinalTicket?"T　裏を読む":letter==FinalNote?"T　扉を開ける":letter==1?"T　翌日へ":StandNote68?"E　しまう":"T　しまう",x+786,y0+407,269,53,18,"8A3827");
  }
 }
