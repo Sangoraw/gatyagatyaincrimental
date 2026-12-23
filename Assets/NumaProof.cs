@@ -222,6 +222,15 @@ public partial class PeelStudio {
     }
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaLap: the summer once more
+  if(Arg63("-numaLap")){
+   trial=false;StageTower(Count,0);trial=true;d.done=Count;d.pending=d.stored=d.sent=0;d.floor=0;d.bottom=-1;d.finish=d.ended63=true;d.memories=255;d.lost68=(1<<24)-1;d.big68=255;d.coins=1900000000;d.play63=5000;d.opens63=4000;d.helperMet68=1;for(int i=0;i<ItemKinds63;i++){d.item63[i]=1+i%4;d.home68[i]=i%6>0&&i%3==0?2:0;}for(int i=0;i<Ups63;i++)d.up63[i]=Min(20,upMax63[i]);RoofVisit(false);SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;Show(Page.Gate);yield return end;yield return end;Shot("lap-result");
+   int things=Items63,back=Replied68;Check(Valid63(d)&&SoundSave(d),"before the second summer: "+Valid63(d)+SoundSave(d)+" pending "+d.pending+" stored "+d.stored);Debug.Log("LINES "+LineAll68);NextLap68();Check(d.lap68==1&&d.rooftop&&d.floor==7&&d.bottom==7&&d.coins==0&&d.done==Skip63&&!d.finish&&!d.ended63&&Items63==things&&Replied68==back&&d.memories==255&&d.big68==0&&d.lost68==0&&LapThings68==0&&Valid63(d)&&SoundSave(d),"the second summer");
+   d=JsonUtility.FromJson<Ledger>(JsonUtility.ToJson(d));Carry68(d);Check(Valid63(d)&&SoundSave(d)&&d.lap68==1&&Items63==things&&d.lapItems68==things,"read back");yield return end;Shot("lap-roof");RoofVisit(false);yield return null;yield return end;Shot("lap-8f");
+   int core=d.item63[0],got=0;for(int n=1;n<=280;n++)if(Find63(Skip63+n,false)==0)got++;Check(got==1&&d.item63[0]==core+1&&LapThings68>5,"the story comes once a summer");Show(Page.Book);yield return null;yield return end;Shot("lap-shelf");Show(Page.None);
+   d.lap68=60;d.item63[3]=900;d.up63[0]=300;d.floor=0;d.bottom=0;long c0=d.coins;for(int i=0;i<40;i++)Earn68(1900000000,false);Check(d.coins==2000000000&&d.coins>c0&&Thanks68>0&&Star63>0,"no purse runs over");
+   Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
+  }
   // -numaQ: the giant capsule of every floor
   if(Arg63("-numaGi")){
    for(int f=7;f>=0;f--){trial=true;int first=f==7?Skip63:Goal(f+1),cut=first+(Goal(f)-first)*6/10;trial=false;StageTower(cut,f);trial=true;d.floor=d.visited=d.bottom=f;d.rooftop=false;RoofVisit(false);SyncDeck();

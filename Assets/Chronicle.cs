@@ -197,7 +197,7 @@ public partial class PeelStudio {
    }
   }else if(titleClock>0&&!AtDesk){
    Pad(x-285,88,570,102,"112A2B",.91f,6);
-   Txt(!tour&&d.finish?"10,000 TIME CAPSULES":"CAPSULE DEPARTMENT",x-284,92,568,51,31,Sun);
+   Txt(!tour&&d.finish?"10,000 TIME CAPSULES":d.lap68>0?(d.lap68+1)+"度めの夏":"CAPSULE DEPARTMENT",x-284,92,568,51,31,Sun);
    Txt("8月31日　"+times62[d.floor]+"　"+scenes62[d.floor]+(Restored?"　復元済み":""),x-280,144,560,38,19);
   }
   if(!tour&&news>0&&(!AtDesk||prize<0||age>Unlatch+ReleaseDelay+.13f)){

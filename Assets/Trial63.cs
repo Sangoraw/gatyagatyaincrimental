@@ -23,7 +23,7 @@ public partial class PeelStudio {
  int Core63(int f)=>d.item63[First63(f)];
  int Items63{get{int n=0;foreach(int v in d.item63)n+=v;return n;}}
  int Kinds63{get{int n=0;foreach(int v in d.item63)if(v>0)n++;return n;}}
- float Mult63=>Pow(1.07f,d.up63[0])*(1+.05f*Items63+.1f*Replied68+.25f*Giants68)*(Core63(0)>0?2:1);
+ float Mult63=>Pow(1.07f,d.up63[0])*(1+.01f*ShelfPlus68)*Lap68*(Core63(0)>0?2:1);
  // what a capsule holds on each floor: twice as much per floor at first, then less steeply, so that the purse never reaches its limit
  static readonly int[] base63={560,380,250,160,100,52,26,13};
  int Base63=>base63[Depth68];
@@ -69,7 +69,7 @@ public partial class PeelStudio {
   for(int k=0;k<Cells;k++)a.stack[k]=a.stack[k].Substring(0,a.heights[k]);
   a.done=Skip63;a.auto=false;a.rule67=1;old67=false;
  }
- bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
+ bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
   saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
@@ -97,14 +97,14 @@ public partial class PeelStudio {
   if(already){d.dry++;return -1;}
   bool top=d.floor==7;int first=First63(d.floor),n=number-(top?Skip63:Goal(d.floor+1));
   int id=-1;
-  if(d.item63[first]==0&&n>=(top?45:25))id=first;
+  if(CoreDue68(first)&&n>=(top?45:25))id=first;
   else if(top&&n>=3&&Items63==0||Next(1000)<(top?62:d.floor==6?40:34)||d.dry>=(top?18:d.floor==6?30:36)){
    id=first+1+Next(5);
-   for(int k=0;k<5&&d.item63[id]>0&&Next(100)<70;k++)id=first+1+(id-first)%5;
+   for(int k=0;k<5&&d.item63[id]>0&&Next(100)<70;k++)id=first+1+(id-first)%5;id=Unread68(first,id);
   }
   if(id<0){d.dry++;return -1;}
   d.dry=0;new63=d.item63[id]==0;d.item63[id]++;
-  if(id==first){d.memories|=1<<d.floor;pageIndex=notice=d.floor;}
+  if(id==first){d.core68|=1<<d.floor;d.memories|=1<<d.floor;pageIndex=notice=d.floor;}
   return id;
  }
  void Shelf63(Transform hall){
@@ -182,13 +182,13 @@ public partial class PeelStudio {
   for(int i=0;i<take;i++){
    int id=Find63(before+i+1,memory63>=0||goldOpen63||rush67);results[i]=4;prizeDye[i]=0;worth63[i]=0;
    if(id>=0){memory63=id;at=i;continue;}
-   int v=Max(1,RoundToInt(Base63*mult*(.5f+Next(81)/100f)*(goldCup63[i]?GoldTimes63:1)*(toughOpen68?ToughTimes68:1)));if(goldCup63[i])d.gold63++;worth63[i]=v;earn+=v;
+   int v=Max(1,RoundToInt(Min(1e8f,Base63*mult*(.5f+Next(81)/100f)*(goldCup63[i]?GoldTimes63:1)*(toughOpen68?ToughTimes68:1))));if(goldCup63[i])d.gold63++;worth63[i]=v;earn+=v;
   }
   if(at>0){worth63[at]=worth63[0];worth63[0]=0;}
-  Earn68(earn,false);unswept63+=earn;
+  Earn68(earn,false);unswept63=(int)System.Math.Min(2000000000L,(long)unswept63+earn);
   if(memory63>=0){prize=1;cat=item63[memory63];selected63=memory63;RefreshShelf63();}
   else{prize=4;cat=toys[4];}
-  Celebrate("",0);if(rush67){rushCount67+=take;rushCoin67+=earn;rushRounds67++;}else{gain63=0;gainPops63=0;d.rush67=Min(RushNeed67,d.rush67+take);}gainAge63=99;
+  Celebrate("",0);if(rush67){rushCount67+=take;rushCoin67=(int)System.Math.Min(2000000000L,(long)rushCoin67+earn);rushRounds67++;}else{gain63=0;gainPops63=0;d.rush67=Min(RushNeed67,d.rush67+take);}gainAge63=99;
   bonusAge=-ReleaseDelay-.05f;
   // The first bursts at once and the rest chase it, faster and faster. A memory waits for silence.
   float t=0,gap=.09f;int order=0;
@@ -441,7 +441,7 @@ public partial class PeelStudio {
  void Shelf63Page(float x,float y){
   int rows=ItemKinds63/6;if(shelfTop68<0)shelfTop68=Clamp(7-d.floor-1,0,rows-4);
   if(shelfTop68>0&&Btn("▲ 上の階",x+338,y+6,84,30))shelfTop68=Max(0,shelfTop68-2);if(shelfTop68<rows-4&&Btn("▼ 下の階",x+428,y+6,84,30))shelfTop68=Min(rows-4,shelfTop68+2);
-  Txt("見つけた品　"+Kinds63+" / "+ItemKinds63+"　コイン ＋"+(5*Items63+10*Replied68+25*Giants68)+"%",x,y-9,510,32,17,BoardInk,true);
+  Txt("品 "+Kinds63+" / "+ItemKinds63+"　言葉 "+LineRead68+" / "+LineAll68+"　コイン ＋"+ShelfPlus68+"%",x,y-9,510,32,16,BoardInk,true);
   for(int r=0;r<4;r++){int f=shelfTop68+r;
    Txt((8-f)+"階　"+departments[7-f],x,y+30+r*103,300,24,15,RedInk,true);
    for(int i=0;i<6;i++){
@@ -474,20 +474,26 @@ public partial class PeelStudio {
  }
  float sureTill68;   // starting again throws the save away: it takes a second press
  void Result63(){
-  float x=W/2-330,y=H/2-222;
-  Pad(0,0,W,H,"122625",.5f,0);Pad(x,y,660,444,"133F3E",.99f,14);
-  Txt("8階から"+(Last63+1)+"階まで　おつかれさまでした",x,y+18,660,54,29,Sun);
+  float x=W/2-330,y=H/2-(d.finish?256:222);
+  Pad(0,0,W,H,"122625",.5f,0);Pad(x,y,660,d.finish?512:444,"133F3E",.99f,14);
+  Txt(d.lap68>0?(d.lap68+1)+"度めの夏　おつかれさまでした":"8階から"+(Last63+1)+"階まで　おつかれさまでした",x,y+18,660,54,29,Sun);
   Txt(Last63==0?"品の言葉、値段、個数は、まだ仮のものです":Last63+"階から先は、試作の感想を聞いてから作ります",x,y+70,660,32,17,Mint);
   int min=(int)d.play63/60;
-  string[] left={"遊んだ時間","開けたカプセル","かせいだコイン","金のカプセル","見つけた品","見つけた落とし物","強化した回数"};
-  string[] right={min+" 分 "+((int)d.play63%60)+" 秒",(d.done-Skip63).ToString("N0")+" 個",Coin68((long)d.earned63+d.board63),d.gold63+" 個",Kinds63+" / "+ItemKinds63+" 種類、持ち主へ "+Replied68,LostAll68+" / "+8*LostEach68+" 個",d.buys63+" 回"};
+  string[] left={"遊んだ時間","開けたカプセル","かせいだコイン","金のカプセル","見つけた品","読んだ言葉","強化した回数"};
+  string[] right={min+" 分 "+((int)d.play63%60)+" 秒",((long)d.lap68*(Count-Skip63)+d.done-Skip63).ToString("N0")+" 個",Coin68((long)d.earned63+d.board63),d.gold63+" 個",Kinds63+" / "+ItemKinds63+" 種類、持ち主へ "+Replied68,LineRead68+" / "+LineAll68,d.buys63+" 回"};
   for(int i=0;i<7;i++){Txt(left[i],x+110,y+108+i*35,230,34,19,Paper,true);Txt(right[i],x+330,y+108+i*35,280,34,20,Sun,true);}
   bool sure=Time.unscaledTime<sureTill68;
+  if(d.finish){
+   if(Btn("もう一度、あの夏へ",x+180,y+364,300,50,true,true)){sureTill68=0;NextLap68();return;}
+   Txt("棚の品とはがきはそのまま。8階から始まり、もらえるコインは ＋"+50*Min(LapMost68,d.lap68+1)+"%",x,y+417,660,26,16,Mint);
+   if(Btn("このまま歩く",x+64,y+452,250,42)){sureTill68=0;Show(Page.None);return;}
+   if(Btn(sure?"もう一度押すと消えます":"ぜんぶ消して最初から",x+346,y+452,250,42,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
+   return;}
   if(Btn("もう少し続ける",x+64,y+360,250,56,true,!sure)){sureTill68=0;Show(Page.None);return;}
   if(Btn(sure?"もう一度押すと消えます":"最初から遊ぶ",x+346,y+360,250,56,true,sure)){if(sure){sureTill68=0;Restart63();}else sureTill68=Time.unscaledTime+5;}
  }
- void Restart63(){
-  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
+ void Restart63(Ledger lap=null){
+  var old=d;d=Fresh();d.rooftop=true;d.volume=old.volume;d.music=old.music;d.sound=old.sound;d.sense=old.sense;d.calm63=old.calm63;d.plain63=old.plain63;d.sfx63=old.sfx63;d.fps63=old.fps63;d.bigText63=old.bigText63;d.motion63=old.motion63;if(lap!=null)KeepLap68(lap);later68=-1;trayLevel68=-1;lostAge68=99;giantFloor68=-1;foreach(var c in shower68)if(c.t)c.t.gameObject.SetActive(false);
   mail68=-1;mailRest68=0;hinted68=false;HelperReset68();StopRecall68();Clear63();Reset64();foreach(var b in rolls63){b.t.gameObject.SetActive(false);spare63.Push(b.t);}rolls63.Clear();flying63=swampOnWay=0;jackpot63=reach63=-1;star63=null;RefreshBingo();latest=-1;HideCatch();dirty=true;BuildPile();RefreshShelf63();UpdateGates();Era();Show(Page.None);RoofVisit(true);Save();
  }
 

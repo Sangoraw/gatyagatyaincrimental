@@ -78,7 +78,7 @@ public partial class PeelStudio {
    if(menu==Page.Clear){lastChange=t;if(openingDay<=0){Say("ten o'clock: the shop is open");Key(KeyCode.Escape);wait=.6f;}continue;}
    if(aboard){lastChange=t;continue;}
    if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
-   if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
+   if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63)+", lines "+LineRead68+" of "+LineAll68+", summer "+(d.lap68+1));if(Arg63("-again")&&d.lap68<1){NextLap68();lastChange=t;wait=1;continue;}break;}
    if(menu==Page.Up){int best=-1;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
    if(menu==Page.Book&&Waiting68>0){Say("sends home "+Waiting68);SendAll68();wait=.8f;continue;}
    if(menu!=Page.None){Key(KeyCode.Escape);wait=.4f;continue;}
