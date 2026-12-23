@@ -79,7 +79,7 @@ public partial class PeelStudio {
      Txt(spotX<103?"◀  "+dest:spotX>W-103?dest+"  ▶":dest+"   ▼",spotX-67,spotY-16,134,32,15,Sun);
     }
    }
-   if(hint!=""&&!(trial&&rushOver67<2.4f)){float hy=trial&&target==4?H/2+168:trial&&target==11?H/2+112:H/2+29;PatchAt(ticketBlue,new Rect(W/2-146,hy,292,43));Txt((target>0?"E   /   ":"")+hint,W/2-146,hy,292,43,17,Mint);}
+   if(hint!=""&&!(trial&&rushOver67<2.4f)){float hy=trial&&target==4?H/2+168:trial&&(target==11||target>=13||lostAim68&&target<0)?H/2+112:H/2+29;PatchAt(ticketBlue,new Rect(W/2-146,hy,292,43));Txt((target>0?"E   /   ":"")+hint,W/2-146,hy,292,43,17,Mint);}
    string guide=d.pending>0?"開封台の左にある回収機へ":d.bag.Count>0&&d.bag.Count>=BagMax?"カゴ満杯！  開封台へ":Hand(1)>0?"長押しで山をなぞって連続収集":d.bag.Count>0?"開封台へ運ぼう    Tab で開ける順番を変更":Piled>0?"山の好きなカプセルに照準を合わせてクリック":"片づけ完了！";
    if(d.bag.Count>=2&&d.pending==0)guide=(d.bag.Count>=BagMax?"満杯！ 開封台へ　":"")+"次は "+colorNames[d.bag[0]]+"　　ホイールで順番を変更";
    if(d.pending==0&&d.bag.Count==0&&Piled>0&&d.skill[1]>0&&d.tickets.Length>=3&&d.marked==0)guide="開封台の左にあるビンゴでカラーコインを使えます";
@@ -136,7 +136,7 @@ public partial class PeelStudio {
    return;
   }
   if(menu==Page.None&&d.rooftop){RoofHUD();return;}if(menu==Page.None)ChronicleHud();
-  if(menu==Page.Gate){GateMenu();return;}if(menu==Page.Bingo){if(trial)Numa63Page();else BingoUI();return;}if(menu==Page.None){Hud();if(trial)Mail68Hud();}else MenuPanel();
+  if(menu==Page.Gate){GateMenu();return;}if(menu==Page.Bingo){if(trial)Numa63Page();else BingoUI();return;}if(menu==Page.None){Hud();if(trial){Mail68Hud();Lost68Hud();}}else MenuPanel();
   if(toastTime>0&&menu!=Page.Up&&menu!=Page.Book&&menu!=Page.Clear&&!(AtDesk&&prize>=0)){PatchAt(ticketBlue,new Rect(W/2-238,20,476,45));Txt(toast,W/2-238,20,476,45,17,Sun);}
   if(trial&&noticeTime63>0&&menu==Page.None){Pad(W/2-330,72,660,44,"9C2A1E",.96f,6);Txt(notice63,W/2-325,72,650,44,17,Paper);}
   if(saveError||readOnly){Pad(20,87,309,40);Txt("保存できません　データを確認してください",20,87,309,40,14,Sun);}
