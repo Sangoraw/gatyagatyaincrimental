@@ -81,6 +81,7 @@ public partial class PeelStudio {
   if(menu==Page.Bingo&&p!=Page.Bingo&&!trial){handle.localRotation=Q.identity;Save();}
   if(p==Page.Bingo&&trial)toastTime=0;else if(p==Page.Bingo){pan60=0;Stow();stake=Max(1,d.stored);RefreshBingo();BoardMotion();toastTime=0;}
   if(menu==Page.Book&&p!=Page.Book)EndGallery();
+  if(p==Page.Book&&menu!=Page.Book)shelfTop68=-1;
   if(p==Page.Up&&menu!=Page.Up){boardSettings=false;routeIndex=0;stampAt=-10;}
   menu=p;dragging=holding=drag57=false;
   confirmAnnex=confirmNext=false;if(p!=Page.Roll)rollTime=0;
