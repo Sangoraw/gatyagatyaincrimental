@@ -402,7 +402,7 @@ public partial class PeelStudio {
   if(CanDown&&d.bag.Count==0&&Loose==0)return "通路が開通！　 下り口に近づき、階段に照準を合わせて E";
   if(d.bag.Count>=BagMax)return "カゴがいっぱい！　 開封台に近づいて E";
   if(d.bag.Count>0)return "あと "+(BagMax-d.bag.Count)+" 個持てます　　開けるなら開封台で E";
-  if(Loose>0)return "空カプセル "+Loose+" 個　　「屋上ゆき」の駅長の口へ投げると、コインになります";
+  if(Loose>0)return "空カプセル "+Loose+" 個　　ふたが開いた時に「屋上ゆき」へ投げ入れよう";
   if(d.coins>=Cheapest63())return "U で強化できます　　次の山へ行く前にどうぞ";
   return d.opens63==0?"山に近づいて、好きなカプセルをクリック　　3 個まで持てます":"好きなカプセルを拾おう　　次の強化まで あと "+(Cheapest63()-d.coins).ToString("N0")+" コイン";
  }

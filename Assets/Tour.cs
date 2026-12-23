@@ -68,7 +68,7 @@ public partial class PeelStudio {
   if(paused){
    Pad(x-255,y-169,510,338,"142F32",.97f,8);
    Txt("館 内 見 学",x-232,y-147,464,45,28);
-   Txt("数字キー 1 ～ 8  各階　　 9  屋上",x-245,y-91,490,34,19,Sun);
+   Txt("数字キー 1 〜 8  各階　　 9  屋上",x-245,y-91,490,34,19,Sun);
    Txt("WASD  歩く      Shift  走る      マウス  見回す",x-245,y-42,490,32);
    Txt("E  エスカレーター      H  案内表示      M  消音",x-245,y-6,490,32);
    if(GUI.Button(new Rect(x-210,y+66,196,58),GUIContent.none))TourPause(false);
@@ -88,7 +88,7 @@ public partial class PeelStudio {
   int dir=Landing();
   if(!riding&&dir!=0&&(dir>0||CanDown)){Pad(x-183,H-140,366,54,"153F3A");Txt("E   "+(d.floor+1+dir)+"階   "+departments[d.floor+dir]+"へ",x-183,H-140,366,54,20,Sun);}
   Pad(x-402,H-59,804,41,"153F3A",.86f,5);
-  Txt("1～9 階移動　F 売場　K 待合所　P 劣化度　J 思い出　R 復元　V 窓辺・記憶　E 乗る　H 表示",x-402,H-59,804,41,16);
+  Txt("1〜9 階移動　F 売場　K 待合所　P 劣化度　J 思い出　R 復元　V 窓辺・記憶　E 乗る　H 表示",x-402,H-59,804,41,16);
  }
  void TourShot(int f,float t){
   float u=Smooth(t);

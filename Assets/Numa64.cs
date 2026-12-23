@@ -56,7 +56,7 @@ public partial class PeelStudio {
   for(int i=0;i<floor63.Length;i++){var t=Group(world,"Floor coin");Form(t,drum,rim,V.zero,P(.23f,.0145f,.23f));Form(t,drum,gold2,V.zero,P(.176f,.017f,.176f));t.gameObject.SetActive(false);floor63[i].t=t;}
   for(int i=0;i<roofCoin63.Length;i++){var t=Group(roofRoot,"Roof coin");Form(t,drum,rim,V.zero,P(.55f,.04f,.55f));Form(t,drum,gold2,V.zero,P(.42f,.045f,.42f));foreach(var q in t.GetComponentsInChildren<Transform>(true))q.gameObject.layer=11;t.gameObject.SetActive(false);roofCoin63[i].t=t;}
   BuildRig64();
-  foreach(string s in new[]{"jackpot","flood","suck","reach2","reach3","miss","coins","nail","launch","pocket","pass","swallow","ding","open","spill","roll","wake","heal","gold","paku","poko","mokkin","kakon","domino","fue","gatan","omake"}){var c=Clip63(s);if(c)c.LoadAudioData();}
+  foreach(string s in new[]{"jackpot","flood","suck","reach2","reach3","miss","coins","nail","launch","pocket","pass","swallow","ding","open","spill","roll","wake","heal","gold","guru","poko","mokkin","kakon","domino","fue","gatan","omake"}){var c=Clip63(s);if(c)c.LoadAudioData();}
   // the boards these replace
   world.Find("八花 スマートボール").gameObject.SetActive(false);big59.gameObject.SetActive(false);
  }

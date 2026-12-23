@@ -11,8 +11,8 @@ public partial class PeelStudio {
  Font headline,scriptFont,bodyFace,customFace;
  float slant;
  void LoadLetters(){
-  headline=Resources.Load<Font>("DelaGothicOne");scriptFont=Resources.Load<Font>("Yomogi");
-  bodyFace=Resources.Load<Font>("YuseiMagic");
+  headline=Resources.Load<Font>("ZenMaruGothic-Black");scriptFont=Resources.Load<Font>("KleeOne-SemiBold");
+  bodyFace=Resources.Load<Font>("ZenMaruGothic-Bold");
  }
  Font FaceFor(int size)=>customFace?customFace:size>=23?headline:bodyFace;
  void InkLabel(string s,float x,float y,float w,float h,int size,string color,float angle=0,bool script=false){

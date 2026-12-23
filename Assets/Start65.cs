@@ -3,15 +3,15 @@ using static UnityEngine.Mathf;
 using V=UnityEngine.Vector3;
 using V2=UnityEngine.Vector2;
 using Q=UnityEngine.Quaternion;
-// The first half of the contraption, and the fun of putting capsules in. A station master shaped like a capsule waits with his
-// mouth open; the empties are thrown to him one by one. When he has them all he blows his whistle, and off they go: down the
-// wooden bars, over the bamboo tipper, which knocks over a row of dominoes, which drops the signal.
+// The first half of the contraption, and the fun of putting capsules in. The empties are thrown one by one into the inlet (its
+// lid and glass are in Inlet66). When the last has come down a whistle blows, and off they go: down the wooden bars, over the
+// bamboo tipper, which knocks over a row of dominoes, which drops the signal.
 public partial class PeelStudio {
  // ---------------------------------------------------------------- where things are
- const float HeadA=104,HeadR=1.70f,NeckY=1.93f,HeadUp=.45f,HeadSize=.33f,Key0=91,KeyStep=6,RailA=41,TipA=49,TipY=1.0f,DomR=1.765f,DomH=.145f,DomPace=.044f,ThrowA=52;
+ const float HeadA=104,HeadR=1.70f,Key0=91,KeyStep=6,RailA=41,TipA=49,TipY=1.0f,DomR=1.765f,DomH=.145f,DomPace=.044f,ThrowA=52;
  const int Keys=7,Doms=35;
  static float KeyA(int i)=>Key0-KeyStep*i;static float KeyY(int i)=>1.42f-.06f*i;static float DomA(int i)=>38.6f-2.72f*i;
- V Mouth64=>Rig64Point(Ring64(HeadA,HeadR,NeckY+HeadUp));
+ V Mouth64=>Rig64Point(Ring64(HeadA,HeadR,RimY+.05f));
  V Tank64(int i){int layer=i/3,k=i%3;float a=(-90+120*k+60*layer)*Deg2Rad;return Ring64(HeadA,HeadR,1.61f+.185f*layer)+Q.Euler(0,-HeadA,0)*P(.142f*Sin(a),0,-.142f*Cos(a));}
  // the first two parts of the way: hopping from bar to bar, and through the tipper
  V Stairs64(float u){
@@ -32,7 +32,7 @@ public partial class PeelStudio {
  // ---------------------------------------------------------------- what stands still, once for every floor
  void Start64Still(Transform p){
   Material red=red64,gold=gold64,cream=cream64,wood=wood64;
-  // the glass he stands on
+  // the tank they wait in
   var c=Group(p,"Tank",Ring64(HeadA,HeadR));c.localEulerAngles=P(0,-14,0);
   Cyl(c,red,0,.95f,0,.065f,1.03f);Cyl(c,gold,0,.47f,0,.13f,.05f);Cyl(c,red,0,1.455f,0,.255f,.06f);Cyl(c,gold,0,1.488f,0,.275f,.025f);Cyl(c,glass64,0,1.69f,0,.262f,.38f);Cyl(c,gold,0,1.895f,0,.275f,.03f);Cyl(c,red,0,1.918f,0,.235f,.02f);
   for(int i=0;i<4;i++){float a=(45+90*i)*Deg2Rad;Cyl(c,gold,.265f*Sin(a),1.69f,.265f*Cos(a),.011f,.40f);}
@@ -52,21 +52,12 @@ public partial class PeelStudio {
  }
 
  // ---------------------------------------------------------------- what moves
- Transform neck64,face64,jaw64,trough64,arm64;readonly Transform[] key64=new Transform[Keys],dom64=new Transform[Doms],pupil64=new Transform[2],eye64=new Transform[2];readonly Material[] nice64Lamp=new Material[5];Material go64,stop64;
+ Transform trough64,arm64;readonly Transform[] key64=new Transform[Keys],dom64=new Transform[Doms];readonly Material[] nice64Lamp=new Material[5];Material go64,stop64;
  readonly float[] keyAge64=new float[Keys];
  Mesh Shell64(int side,bool inside){return Grid(40,14,(u,t)=>{float a=2*PI*u,b=t*PI/2;return P(Sin(a)*Cos(b),side*Sin(b),-Cos(a)*Cos(b));},side>0!=inside);}
  void Start64Make(){
-  Material red=red64,gold=gold64,cream=cream64,wood=wood64,dark=Paint("1B1416",.9f),white=Own64("FFFFFF",.9f),mouth=Own64("7A1F2A",.25f),pink=Own64("F58FA0",.35f);
-  // the station master: a capsule on a spring; what he wears and how old he is on each floor is in Master65
-  red65=Own64("B32A1C");cream65=Own64("FFE6AE",.45f);gold65=Own64("EBAA36",.85f);
-  neck64=Group(rig64,"駅長",Ring64(HeadA,HeadR,NeckY));Tube64(neck64,gold65,v=>P(.10f*Sin(v*7.4f*PI),.13f*v,-.10f*Cos(v*7.4f*PI)),70,.013f,V.up);
-  face64=Group(neck64,"Face",P(0,HeadUp,0));var f=face64;const float r=HeadSize;
-  Form(f,Shell64(-1,false),cream65,V.zero,V.one*r);Form(f,Shell64(-1,true),mouth,V.zero,V.one*r*.93f);Rim(f,gold65,r*.985f,0,.018f);
-  Ball(f,pink,0,-.11f,-.10f,.15f,.045f,.17f);for(int s=-1;s<=1;s+=2)Ball(f,pink,.235f*s,-.105f,-.20f,.062f,.045f,.04f);
-  jaw64=Group(f,"Lid",P(0,.012f,r*.92f));var j=Group(jaw64,"Lid parts",P(0,0,-r*.92f));
-  Form(j,Shell64(1,false),red65,V.zero,V.one*r);Form(j,Shell64(1,true),mouth,V.zero,V.one*r*.93f);Rim(j,gold65,r*.985f,0,.016f);
-  for(int k=0;k<2;k++){float s=k*2-1;var e=eye64[k]=Group(j,"Eye",P(.118f*s,.175f,-.245f));Ball(e,white,0,0,0,.092f,.100f,.060f);pupil64[k]=Group(e,"Pupil",P(0,0,-.05f));Ball(pupil64[k],dark,0,0,0,.046f,.054f,.020f);Ball(pupil64[k],Paint("FFFFFF",0,3),.015f,.021f,-.017f,.012f);}
-  Make65(f,j);
+  Material red=red64,gold=gold64,cream=cream64,wood=wood64;
+  Inlet66Make();
   for(int i=0;i<5;i++){nice64Lamp[i]=new Material(Paint("FFE7A0",0,3));}
   {var c=Group(rig64,"Five lamps",Ring64(HeadA,HeadR));c.localEulerAngles=P(0,-14,0);for(int i=0;i<5;i++)Ball(c,nice64Lamp[i],(i-2)*.095f,1.108f,-.130f,.030f,.030f,.014f);}
   // the bars
@@ -83,17 +74,17 @@ public partial class PeelStudio {
  }
 
  // ---------------------------------------------------------------- throwing
- float clock64;bool trip64,going64,throwing64,hinted64;float chomp64=99,idle64,hold64,pour64,share64,open64,gulp64,depart64=99,nod64,nodV64,sway64,domAt64=-99,domUp64=-1,domRest64;int tossed64,paid64,domRung64,tipRung64;float tipAt64=-99;
+ float clock64;bool trip64,going64,throwing64;float idle64,hold64,pour64,share64,depart64=99,domAt64=-99,domUp64=-1,domRest64;int tossed64,paid64,domRung64,tipRung64;float tipAt64=-99;
  string say64="";float sayAge64=99;bool sayBig64,sayGold64;
- void Say64(string s,bool big=false,bool golden=false){say64=s;sayAge64=0;sayBig64=big;sayGold64=golden;}
- void Reset64Start(){trip64=going64=throwing64=false;chomp64=idle64=depart64=sayAge64=99;Reset65();hold64=pour64=share64=0;tossed64=paid64=0;domAt64=tipAt64=-99;domUp64=-1;}
+ void Say64(string s,bool big=false,bool golden=true){say64=s;sayAge64=0;sayBig64=big;sayGold64=golden;}
+ void Reset64Start(){trip64=going64=throwing64=false;idle64=depart64=sayAge64=99;crank66=crankV66=0;hold64=pour64=share64=0;tossed64=paid64=0;domAt64=tipAt64=-99;domUp64=-1;}
  bool Aim64{get{var c=roomCam.transform;V to=Mouth64-c.position;float f=V.Dot(to,c.forward);return f>.3f&&(to-c.forward*f).magnitude<.36f;}}
  // one capsule leaves the hand
  void Throw64(bool pouring,float wait=0){
   Stow();if(d.stored<1)return;
   if(!trip64){trip64=true;tossed64=paid64=0;share64=0;d.returns63++;if(d.returns63==1){d.dryReach63=99;firstUp64=false;}}
   string s=d.empty64??"";int tone=s.Length>0?Clamp(s[0]-'0',0,6):(int)(R63*5.99f);d.empty64=s.Length>1?s.Substring(1):"";
-  bool aimed=!pouring&&!d.rooftop&&Aim64;V hand=d.rooftop?Ring64(ThrowA,3.0f,1.4f):rig64.InverseTransformPoint(roomCam.ViewportToWorldPoint(P(.24f,.20f,.75f)));
+  bool aimed=!pouring&&!d.rooftop&&Aim64&&Ready66;V hand=d.rooftop?Ring64(ThrowA,3.0f,1.4f):rig64.InverseTransformPoint(roomCam.ViewportToWorldPoint(P(.24f,.20f,.75f)));
   int id=Cap64New(tone);
   if(id<0){int q=line64.Count>0?line64[line64.Count-1]:0;cap64[q].load++;}
   else{ref Cap64 c=ref cap64[id];c.way=Way64.Air;c.wait=wait;c.from=hand+(pouring?P((R63-.5f)*.22f,(R63-.5f)*.12f,(R63-.5f)*.15f):V.zero);c.pour=pouring;c.aimed=aimed;c.side=aimed?0:(R63>.5f?1:-1)*(.10f+.10f*R63);}
@@ -116,25 +107,27 @@ public partial class PeelStudio {
   hold64+=dt;if(hold64>.40f){pour64+=dt*Lerp(5,16,Clamp01((hold64-.4f)/1.4f));while(pour64>=1&&Loose>0){pour64--;Throw64(true);}}
   return true;
  }
- // it reached his mouth, or his cap
+ // it came to the inlet: through the gap, or onto the lid
  void Catch64(ref Cap64 c){
-  if(c.stage==0&&!c.pour&&!(c.aimed&&chomp64>.24f)){c.stage=1;c.u=0;c.from=c.last;nodV64+=5;d.nice64=0;Rig64Sound("poko",.55f,.95f+.2f*R63);Say64(Bump65[Floor65]);Bite65Puff();return;}
+  if(c.stage==0&&!c.pour&&!c.aimed){c.stage=1;c.u=0;c.from=c.last;shake66=1;d.nice64=0;Rig64Sound("poko",.55f,.95f+.2f*R63);Say64("コンッ",false,false);return;}
   if(c.stage==0&&!c.pour){
    d.nice64=Clamp(d.nice64,0,4)+1;int n=d.nice64;int[] up={0,0,2,4,7,12};Rig64Sound("ding",.34f,.9f*Pow(2,up[n]/12f));
-   if(n>=5){d.nice64=0;Bonus64();}else Say64(n==1?"ナイス！":"ナイス！ "+n,false,true);
-  }else if(c.stage==1)Say64(Bite65[Floor65]);
-  c.stage=2;c.u=0;c.from=Ring64(HeadA,HeadR,NeckY+HeadUp-.05f);chomp64=0;gulp64=1;nodV64-=c.pour?1.2f:3;if(!c.pour)Bite65Puff();Rig64Sound("paku",c.pour?.26f:.50f,(c.pour?1.1f+.4f*R63:.95f+.12f*R63)*Voice65[Floor65]);
+   if(n>=5){d.nice64=0;Bonus64();}else Say64(n==1?"ナイス！":"ナイス！ "+n);
+  }
+  Round66(ref c);
  }
+ // round the glass it goes; side is the angle it came in at
+ void Round66(ref Cap64 c){V at=c.last-Ring64(HeadA,HeadR);c.side=Atan2(at.x,-at.z);c.stage=2;c.u=0;c.from=c.last;if(guru66>.22f){guru66=0;Rig64Sound("guru",c.pour?.30f:.46f,.94f+.12f*R63);}}
  int bonus64;
  void Bonus64(){
-  int id=Cap64New(6);if(id<0)return;ref Cap64 c=ref cap64[id];c.way=Way64.Air;c.stage=2;c.wait=.30f;c.from=Ring64(HeadA,HeadR,NeckY+HeadUp-.05f);way64++;d.sent64++;d.queue63++;bonus64++;dirty=true;idle64=0;Rig64Sound("omake",.6f,1);Say64("5回つづいた！　金の空カプセル ＋1",true,true);
+  int id=Cap64New(6);if(id<0)return;ref Cap64 c=ref cap64[id];c.way=Way64.Air;c.stage=2;c.wait=.34f;c.side=2.4f;c.from=c.last=Swirl66(0,2.4f);way64++;d.sent64++;d.queue63++;bonus64++;dirty=true;idle64=0;Rig64Sound("omake",.6f,1);Say64("5回つづいた！　金の空カプセル ＋1",true);
  }
- // he waits until the hand is empty or rests, then blows the whistle
+ // it waits until the hand is empty or rests, then the whistle blows
  void Depart64(float dt){
-  chomp64+=dt;idle64+=dt;depart64+=dt;
+  idle64+=dt;depart64+=dt;
   if(line64.Count==0){going64=false;return;}if(going64)return;
   foreach(int i in line64)if(cap64[i].way!=Way64.Wait)return;
-  if(idle64>(Loose==0?.62f:1.25f)||line64.Count>=9){going64=true;depart64=0;nodV64+=2.5f;Rig64Sound("fue",.34f,Lerp(1,Voice65[Floor65],.7f));Say64(Leave65[Floor65],true);Whistle65();}
+  if(idle64>(Loose==0?.62f:2.2f)||line64.Count>=9){going64=true;depart64=0;Rig64Sound("fue",.34f,1);Toot66();}
  }
  // a and b: how long this capsule has been under way, before and now
  void Meet64Start(float a,float b,int tone){
@@ -162,29 +155,16 @@ public partial class PeelStudio {
  float arm64Now,armV64;
 
  void Start64Look(float dt){
-  int floor=Floor65;float old=Old65[floor],near=(neck64.position-eye).magnitude;bool hungry=Loose>0&&d.bag.Count==0&&near<5.2f&&menu==Page.None;sayAge64+=dt;
-  // his mouth: open for the next one, shut with a snap
-  bool coming=false;V look=neck64.InverseTransformPoint(eye);foreach(int i in line64)if(cap64[i].way==Way64.Air&&cap64[i].wait<=0&&cap64[i].stage<2){coming=true;look=neck64.InverseTransformPoint(rig64.TransformPoint(cap64[i].last));break;}
-  bool pouring=throwing64&&hold64>.4f&&Loose>0||coming&&chomp64<.2f&&line64.Count>4;
-  float want=depart64<.75f?.10f+.10f*Abs(Sin(depart64*22)):pouring?1:chomp64<.12f?0:hungry||coming?.86f+.10f*Sin(clock64*Lerp(7,3.2f,old)):floor==7?.05f+.05f*Sin(clock64*1.5f)*doze65:.03f;open64=MoveTowards(open64,want,dt*(want<open64?15:Lerp(10,5.5f,old)));
-  Look65(dt,hungry,near,line64.Count>0);if(hungry&&!hinted64&&sayAge64>1.5f&&near<4.2f){hinted64=true;Say64(Hungry65[floor]);}if(!hungry&&near>6)hinted64=false;
-  clock64+=dt;jaw64.localEulerAngles=P(37*open64,0,0);
-  // he turns to whoever is there, rocks on his spring, and swells with what he has eaten
-  V flat=eye-neck64.position;flat.y=0;float yaw=near<9?Clamp(DeltaAngle(-14,Atan2(-flat.x,-flat.z)*Rad2Deg),-75,75)-14:-14;float now=neck64.localEulerAngles.y;if(doze65>.5f)yaw=-14;lean65=Lerp(lean65,(hungry||coming?20:near<5?17:0)*(1-doze65),1-Exp(-dt*Lerp(6,2.6f,old)));   // he bends down to whoever is there now=LerpAngle(now,yaw,1-Exp(-dt*Lerp(8,2.8f,old)));
-  nodV64+=(-Lerp(210,95,old)*nod64-Lerp(6.5f,12,old)*nodV64)*dt;nod64+=nodV64*dt;gulp64*=Exp(-dt*7);sway64=Lerp(sway64,hungry?1:.25f,1-Exp(-dt*3));
-  float roll=sway64*(d.calm63?4:Lerp(9.5f,5.5f,old)+1.2f*d.nice64)*Sin(clock64*Lerp(3.3f,1.35f,old))+(floor==7&&doze65<.3f?.5f*Sin(clock64*29):0)+(floor==5?2*Mathf.Round(2*Sin(clock64*2)):0)*sway64;neck64.localEulerAngles=P(-26*Clamp(nod64,-.8f,.8f)-lean65-Smooth(doze65)*(15+4*Sin(clock64*1.5f)),now,roll+7*Smooth(doze65));
-  int eaten=0;foreach(int i in line64)if(cap64[i].way==Way64.Wait)eaten++;float fat=1+.016f*Clamp(eaten-3,0,16),ring=gulp64*Cos(gulp64*9);face64.localScale=P(fat*(1+.10f*ring),fat*(1-.12f*ring),fat*(1+.10f*ring));face64.localPosition=P(0,HeadUp-.05f*Max(0,old-.5f)*2+.03f*(fat-1)*10+Lerp(.058f,.004f,Sqrt(old))*Abs(Sin(clock64*Lerp(4.6f,3,old)))*sway64,0);
-  float blink=Repeat(clock64+1,3.7f)<.13f||gulp64>.75f?.12f:1;look=(look-P(0,HeadUp+.1f,0)).normalized;
-  for(int k=0;k<2;k++){eye64[k].localEulerAngles=P(-34*open64,0,0);eye64[k].localPosition=P(eye64[k].localPosition.x,.175f+.03f*open64,-.245f-.03f*open64);float wide=Lerp(1.17f,.95f,Clamp01(old*1.4f));eye64[k].localScale=P(wide,Lerp(eye64[k].localScale.y,floor==7?wide:blink*wide,1-Exp(-dt*45)),1);pupil64[k].localPosition=P(Clamp(look.x*.09f,-.040f,.040f),Clamp(look.y*.09f-.4f*open64*.05f,-.042f,.042f),-.050f);}
+  sayAge64+=dt;clock64+=dt;Inlet66Look(dt);
   // bars, tipper, dominoes, signal
   for(int i=0;i<Keys;i++){if(keyAge64[i]>2)continue;keyAge64[i]+=dt;V at=Ring64(KeyA(i),RailR,KeyY(i));key64[i].localPosition=at-V.up*.020f*Exp(-keyAge64[i]*13)*Cos(keyAge64[i]*30);key64[i].localScale=V.one*(1+.10f*Exp(-keyAge64[i]*11));}
   trough64.localEulerAngles=P(0,-TipA,Tip64(gear64-tipAt64));
   if(domAt64>=0||dom64[0].localEulerAngles.z>.1f)for(int i=0;i<Doms;i++)dom64[i].localEulerAngles=P(0,-DomA(i),Fallen64(i));
   armV64+=((Go64-arm64Now)*170-13*armV64)*dt;arm64Now+=armV64*dt;arm64.GetChild(0).localEulerAngles=P(0,0,46*arm64Now);bool go=Go64>.5f;go64.SetColor("_Tint",C(go?"6BFFA6":"1E4A34"));stop64.SetColor("_Tint",C(go?"4A1A14":"FF4A32"));
-  for(int i=0;i<5;i++){bool lit=i<d.nice64||sayGold64&&sayBig64&&sayAge64<1.2f&&(int)(clock64*12+i)%2==0;nice64Lamp[i].SetColor("_Tint",C(lit?"FFD93A":"7A5A40"));}
+  for(int i=0;i<5;i++){bool lit=i<d.nice64||sayBig64&&sayAge64<1.2f&&(int)(clock64*12+i)%2==0;nice64Lamp[i].SetColor("_Tint",C(lit?"FFD93A":"7A5A40"));}
  }
  void Throw64Hud(){
-  if(!trial||AtDesk||d.rooftop||riding||menu!=Page.None||neck64==null||sayAge64>1.5f||say64=="")return;V v=roomCam.WorldToViewportPoint(Mouth64+V.up*.98f);if(v.z<.2f||v.z>9)return;
+  if(!trial||AtDesk||d.rooftop||riding||menu!=Page.None||bowl66==null||sayAge64>1.5f||say64=="")return;V v=roomCam.WorldToViewportPoint(Mouth64+V.up*.80f);if(v.z<.2f||v.z>9)return;
   float a=sayAge64,s=(1+.8f*Exp(-a*15)*Cos(a*30))*(1-Smooth((a-1.25f)/.25f));int size=sayBig64?44:36;float x=Clamp(v.x*W,sayBig64?330:120,W-(sayBig64?330:120)),y=Clamp((1-v.y)*H-8*Smooth(a*3),150,H-160);
   if(s<.05f)return;Swell63(say64,x+3,y+4,size*s,54,"3A1610");Swell63(say64,x-2,y-2,size*s,54,"3A1610");Swell63(say64,x,y,size*s,54,sayGold64?"FFE45A":"FFFFFF");
  }

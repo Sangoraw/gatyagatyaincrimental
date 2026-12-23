@@ -29,7 +29,7 @@ public partial class PeelStudio {
    case 5:return Change((Rate*60).ToString("0.#")+" 個/分",(PlantRate(Min(cap[5],d.skill[5]+1))*60).ToString("0.#")+" 個/分");
    case 6:return Change(Reach.ToString("0.0")+" m",(Reach+1.5f).ToString("0.0")+" m");
    case 7:return Change(PerShell+" 球・★ "+(Back+Hand(7)),(PerShell+1)+" 球・★ "+(Back+Hand(7)+1));
-   case 8:int n=2+d.skill[8]+d.powers[1];return Change(n+"～"+(n+3)+" 枚",(n+1)+"～"+(n+4)+" 枚");
+   case 8:int n=2+d.skill[8]+d.powers[1];return Change(n+"〜"+(n+3)+" 枚",(n+1)+"〜"+(n+4)+" 枚");
    default:return Change(Chance+"%",(Chance+2)+"%");
   }
  }

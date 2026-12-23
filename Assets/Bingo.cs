@@ -190,7 +190,7 @@ public partial class PeelStudio {
   InkLabel("空カプセル",left,y+12,256,45,24,RedInk,-2);
   Txt("手持ち  "+d.stored+" 個",left,y+58,256,34,19,BoardInk);
   stake=Clamp(stake,1,Max(1,d.stored));
-  if(Btn("－",left+14,y+107,54,44,stake>1))stake--;
+  if(Btn("−",left+14,y+107,54,44,stake>1))stake--;
   if(Btn("＋",left+188,y+107,54,44,stake<d.stored))stake++;
   Txt((d.stored==0?0:stake)+" 個",left+68,y+106,120,45,24,BoardInk);
   if(Btn("１個",left+14,y+165,70,39,d.stored>0))stake=1;

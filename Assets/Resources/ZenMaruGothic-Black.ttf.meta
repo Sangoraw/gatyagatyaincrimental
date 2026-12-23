@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: b18b7f4fc1b8a5f4d9600f2c28bdb021
+guid: 7458a6078f58faf41b71cacab67802a0
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Dela Gothic One
+  - Zen Maru Gothic
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

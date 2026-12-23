@@ -137,12 +137,12 @@ public partial class PeelStudio {
  float rush64=1;
  // the clockwork; it also runs in the checks, where nothing is drawn
  void Climb64(float dt){
-  if(rig64==null)return;bool any=false;foreach(var c in cap64)if(c.way!=Way64.Off){any=true;break;}
-  if(!any){rush64=Max(0,rush64-dt*.8f);gear64+=dt*rush64*(rush64>.02f?1:0);way64=0;chomp64+=dt;depart64+=dt;Domino64(dt);return;}
+  if(rig64==null)return;Crank66(dt);bool any=false;foreach(var c in cap64)if(c.way!=Way64.Off){any=true;break;}
+  if(!any){rush64=Max(0,rush64-dt*.8f);gear64+=dt*rush64*(rush64>.02f?1:0);way64=0;depart64+=dt;Domino64(dt);return;}
   rush64=MoveTowards(rush64,Rush64,dt*1.2f);int beat=Beat64;float was=gear64;gear64+=dt*rush64;
   for(int i=0;i<cap64.Length;i++){
    ref Cap64 c=ref cap64[i];
-   if(c.way==Way64.Air){if(c.wait>0){c.wait-=dt;continue;}c.u+=dt/(c.stage==2?.20f:c.stage==1?.46f:.42f);if(c.u>=1){if(c.stage<2)Catch64(ref c);else{c.way=Way64.Wait;hopperKick64=1;Rig64Sound("nail",.20f,.9f+.4f*R63);}}}
+   if(c.way==Way64.Air){if(c.wait>0){c.wait-=dt;continue;}c.u+=dt/(c.stage==2?(c.pour?.95f:1.15f):c.stage==1?.46f:.42f);if(c.u>=1){if(c.stage<2)Catch64(ref c);else{c.way=Way64.Wait;hopperKick64=1;Rig64Sound("nail",.20f,.9f+.4f*R63);}}}
    else if(c.way==Way64.Run){
     float a=was-c.go,b=gear64-c.go;Meet64Start(a,b,c.tone);Meet64(a,b,c.deck);
     if(b>=c.end){c.way=Way64.Off;c.t.gameObject.SetActive(false);way64=Max(0,way64-c.load);Up64();}
@@ -184,11 +184,11 @@ public partial class PeelStudio {
   for(int q=0;q<line64.Count;q++)cap64[line64[q]].seat=q;
   for(int i=0;i<cap64.Length;i++){
    ref Cap64 c=ref cap64[i];if(c.way==Way64.Off)continue;V at;float s=CapR;
-   if(c.way==Way64.Air){if(c.wait>0){c.t.localScale=V.zero;c.last=c.from;continue;}float u=c.u;V lips=Ring64(HeadA,HeadR,NeckY+HeadUp+.02f)+P(.02f,0,-.10f);
-    if(c.stage==0){V to=c.pour||c.aimed&&chomp64>.1f?lips:lips+P(c.side,.26f,-.20f);at=V.Lerp(c.from,to,u)+V.up*(c.pour?.42f:.55f)*4*u*(1-u);s*=Smooth(u*6)*(1-.25f*u);}
-    else if(c.stage==1){at=V.Lerp(c.from,lips,Smooth(u))+V.up*.62f*4*u*(1-u);s*=.75f;}
-    else{at=V.Lerp(c.from,Tank64(Min(c.seat,5)),u*u);s*=c.seat<6?.75f+.25f*u:.01f;}}
-   else if(c.way==Way64.Wait){bool shown=c.seat<6;V to=shown?Tank64(c.seat)+V.up*.02f*hopperKick64*Abs(Sin(Time.time*37+i*2)):Ring64(HeadA,HeadR,2.02f);at=V.Lerp(c.t.localPosition,to,1-Exp(-dt*11));s*=MoveTowards(c.t.localScale.x/CapR,shown?1:.01f,dt*7);}
+   if(c.way==Way64.Air){if(c.wait>0){c.t.localScale=V.zero;c.last=c.from;continue;}float u=c.u;V gap=In66(P(-.20f,RimY+.10f,-.12f)),top=In66(P(.02f,RimY+.36f,-.14f));
+    if(c.stage==0){V to=c.pour||c.aimed?gap:top+P(c.side,0,0);at=V.Lerp(c.from,to,u)+V.up*(c.pour?.42f:.55f)*4*u*(1-u);s*=Smooth(u*6)*(1-.25f*u);}
+    else if(c.stage==1){at=V.Lerp(c.from,gap,Smooth(u))+V.up*.55f*4*u*(1-u);s*=.75f;}
+    else{float o=Clamp01((u-.88f)/.12f);at=Swirl66(u/.88f>1?1:u/.88f,c.side);at=V.Lerp(at,c.seat<6?Tank64(c.seat):InBowl66(.17f,c.side),o*o);if(u<.10f)at=V.Lerp(c.from,at,u/.10f);s*=.75f+.25f*o*(c.seat<6?1:0);}}
+   else if(c.way==Way64.Wait){bool shown=c.seat<6;V to=shown?Tank64(c.seat)+V.up*.02f*hopperKick64*Abs(Sin(Time.time*37+i*2)):InBowl66(.17f+.023f*((c.seat-6)%8),clock64*Lerp(7,4,((c.seat-6)%8)/7f)+(c.seat-6)*2.4f);at=V.Lerp(c.t.localPosition,to,1-Exp(-dt*11));s*=MoveTowards(c.t.localScale.x/CapR,shown?1:.75f,dt*7);}   // no room in the tank yet: they go on running round
    else{float go=gear64-c.go;at=Path64(go)+V.up*4*(c.deck-d.floor);if(go<.14f)at=V.Lerp(c.t.localPosition,at,.4f+go*4);}
    V move=at-c.last;if(move.sqrMagnitude>1e-7f&&move.sqrMagnitude<1)c.t.localRotation=Q.AngleAxis(move.magnitude/CapR*Rad2Deg*.8f,V.Cross(V.up,move).normalized+V.right*.0001f)*c.t.localRotation;
    c.last=at;c.t.localPosition=at;c.t.localScale=V.one*s;

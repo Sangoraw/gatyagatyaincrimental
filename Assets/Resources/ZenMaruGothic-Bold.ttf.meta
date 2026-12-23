@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 502025c01fa3a2a489dd400c4c139527
+guid: 3318f01e226b3d14cbb6093d95936ace
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Yomogi
+  - Zen Maru Gothic
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

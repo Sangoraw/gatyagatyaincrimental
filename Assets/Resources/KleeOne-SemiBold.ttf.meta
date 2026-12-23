@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 674d8a3a82080fb448e9172b437f6f19
+guid: 62468b94f23f34440a7bfff42184d9a8
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Yusei Magic
+  - Klee One
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
