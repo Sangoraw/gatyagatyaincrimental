@@ -7,7 +7,7 @@ using V=UnityEngine.Vector3;
 //  - after a jackpot there is a while in which far more balls get through, so that one can follow another
 //  - the machine says aloud when its own weight has tipped it another step
 public partial class PeelStudio {
- const int Fuku68=3;                                   // so many balls may try the third bowl while the good time lasts
+ int Fuku68=>Core63(1)>0?5:3;                                   // so many balls may try the third bowl while the good time lasts
  bool Fever68=>d.fuku68>0;
  float Pass68(int k)=>Fever68?.35f:d.floor==7?.25f:d.floor==6?.20f:d.floor==5?.17f:.155f;   // more balls on the way down, so fewer of a hundred get through
  int Dry68=>d.floor==7?26:d.floor==6?44:d.floor==5?64:80;
@@ -19,7 +19,7 @@ public partial class PeelStudio {
  static readonly string[] heatInk68={"15524C","B3160E","C98A12"};
  int callHeat68;Material aura68;Transform auraForm68;
  int Heat68(bool win){float r=R63;return win?r<.50f?2:r<.85f?1:0:r<.05f?2:r<.30f?1:0;}
- string Third68(int heat,int pay)=>(heat==2?"激アツ！！　三段目　＋":heat==1?"あつい！　三段目　＋":"三段目！　＋")+pay.ToString("N0");
+ string Third68(int heat,int pay)=>(heat==2?"激アツ！！　三段目　＋":heat==1?"あつい！　三段目　＋":"三段目！　＋")+Coin68(pay);
  void Tip68(float was){ // the weight has gone up by one ball
   float now=Tilt63;if(tiltSaid68>=0)was=Min(was,tiltSaid68);tiltSaid68=now;if(jackpot63>=0||Fever68)return;
   if(was<1&&now>=1){Call63("台が傾ききった！　次は必ず入る",3);callHeat68=2;Voice63("creak",.62f,.85f);swampKick=5;if(menu==Page.None&&!AtDesk)Tell("屋上の台が傾ききった！　次に三段目へ行けば、必ず入る");}

@@ -10,7 +10,7 @@ public partial class PeelStudio {
  int KeyNeed=>8-d.floor;
  int GateFee=>120*KeyNeed;
  int ExtraNeed=>Max(0,Goal(d.floor)+120-Count+Piled);
- bool ReadyGate=>!tour&&d.floor>0&&!CanDown&&Needed==0&&opening==0;
+ bool ReadyGate=>!tour&&(d.floor>0||Last63==0&&trial&&d.bottom==0)&&!CanDown&&Needed==0&&opening==0;
  bool Unlatched(int f)=>f>(tour?preview:d.bottom);
  void MakeShutter(int f){
   var paint=Paint("2B665F",.43f);
@@ -39,15 +39,15 @@ public partial class PeelStudio {
   signals[f].gameObject.SetActive(k<=.001f);
  }
  void OpenPartition(int f){
-  opening=f;slide=0;Play(tap,.65f);UpdateGates();if(trial){healAt63=eye;Play(grandChime,.8f);}
+  opening=f==0?Ground68:f;slide=0;Play(tap,.65f);UpdateGates();if(trial){healAt63=eye;Play(grandChime,.8f);}
  }
  void SlideDoor(float dt){
   if(opening==0)return;
   float before=slide;slide=Min(1,slide+dt/(trial?4.6f:1.75f));
   if(FloorToInt(before*10)!=FloorToInt(slide*10))Play(tap,.09f+.1f*Sin(slide*PI));
-  PlaceShutter(opening,Smooth(trial?slide*1.5f:slide));
+  if(opening<Ground68)PlaceShutter(opening,Smooth(trial?slide*1.5f:slide));
   if(slide<1)return;
-  int f=opening;opening=0;UpdateGates();Play(bell,.62f);
+  int f=Healing68;opening=0;UpdateGates();Play(bell,.62f);
   if(!tour){
    d.memories|=1<<f;notice=pageIndex=f;news=4.4f;dirty=true;
    Tell((f+1)+"階"+(f==7?"と屋上":"")+"に明かりが戻った");Save();

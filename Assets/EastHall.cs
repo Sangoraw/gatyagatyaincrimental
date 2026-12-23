@@ -180,7 +180,7 @@ public partial class PeelStudio {
    Oval(lemon,0,2.124f,0,.61f,.61f,.61f);Disc(peach,0,2.124f,0,.632f,.074f);
    Board(26.98f,11,"景 品 見 本");
    for(int j=-2;j<=2;j++)Bank(34.66f,11+j*4.062f,90,j+3);
-   for(int j=-1;j<=1;j+=2)Board(24,11+j*9,f==6?"食 後 の ゲ ー ム":f==5?"ゲ ー ム の 国":f==4?"電 子 ゲ ー ム":f==3?"休 憩 ゲ ー ム":f==2?"夏 休 み ゲ ー ム":"メ ダ ル ゲ ー ム");
+   for(int j=-1;j<=1;j+=2)Board(24,11+j*9,f==6?"食 後 の ゲ ー ム":f==5?"ゲ ー ム の 国":f==4?"電 子 ゲ ー ム":f==3?"休 憩 ゲ ー ム":f==2?"夏 休 み ゲ ー ム":f==1?"町 の ゲ ー ム":f==0?"は じ め て の ゲ ー ム":"メ ダ ル ゲ ー ム");
   }else if(g==6){
    // Booths face across a shared table. The aisle runs between pairs.
    for(int i=0;i<3;i++)for(int j=0;j<4;j++){

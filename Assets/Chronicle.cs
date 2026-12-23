@@ -111,7 +111,7 @@ public partial class PeelStudio {
  void Era(){
   if(!decay)return;
   bool restored=Restored;
-  bool archive=(tour||proof)&&archive61&&!d.rooftop&&!riding;
+  bool archive=((tour||proof)&&archive61||trial&&recall68>=0)&&!d.rooftop&&!riding;   // a memory looks out on the town of its year
   bool crowd=Reunion61;
   float patina=Wear61();
   Atmosphere62(archive);
@@ -133,7 +133,7 @@ public partial class PeelStudio {
   float wear=d.rooftop?0:.18f*patina;
   Shader.SetGlobalVector("_Years",new Vector4(f,wear,deckY,0));
   if(music)music.pitch=(.99f-.28f*wear)*(rush67?1.06f+.10f*RushHeat67:1);
-  for(int k=0;k<2;k++)entrance[k].localPosition=P((1-2*k)*(restored?2.48f*Smooth(1-openingDay/4):0),0,11);
+  for(int k=0;k<2;k++)entrance[k].localPosition=P((1-2*k)*(restored&&!(Ended68&&!d.finish)?2.48f*Smooth(1-openingDay/4):0),0,11);
   if(crowd){
    visitors.localPosition=V.forward*(2.49f*Smooth(1-openingDay/4));
    for(int i=0;i<visitors.childCount;i++){
@@ -173,7 +173,7 @@ public partial class PeelStudio {
   if(!filmingUI&&GUI.Button(close,GUIContent.none)){if(tour){album=false;TourPause(false);}else Show(Page.None);return;}
   Pad(close.x,close.y,78,39,"6D483B",1,5);Txt("閉じる",close.x,close.y,78,39,15);
   Pad(x+351,y+78,630,326,"FFFBEC",1,1);
-  if(trial&&unlocked&&f>=Last63&&d.bottom<f){bool here=d.floor==f&&!d.rooftop&&!riding&&opening==0;if(Btn(here?"もう一度 思い出す":(f+1)+"階で見られます",x+720,y+21,184,39,here)){Show(Page.None);StartRecall68(f);return;}}
+  if(trial&&unlocked&&f>=Last63&&d.bottom<f&&!d.finish){bool here=d.floor==f&&!d.rooftop&&!riding&&opening==0;if(Btn(here?"もう一度 思い出す":(f+1)+"階で見られます",x+720,y+21,184,39,here)){Show(Page.None);StartRecall68(f);return;}}
   if(unlocked){
    PrintAt(prints[f],new Rect(x+360,y+87,612,307));
    for(int j=0;j<4;j++)Txt(notes[f][j],x+361,y+418+j*36,642,35,20,"432C25",true);
@@ -185,7 +185,7 @@ public partial class PeelStudio {
   if(opening>0||riding){
    float u=riding?Smooth(rideTime/3.54f):Smooth(slide);
    if(opening>0){
-    int f=opening;
+    int f=Healing68;
     float a=Sin(PI*u);
     Pad(0,0,W,H,"FFF3CA",.24f*a,0);
     Pad(x-211,H*.19f-8,422,256,"FFFAE9",1,2);

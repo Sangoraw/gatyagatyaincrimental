@@ -69,21 +69,22 @@ public partial class PeelStudio {
  void Note68(Transform p,int f){
   BaseAt(p,NoteAt68.x,0,NoteAt68.z,-62);age67=1;Contact(0,0,1.1f,.8f);Disc(gold,0,.03f,0,.24f,.05f);Disc(gold,0,.55f,0,.022f,1.05f);
   D(timber,0,1.32f,.02f,.92f,.66f,.05f);D(Paint("C79A5B",.1f,24),0,1.32f,-.008f,.84f,.58f,.02f);D(Paint("FFFBEF",.1f),.17f,1.32f,-.024f,.36f,.48f,.008f,-3);for(int i=0;i<7;i++)D(Paint("8A7A6A",.1f),.17f+(i==6?-.06f:0),1.48f-.052f*i,-.030f,i==6?.16f:.28f,.010f,.003f,-3);
-  D(Paint("FFFFFF",.2f),-.20f,1.36f,-.024f,.36f,.29f,.008f,4);D(Paint(f==7?"8FB6C8":f==6?"E3B26A":f==5?"C9543F":f==4?"3F3A78":f==3?"8A6A3E":"D63B2A",.2f),-.20f,1.37f,-.030f,.31f,.20f,.004f,4);Oval(Paint("D63B2A",.6f),.17f,1.545f,-.04f,.022f,.022f,.022f);Oval(Paint("3E8FC4",.6f),-.20f,1.49f,-.04f,.022f,.022f,.022f);
+  D(Paint("FFFFFF",.2f),-.20f,1.36f,-.024f,.36f,.29f,.008f,4);D(Paint(f==7?"8FB6C8":f==6?"E3B26A":f==5?"C9543F":f==4?"3F3A78":f==3?"8A6A3E":f==2?"D63B2A":f==1?"6FA8DC":"E9B44C",.2f),-.20f,1.37f,-.030f,.31f,.20f,.004f,4);Oval(Paint("D63B2A",.6f),.17f,1.545f,-.04f,.022f,.022f,.022f);Oval(Paint("3E8FC4",.6f),-.20f,1.49f,-.04f,.022f,.022f,.022f);
   D(Paint("9C3A2A",.3f),0,.885f,-.01f,.80f,.13f,.04f);
   D(gold,0,1.74f,-.10f,.44f,.035f,.09f);D(lightBox,0,1.718f,-.10f,.40f,.014f,.07f);Disc(gold,0,1.68f,.02f,.012f,.16f);Word67(1,"の こ っ て い た 手 紙",P(0,.885f,-.040f),.050f,"FFF1C4");age67=0;
  }
- bool Spot67(V p){if(!Ages67)return false;if(Restored&&Abs(p.x-NoteAt68.x)<.62f&&Abs(p.z-NoteAt68.z)<.42f&&!(Abs(eye.x-NoteAt68.x)<.62f&&Abs(eye.z-NoteAt68.z)<.42f))return true;foreach(V s in spots67)if(Abs(p.x-s.x)<1.06f&&Abs(p.z-s.z)<.98f)return true;return false;}
- int Thing67(int f,int i)=>f==7?new[]{0,3,1,2,4,1,3}[i]:f==6?new[]{5,6,9,8,7,8,5}[i]:f==5?new[]{12,10,11,13,0,11,10}[i]:f==4?new[]{14,16,17,15,16,17,15}[i]:f==3?new[]{18,20,19,22,21,20,18}[i]:f==2?new[]{24,23,25,26,27,23,25}[i]:(i*3+(7-f)*4)%10;
+ bool Spot67(V p){if(!Ages67)return false;if(Restored&&Abs(p.x-NoteAt68.x)<.62f&&Abs(p.z-NoteAt68.z)<.42f&&!(Abs(eye.x-NoteAt68.x)<.62f&&Abs(eye.z-NoteAt68.z)<.42f))return true;for(int i=0;i<spots67.Length;i++){V s=spots67[i];if(d.floor==0&&(i==1||i==2))continue;if(Abs(p.x-s.x)<1.06f&&Abs(p.z-s.z)<.98f)return true;}return false;}
+ int Thing67(int f,int i)=>f==7?new[]{0,3,1,2,4,1,3}[i]:f==6?new[]{5,6,9,8,7,8,5}[i]:f==5?new[]{12,10,11,13,0,11,10}[i]:f==4?new[]{14,16,17,15,16,17,15}[i]:f==3?new[]{18,20,19,22,21,20,18}[i]:f==2?new[]{24,23,25,26,27,23,25}[i]:f==1?new[]{28,31,30,29,32,30,29}[i]:f==0?new[]{35,34,33,37,36,34,33}[i]:(i*3+(7-f)*4)%10;
  void Things67(Transform p,int f){
   if(f>=Last63)Note68(p,f);
   for(int i=0;i<spots67.Length;i++){
+   if(f==0&&(i==1||i==2))continue;   // the photographer's window stands there
    V s=spots67[i];float yaw=s.z<-5?180:0;BaseAt(p,s.x,0,s.z,yaw);age67=1;Contact(0,0,2.1f,1.8f);Thing(Thing67(f,i));
    Sheet67(0,0,1.45f+.12f*(i%2),1.62f+.16f*(i%3),1.18f,i+f);age67=2;Contact(0,0,2.2f,1.9f);age67=0;
   }
  }
  void Thing(int k){
-  if(k>=18){Rooms68(k);return;}
+  if(k>=28){Hall68(k);return;}if(k>=18){Rooms68(k);return;}
   Material red=Paint("D63B2A",.55f),white=Paint("FFF6E4",.4f),blue=Paint("3E8FC4",.5f),pink=Paint("FF9DB8",.35f),yellow=Paint("FFC93C",.5f),sky=Paint("93C8E4",.4f),brown=Paint("7A4526",.4f),lime=Paint("58B368",.6f),glow=lightBox;
   void Coin(float x){D(red,x,.48f,-.42f,.25f,.9f,.25f);D(gold,x,.95f,-.42f,.29f,.06f,.29f);D(jet,x,.78f,-.553f,.04f,.11f,.015f);D(white,x,.60f,-.552f,.17f,.13f,.012f);Word67(1,"10円",P(x,.60f,-.566f),.075f,"B3261E");}
   void Board(string msg,float y,float w,Material back,float size=.17f){for(int s=-1;s<=1;s+=2)Disc(gold,s*w*.42f,y/2,.42f,.022f,y);D(gold,0,y,.40f,w+.07f,.37f,.05f);D(back,0,y,.372f,w,.30f,.03f);for(int j=0;j<9;j++)Oval(glow,(j-4)*w/8.6f,y+.215f,.385f,.028f,.028f,.028f);Word67(1,msg,P(0,y,.35f),size);}
@@ -210,9 +211,9 @@ public partial class PeelStudio {
   if(!Ages67||!ages67[1,0])return;
   float r=healR67;
   for(int f=0;f<9;f++){
-   int g=f==8?d.floor:f;bool near=!d.rooftop&&Abs(g-d.floor)<=1,turning=opening!=0&&opening==g,lit=g>d.bottom&&!turning||d.finish;
+   int g=f==8?d.floor:f;bool near=!d.rooftop&&Abs(g-d.floor)<=1,turning=HealsHere68(g),lit=g>d.bottom&&!turning||d.finish;
    for(int a=1;a<3;a++){var t=ages67[a,f];if(!t)continue;bool on=near&&(turning||lit==(a==1));if(t.gameObject.activeSelf!=on)t.gameObject.SetActive(on);}
   }
-  foreach(var w in words67){int g=w.f==8?d.floor:w.f;bool on=true;if(opening!=0&&opening==g){V at=w.t.position;bool passed=new Vector2(at.x-healAt63.x,at.z-healAt63.z).magnitude+.35f*at.y<r;on=passed==(w.age==1);}if(w.t.gameObject.activeSelf!=on)w.t.gameObject.SetActive(on);}
+  foreach(var w in words67){int g=w.f==8?d.floor:w.f;bool on=true;if(HealsHere68(g)){V at=w.t.position;bool passed=new Vector2(at.x-healAt63.x,at.z-healAt63.z).magnitude+.35f*at.y<r;on=passed==(w.age==1);}if(w.t.gameObject.activeSelf!=on)w.t.gameObject.SetActive(on);}
  }
 }

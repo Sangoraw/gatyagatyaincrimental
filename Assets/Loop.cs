@@ -155,7 +155,9 @@ public partial class PeelStudio {
   if(target==8&&!CanDown&&opening==0){Show(Page.Gate);return;}
   if(target==8||target==9){StartRide(target==8?-1:1);return;}
   if(target==10){
-   if(Left>0||Loose>0)Tell("残りを開封し、空の殻を返却しよう");
+   if(trial&&!Lit63){if(!Gate63())Tell(Needed>0?"正面玄関は、片付けが終わると開きます":"空カプセルを屋上へ送ってから、L で明かりを戻そう");}
+   else if(trial&&d.finish)OpeningRoof();
+   else if(Left>0||Loose>0)Tell("残りを開封し、空の殻を返却しよう");
    else {Save();TurnLetter(FinalTicket);}
    return;
   }
@@ -301,8 +303,8 @@ public partial class PeelStudio {
   if(RoofControls(dt))return;
   if(Input.GetKeyDown(KeyCode.Tab)){Show(AtDesk?Page.Options:Page.Bag);return;}
   if(!AtDesk){
-   if(Lit63&&d.floor==Last63&&opening==0&&Input.GetKeyDown(KeyCode.L)){Show(Page.Gate);return;}
-   if(d.floor>0&&!CanDown&&opening==0&&Input.GetKeyDown(KeyCode.L)){if(!trial)Show(Page.Gate);else if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
+   if(Lit63&&(d.floor==Last63||d.finish)&&(d.finish||!Ended68)&&opening==0&&Input.GetKeyDown(KeyCode.L)){Show(Page.Gate);return;}
+   if((d.floor>0||trial)&&!CanDown&&opening==0&&Input.GetKeyDown(KeyCode.L)){if(!trial)Show(Page.Gate);else if(!Gate63())Tell("山からあと "+Needed+" 個取り出そう");return;}
    if(Input.GetKeyDown(KeyCode.B)){Show(Page.Book);return;}
    if(Input.GetKeyDown(KeyCode.U)){Show(Page.Up);return;}
    if(!trial&&Input.GetKeyDown(KeyCode.G)){Show(Page.Roll);return;}

@@ -11,7 +11,8 @@ public partial class PeelStudio {
  const float Glimpse68T=2.9f,Photo68T=4.3f;const float Recall68T=2*Glimpse68T+Photo68T;
  // provisional words: one line under each picture
  static readonly string[][] line68={
-  new[]{"","",""},new[]{"","",""},
+  new[]{"開店の朝。迷子の僕は、時計の下で泣いていた。","「ねえ、これ、一緒に回さない？」","ころん、と出てきたのは、小さな赤い観覧車。"},
+  new[]{"やかん売り場の窓に、ふたりで鼻をつけた。","「あの赤い屋根、うち。白いの、あなたんち」","ガラスに、丸い跡がふたつ残った。"},
   new[]{"新しい服を着ると、だれもが一度、くるりと回った。","「少し大きいほうが、長く履けますよ」","本日、七歩。店じゅうから、拍手がおきた。"},
   new[]{"座り心地をたしかめに来て、日が暮れた。","「まだ早いよ」「見るだけ、見るだけ」","夕方、ソファが届いた。「また十時にね」"},
   new[]{"テレビの前には、いつも知らない人どうしが集まった。","買うものがなくても、扉だけは開けて帰った。","花火の晩のビデオ。床と靴と、春子の声。"},
@@ -28,6 +29,12 @@ public partial class PeelStudio {
   if(f==6)return k==0?
    new Glimpse68{from=P(4.9f,1.12f,-2.8f),to=P(5.3f,1.14f,-3.1f),look=P(6.9f,1.0f,-6.2f),look2=P(7,1.0f,-6.3f),who=new[]{G68(3,6.75f,-5.0f,176),G68(0,5.9f,-4.9f,166),G68(2,7.7f,-4.85f,190)}}:
    new Glimpse68{from=P(9.3f,1.15f,-3.6f),to=P(9.7f,1.15f,-3.5f),look=P(11.9f,1.0f,-1.1f),look2=P(12,1.05f,-1),who=new[]{G68(1,11.4f,-2.35f,22),G68(3,12.3f,-2.45f,-6),G68(4,13.4f,-2.0f,-60)}};
+  if(f==1)return k==0?
+   new Glimpse68{from=P(-10.6f,1.15f,-2.2f),to=P(-11.0f,1.17f,-2.3f),look=P(-14.6f,1.2f,-2.9f),look2=P(-14.7f,1.25f,-2.9f),who=new[]{G68(1,-13.6f,-3.15f,-90),G68(3,-13.6f,-2.45f,-92)}}:
+   new Glimpse68{from=P(-12.4f,1.05f,-5.2f),to=P(-12.5f,1.08f,-5.0f),look=P(-14.3f,1.1f,-2.4f),look2=P(-14.4f,1.15f,-2.3f),who=new[]{G68(1,-13.6f,-3.15f,-70),G68(3,-13.6f,-2.45f,-110)}};
+  if(f==0)return k==0?
+   new Glimpse68{from=P(-4.4f,1.15f,-2.6f),to=P(-4.8f,1.10f,-3.0f),look=P(-6.4f,1.05f,-6.2f),look2=P(-6.4f,1.0f,-6.2f),who=new[]{G68(1,-6.15f,-5.0f,20),G68(4,-3.9f,-6.3f,100,.7f),G68(2,-9.3f,-5.2f,90,.7f)}}:
+   new Glimpse68{from=P(9.6f,1.02f,-3.4f),to=P(9.95f,1.05f,-3.3f),look=P(11.9f,.95f,-1.1f),look2=P(12,.95f,-1),who=new[]{G68(1,11.45f,-2.1f,16),G68(3,12.15f,-2.15f,-10)}};
   // any other floor: before the first of its things, then before one by the wall
   return k==0?
    new Glimpse68{from=P(9.0f,1.12f,-3.7f),to=P(9.4f,1.14f,-3.6f),look=P(11.9f,1.05f,-1.1f),look2=P(12,1.05f,-1),who=new[]{G68(1,11.3f,-2.35f,24),G68(3,12.15f,-2.5f,-4),G68(2,13.3f,-2.2f,-50),G68(4,14.2f,-3.0f,-52)}}:
@@ -37,11 +44,11 @@ public partial class PeelStudio {
  void StartRecall68(int f){
   recall68=f;recallAge68=0;shown68=-1;target=0;hint="";gathering=false;halo.gameObject.SetActive(false);StopWatch66();toastTime=news=0;
   if(!crowd68){crowd68=Group(world,"The people of that day");for(int i=0;i<7;i++){var p=person68[i]=SummerGuest(i,crowd68);Shadow(p,0,.02f,0,1.1f,.9f);int n=0;foreach(Transform c in p)if(c.name=="Step"&&n<2)step68[i,n++]=c;}}
-  crowd68.gameObject.SetActive(true);Recall68Show(0);var c68=Clip63("recall");if(c68)Pitch63(c68,.62f);else Play(grandChime,.4f);
+  crowd68.gameObject.SetActive(true);Recall68Show(0);var c68=Clip63("recall");if(c68)Pitch63(c68,.62f);else Play(grandChime,.4f);Era();
  }
  void StopRecall68(){
   if(recall68<0)return;int f=recall68;recall68=-1;if(crowd68)crowd68.gameObject.SetActive(false);Shader.SetGlobalFloat("_Recall",0);
-  notice=pageIndex=f;news=4.4f;WalkCamera();
+  notice=pageIndex=f;news=4.4f;WalkCamera();Era();
  }
  void Recall68Show(int k){
   shown68=k;now68=k<2?Scene68(recall68,k):now68;if(k>1)return;

@@ -74,8 +74,8 @@ public partial class PeelStudio {
   if(id<0){int q=line64.Count>0?line64[line64.Count-1]:0;cap64[q].load++;}
   else{ref Cap64 c=ref cap64[id];c.way=Way64.Air;c.wait=wait;c.from=hand+P((R63-.5f)*.24f,(R63-.5f)*.12f,(R63-.5f)*.18f);c.side=.38f+.30f*R63;}
   way64++;d.sent64++;d.stored--;d.queue63++;tossed64++;share64+=.12f*Shell63Worth;int pay=(int)share64;share64-=pay;if(d.stored==0&&paid64+pay<1)pay=1;
-  paid64+=pay;d.coins+=pay;d.board63+=pay;sendPaid63=paid64;lastSend63=tossed64;sendAge63=0;dirty=true;
-  if(d.stored==0){trip64=false;Save();Tell("空カプセル "+tossed64+" 個、屋上へ！　＋"+paid64.ToString("N0")+" コイン");}
+  paid64+=pay;Earn68(pay,true);sendPaid63=paid64;lastSend63=tossed64;sendAge63=0;dirty=true;
+  if(d.stored==0){trip64=false;Save();Tell("空カプセル "+tossed64+" 個、屋上へ！　＋"+Coin68(paid64)+" コイン");}
  }
  int Cap64New(int tone){
   for(int i=0;i<cap64.Length;i++){ref Cap64 c=ref cap64[i];if(c.way!=Way64.Off)continue;

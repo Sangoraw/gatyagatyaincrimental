@@ -80,7 +80,7 @@ public partial class PeelStudio {
    float a=rushOver67,o=Clamp01((a-2.1f)/.4f),s=(1+.9f*RushHeat67*Exp(-a*10))*(.7f+.3f*RushHeat67);
    Pad(0,H*.26f,W,214*Smooth(a/.12f)*(1-o),"C4281C",.93f,0);if(o<.5f){
     Txt(rushOut67?"売 り 切 れ ！":"タイムサービス　終了",0,H*.26f+8,W,50,30,"FFF0B8");
-    int coin=RoundToInt(rushCoin67*Smooth(Clamp01(a/.8f)));Swell63("+"+coin.ToString("N0"),W/2+4,H*.26f+104,82*s,82,"5A120C");Swell63("+"+coin.ToString("N0"),W/2,H*.26f+99,82*s,82,"FFE45A");
+    int coin=RoundToInt(rushCoin67*Smooth(Clamp01(a/.8f)));Swell63("+"+Coin68(coin),W/2+4,H*.26f+104,82*s,82,"5A120C");Swell63("+"+Coin68(coin),W/2,H*.26f+99,82*s,82,"FFE45A");
     Txt(rushCount67+" 個　開封！",0,H*.26f+152,W,46,25,Paper);}
   }else RushGauge67(20,108,330);
  }

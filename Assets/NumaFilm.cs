@@ -75,7 +75,7 @@ public partial class PeelStudio {
    yield return Hold(.8f);
   }
   if(Arg63("-numaFB")){ // the same shop, floor by floor: worn, and then as it was
-   foreach(int g in Arg63("-deep")?new[]{3,2}:Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=g;d.bottom=g;d.visited=g;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;eye=P(-7.49f,1.64f,-4.85f);yaw=24;pitch=0;WalkCamera();yield return Hold(1.0f);
+   foreach(int g in Arg63("-ground")?new[]{1,0}:Arg63("-deep")?new[]{3,2}:Arg63("-low")?new[]{5,4}:new[]{7,6}){d.floor=g;d.bottom=g;d.visited=g;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;eye=P(-7.49f,1.64f,-4.85f);yaw=24;pitch=0;WalkCamera();yield return Hold(1.0f);
     d.bottom--;OpenPartition(g);healAt63=eye+P(1.2f,0,1.6f);float y0=yaw;for(float k=0;k<4.9f;k+=dt){titleClock=news=0;yaw=y0+30*Smooth(k/4.9f);WalkCamera();Tick();if(f%30==0)yield return null;}for(float k=0;k<1.3f;k+=dt){titleClock=news=toastTime=0;Tick();}}
    if(!Arg63("-low")){d.floor=0;d.bottom=-1;d.visited=0;SyncDeck();BuildPile();UpdateGates();Era();for(float k=0;k<4.2f;k+=dt){titleClock=news=toastTime=0;TownTick(dt);float u=Smooth(k/4.2f);eye=P(Lerp(9.5f,-8.2f,u),1.64f,-5.4f);yaw=Lerp(-24,22,u);pitch=-2;WalkCamera();Tick();if(f%30==0)yield return null;}}
   }

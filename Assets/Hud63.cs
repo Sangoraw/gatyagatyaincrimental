@@ -15,7 +15,8 @@ public partial class PeelStudio {
   Txt((f+1)+"階　"+departments[f],x+16,y+6,w-90,28,17,Paper,true);Txt(times62[f],x+w-82,y+6,68,28,15,Dim);
   float u=all>0?(float)now/all:1;Pad(x+16,y+40,w-32,13,"0C1B33",1,6);if(u>.03f)Pad(x+18,y+42,(w-36)*u,9,ReadyGate||CanDown?"FF6A45":"FFCB33",1,4);
   string s;
-  if(Lit63&&f==Last63)s="L　試作の結果を見る";
+  if(Ended68&&!d.finish&&f==0){V to=P(0,eye.y,-7.2f)-eye;float a=DeltaAngle(yaw,Atan2(to.x,to.z)*Rad2Deg);s=(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+"　正面玄関　"+CeilToInt(to.magnitude)+" m";}
+  else if(Lit63&&f==Last63||d.finish)s=d.ended63?"L　結果を見る":"9　屋上へ";
   else if(CanDown){V to=P(Lift,eye.y,2.25f)-eye;float a=DeltaAngle(yaw,Atan2(to.x,to.z)*Rad2Deg);s=(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+"　"+f+"階への階段　"+CeilToInt(to.magnitude)+" m";}
   else if(ReadyGate)s=f==Last63?"L　明かりを戻す":"L　シャッターを開ける";
   else s="片付け　"+now+" / "+all+" 個";
@@ -27,7 +28,7 @@ public partial class PeelStudio {
   if(!trial||opening==0||menu!=Page.None)return false;
   float a=Smooth((slide-.66f)/.12f);if(a<=.02f)return true;
   Pad(0,H*.40f,W,118,"122625",.62f*a,0);Pad(0,H*.40f-4,W,2,"FFD978",a,0);Pad(0,H*.40f+120,W,2,"FFD978",a,0);
-  if(a>.5f){Txt(opening==7?"8階と屋上に、明かりが戻った":(opening+1)+"階に、明かりが戻った",0,H*.40f+12,W,56,36,"FFE9A8");Txt("あの夏の日の、"+departments[opening],0,H*.40f+70,W,34,18,Paper);}
+  if(a>.5f){Txt(opening==7?"8階と屋上に、明かりが戻った":(Healing68+1)+"階に、明かりが戻った",0,H*.40f+12,W,56,36,"FFE9A8");Txt("あの夏の日の、"+departments[Healing68],0,H*.40f+70,W,34,18,Paper);}
   return true;
  }
  string Keys63(){

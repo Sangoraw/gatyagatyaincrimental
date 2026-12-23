@@ -121,9 +121,9 @@ public partial class PeelStudio {
  void Hut63Look(){
   float beat=jackpot63>=0?13:reach63==2?7:reach63==1?4:1.5f;
   for(int i=0;i<3;i++){bool lit=wake63>.5f&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*15)%2==0;hutLamp63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
-  LeftSign63();string pot="貯まった賞金　"+PotShown63.ToString("N0")+" コイン";if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
+  LeftSign63();string pot="貯まった賞金　"+Coin68(PotShown63)+" コイン";if(potText63.text!=pot){potText63.text=pot;potText64.text=pot;}
  }
- int PotShown63=>jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:RoundToInt(d.potCoin63);
+ int PotShown63=>jackpot63>=0&&jackpot63<6?jackpotPay63-jackpotShown63:RoundToInt(Min(1.9e9f,d.potCoin63));
 
  // ---- the flood on the shop floor
  struct Coin64{public Transform t;public V p,v,s,from;public float go;public bool still;public int hops;}
@@ -242,7 +242,7 @@ public partial class PeelStudio {
   bool tense=reach63==2&&star63!=null&&star63.phase==3&&star63.hope;float dim=tense?Smooth((star63.u-.42f)/.3f):0;
   if(dim>0){Pad(0,0,W,H*.13f,"000000",.8f*dim,0);Pad(0,H*.87f,W,H*.13f,"000000",.8f*dim,0);}
   if(dim<.5f&&jackpot63<0){
-   PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(RoundToInt(d.potCoin63).ToString("N0")+" コイン",W/2-200,41,400,42,27,Paper);
+   PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(Coin68(PotShown63)+" コイン",W/2-200,41,400,42,27,Paper);
    float full=Tilt63;Pad(W/2-150,94,300,16,"102B2C",.85f,8);if(full>.02f)Pad(W/2-147,97,294*full,10,full>=1?"FF5A3C":"FFCB33",1,5);
    Pad(W/2-150+300*Lean63Start,92,3,20,"FFFFFF",.9f,0);
    if(!Fever68&&(full>=1||d.returns63<12||full<Lean63Start)){Pad(W/2-300,115,600,27,"102B2C",.72f,6);Txt(full>=1?"台が傾ききった！　次に三段目へ行けば、必ず入る":full<Lean63Start?"台はまだまっすぐ。玉が白い線まで貯まると、福の穴に入りはじめる":"玉が貯まるほど台が傾き、福の穴に入りやすくなる",W/2-300,114,600,28,15,full>=1?Sun:Paper);}
@@ -257,12 +257,12 @@ public partial class PeelStudio {
   bool high=reach63==2||jackpot63>=0;float w=(high?404:292)*Smooth(pipOpen63),h=w*.75f,x=22,y=AtDesk?memory63>=0&&prize>=0?178:154:H-h-96;if(w<20)return;
   bool blink=high&&(int)(Time.time*6)%2==0;Pad(x-8,y-8,w+16,h+16,blink?"FFD54A":"7A2A1A",1,14);PrintAt(tvPicture63,new Rect(x,y,w,h));
   if(pipOpen63<1)return;Reach63Band(x,y+h*.45f,w,.62f);
-  Pad(x,y+h-28,w,28,"102B2C",.82f,0);Txt(jackpot63>=0?"屋上中継　大当たり！":Fever68?"福タイム　あと "+d.fuku68+" 回":"屋上中継　　賞金 "+PotShown63.ToString("N0"),x+8,y+h-28,w-100,28,15,Sun,true);Txt("T  大きく",x+w-94,y+h-28,88,28,14,Paper);
+  Pad(x,y+h-28,w,28,"102B2C",.82f,0);Txt(jackpot63>=0?"屋上中継　大当たり！":Fever68?"福タイム　あと "+d.fuku68+" 回":"屋上中継　　賞金 "+Coin68(PotShown63),x+8,y+h-28,w-100,28,15,Sun,true);Txt("T  大きく",x+w-94,y+h-28,88,28,14,Paper);
  }
  // standing in front of it on the roof
  void Roof63Hud(){
   if(!trial)return;V gap=numa.position-eye;gap.y=0;float far=gap.magnitude;
-  if(far<17&&jackpot63<0){PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(RoundToInt(d.potCoin63).ToString("N0")+" コイン",W/2-200,41,400,42,27,Paper);float full=Tilt63;Pad(W/2-150,94,300,16,"102B2C",.85f,8);if(full>.02f)Pad(W/2-147,97,294*full,10,full>=1?"FF5A3C":"FFCB33",1,5);}
+  if(far<17&&jackpot63<0){PatchAt(ticketBlue,new Rect(W/2-205,14,410,72));Txt("沼に貯まった賞金",W/2-200,18,400,26,16,Sun);Txt(Coin68(PotShown63)+" コイン",W/2-200,41,400,42,27,Paper);float full=Tilt63;Pad(W/2-150,94,300,16,"102B2C",.85f,8);if(full>.02f)Pad(W/2-147,97,294*full,10,full>=1?"FF5A3C":"FFCB33",1,5);}
   if(far<26)Reach63Band(0,H*.42f,W,1);if(jackpot63>=0&&far<26)BigWin63();
  }
  // the little board by the counter counts down what is left on this floor

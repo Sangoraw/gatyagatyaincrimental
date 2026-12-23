@@ -113,7 +113,7 @@ public partial class PeelStudio {
   if(a.memories<0||a.memories>255||a.visited<0||a.visited>7)return false;
   if(sum!=Count)return false;
   if(a.towerVersion){
-   if(a.locks&&(a.bottom<Lowest(a.done+a.bag.Count)||a.bottom>a.floor))return false;
+   if(a.locks&&(a.bottom<Lowest(a.done+a.bag.Count)&&!(trial&&a.bottom==-1&&a.done==Count)||a.bottom>a.floor))return false;
    if(a.floor<Lowest(a.done+a.bag.Count)||a.floor>7)return false;
    int[] expected=a.natural58?a.heights:new int[Cells];
    if(!a.natural58)for(int i=0;i<Count-a.done-a.bag.Count;i++)expected[Slots[i]]++;

@@ -6,7 +6,7 @@ using V=UnityEngine.Vector3;
 public partial class PeelStudio {
  static float Deep67(int f)=>(7-f)/7f;                                  // 0 on the 8th floor, 1 on the ground floor
  static float Worn67(int f)=>Lerp(1,.20f,Pow(Deep67(f),.85f));          // the dirt a floor still has when the player arrives
- static float Shine67(int f)=>Lerp(.18f,1,Pow(Deep67(f),1.1f));          // how it gleams when it is back
+ static float Shine67(int f)=>Lerp(.18f,.88f,Pow(Deep67(f),1.1f));          // how it gleams when it is back
  static float Left67(float f)=>0;                                       // nothing of the closed years stays
  const float Wipe67=.42f;                                               // how much of the dirt goes with the capsules, before the great moment
  float Early67=>.30f*Progress63*Shine67(d.floor);
@@ -21,6 +21,7 @@ public partial class PeelStudio {
   if(opening!=0){full=Shine67(d.floor);now=.30f*full;}
   else if(riding){float at=deckY/4;int low=Clamp(FloorToInt(at),0,7),high=Min(7,low+1);float A(int f)=>f>d.bottom?Shine67(f):0;now=full=Lerp(A(low),A(high),at-low);}
   else now=full=d.floor>d.bottom||d.finish?Shine67(d.floor):Early67;
+  if(recall68>=0){now*=.62f;full*=.62f;}
   Shader.SetGlobalVector("_Shine67",new Vector4(full,now,left,0));
   Show67();
  }

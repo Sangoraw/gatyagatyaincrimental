@@ -58,7 +58,7 @@ public partial class PeelStudio {
   bool wild=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wild");float wildClock=0;string wildKeys="";int wildDone=d.done;
   KeyCode[] all63={KeyCode.W,KeyCode.A,KeyCode.S,KeyCode.D,KeyCode.W,KeyCode.LeftShift,KeyCode.E,KeyCode.E,KeyCode.F,KeyCode.T,KeyCode.L,KeyCode.U,KeyCode.B,KeyCode.M,KeyCode.Tab,KeyCode.Escape,KeyCode.Escape,KeyCode.Space,KeyCode.Return,KeyCode.Q,KeyCode.R,KeyCode.C,KeyCode.V,KeyCode.G,KeyCode.H,KeyCode.P,KeyCode.Alpha1,KeyCode.Alpha2,KeyCode.Alpha3,KeyCode.Alpha7,KeyCode.Alpha8,KeyCode.Alpha9,KeyCode.LeftArrow,KeyCode.RightArrow,KeyCode.UpArrow,KeyCode.DownArrow,KeyCode.J,KeyCode.K,KeyCode.X,KeyCode.Z,KeyCode.Keypad1,KeyCode.F1,KeyCode.F3,KeyCode.F11};
   Say("start on the roof: "+d.rooftop+", done "+d.done);
-  while(t<100*60&&frames<170000){
+  while(t<130*60&&frames<230000){
    yield return null;frames++;t+=Beat;Input.Clear();if(press<=0)Input.held.Clear();press-=Beat;
    if(frames%20==0){if(!SoundSave(d)||!Valid63(d)){Say("BROKEN SAVE STATE");Debug.Log("ROBOT FAIL state");break;}
     long now=d.coins*7L+d.done*31L+d.bag.Count*17L+d.stored*13L+d.buys63*101L+d.floor*1009L+(menu==Page.None?0:5)+(AtDesk?3:0)+d.queue63+d.pot63*3L;if(now!=state0){state0=now;lastChange=t;}if(t-lastChange>45){Say("NOTHING CHANGES at "+eye+" menu "+menu+" desk "+AtDesk+" state "+state+" bag "+d.bag.Count+" loose "+Loose+" target "+target+" needed "+Needed);Capture();File.WriteAllBytes(Path.Combine(dir,"stuck.jpg"),capture.EncodeToJPG(88));Debug.Log("ROBOT FAIL stuck");break;}}
@@ -74,7 +74,9 @@ public partial class PeelStudio {
    if(d.reaches63>lastReach){lastReach=d.reaches63;Say("third bowl "+lastReach);}
    if(d.opens63>0&&lastOpen==0){lastOpen=1;Say("first capsule opened");}
    if(wait>0){wait-=Beat;if(!AtDesk)Input.m0=false;continue;}
-   if(letter>=0){Key(KeyCode.Escape);wait=.4f;continue;}
+   if(letter>=0){Key(letter==1||letter==2||letter==FinalTicket||letter==FinalNote?KeyCode.E:KeyCode.Escape);wait=1.2f;continue;}
+   if(menu==Page.Clear){lastChange=t;if(openingDay<=0){Say("ten o'clock: the shop is open");Key(KeyCode.Escape);wait=.6f;}continue;}
+   if(aboard){lastChange=t;continue;}
    if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
    if(menu==Page.Gate){Say("the end of the trial, "+Kinds63+" kinds, "+Items63+" things, upgrades "+string.Join("/",d.up63));break;}
    if(menu==Page.Up){int best=-1;for(int i=0;i<Ups63;i++)if(!Full63(i)&&Open63(i)&&d.coins>=Price63(i)&&(best<0||Price63(i)<Price63(best)))best=i;if(best>=0){Buy63(best);buys++;wait=.55f;}else{Key(KeyCode.Escape);wait=.3f;}continue;}
@@ -91,9 +93,11 @@ public partial class PeelStudio {
     else{Input.pos.y+=sh*.62f*Beat;if(Input.pos.y>sh*.97f){Input.m0=false;Input.m0Up=true;}}
     continue;}
    Input.m0=false;
+   if(d.rooftop&&d.finish){Key(KeyCode.F);wait=.5f;Say("rides the wheel");continue;}
    if(d.rooftop){if(Walk(P(6.5f,eye.y,6.4f),.8f)){Key(KeyCode.E);wait=.8f;Say("down the stairs to the 8th floor");}continue;}
    if(t>nextPeek){nextPeek=t+80+60*UnityEngine.Random.value;KeyCode[] peek={KeyCode.Escape,KeyCode.B,KeyCode.Tab,KeyCode.M};Key(peek[(int)(UnityEngine.Random.value*3.99f)]);wait=1.4f;continue;}
    if(ReadyGate&&d.bag.Count==0&&Loose==0){Key(KeyCode.L);wait=.5f;Say("floor "+(d.floor+1)+" cleared, coins "+d.coins+", things "+Items63+", ups "+string.Join("/",d.up63));continue;}
+   if(Ended68&&d.floor==0){V foot=P(0,eye.y,-5.6f);if(Route(foot,.5f)){if(Aim63(P(0,1.5f,-7.8f),200)&&target==10){Key(KeyCode.E);Say("at the front door");wait=.5f;}}continue;}
    if(Lit63&&d.floor==Last63){if(d.ended63){Key(KeyCode.L);wait=.5f;}continue;}
    if(CanDown&&d.bag.Count==0&&Loose==0){V foot=P(Lift,eye.y,1.0f);if(Route(Abs(eye.x-Lift)>1.2f?P(Lift,0,-2.6f):foot,.5f)&&Abs(eye.x-Lift)<1.2f){if(Aim63(P(Lift,1.2f,3.2f),200)&&target==8){Key(KeyCode.E);Say("walks down");wait=.3f;}}continue;}
    bool full=d.bag.Count>=BagMax||d.bag.Count>0&&Needed==0;
