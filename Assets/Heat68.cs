@@ -7,7 +7,7 @@ using V=UnityEngine.Vector3;
 //  - after a jackpot there is a while in which far more balls get through, so that one can follow another
 //  - the machine says aloud when its own weight has tipped it another step
 public partial class PeelStudio {
- int Fuku68=>Core63(1)>0?5:3;                                   // so many balls may try the third bowl while the good time lasts
+ int Fuku68=>Core63(1)>0?Bingo69?4:5:3;                                   // so many balls may try the third bowl while the good time lasts
  bool Fever68=>d.fuku68>0;
  float Pass68(int k)=>Fever68?.35f:Depth68==7?.25f:Depth68==6?.20f:Depth68==5?.17f:.155f;   // more balls on the way down, so fewer of a hundred get through
  int Dry68=>Depth68==7?26:Depth68==6?44:Depth68==5?64:80;
@@ -56,6 +56,6 @@ public partial class PeelStudio {
  }
  void Fever68Hud(){ // under the prize on the big picture
   if(!Fever68||jackpot63>=0&&jackpot63<8)return;float b=.5f+.5f*Sin(Time.time*9);Pad(0,146,W,46,b>.5f?"C4281C":"A81E14",.94f,0);Pad(0,143,W,3,"FFD54A",1,0);Pad(0,192,W,3,"FFD54A",1,0);
-  Txt("福タイム　　三段目のチャンス　あと "+d.fuku68+" 回"+(d.chain68>1?"　　ただいま "+d.chain68+" 連！":""),0,146,W,46,24,"FFF0B8");
+  Txt((Bingo69?"福タイム　　リーチから始まる　あと ":"福タイム　　三段目のチャンス　あと ")+d.fuku68+" 回"+(d.chain68>1?"　　ただいま "+d.chain68+" 連！":""),0,146,W,46,24,"FFF0B8");
  }
 }

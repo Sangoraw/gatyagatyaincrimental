@@ -7,16 +7,16 @@ using Q=UnityEngine.Quaternion;
 // swamp at the foot, its weight leans the machine toward the winning hole, and one ball through all three empties it.
 public partial class PeelStudio {
  static readonly V NumaAt=P(9.6f,0,25.4f);
- const float BallR=.27f,NailTop=17.35f,NailRow=.46f,GateY=13.75f;
+ const float BallR=Bingo69?.30f:.27f,NailTop=17.35f,NailRow=.46f,GateY=13.75f;
  const int NailRows=8,SwampMax=132;
- static readonly V[] bowlAt={P(-1.75f,11.75f,-1.25f),P(1.75f,8.95f,-1.35f),P(0,5.95f,-1.55f)};
- static readonly float[] bowlR={1.72f,1.72f,2.15f};
+ static readonly V[] bowlAt={P(-1.75f,11.75f,-1.25f),P(1.75f,8.95f,-1.35f),Bingo69?P(0,11.15f,-2.35f):P(0,5.95f,-1.55f)};
+ static readonly float[] bowlR={1.72f,1.72f,Bingo69?3.0f:2.15f};
  static readonly int[] bowlHoles={3,4,5};
- const float BowlLean=40,HoleR=.40f;
+ const float BowlLean=Bingo69?48:40,HoleR=Bingo69?.50f:.40f,BowlDeep=Bingo69?.62f:.34f,HoleOut=Bingo69?.64f:.53f,SwampR=.27f;
  Transform numa,numaBody;readonly Transform[] bowl63=new Transform[3];Transform gate63,potWord63;
  Mesh swampMesh;MeshFilter swamp63;int swampShown=-1;Material ballPaint63;readonly Mesh[] ballMesh63=new Mesh[6];
  readonly Material[] lamps63=new Material[3];Material fuku63,reachLamp63;
- class Roll63{public Transform t;public int phase,bowl,tone,lip,hole,slot;public float u,len,turn0,span,late;public V a,b,c;public float[] path;public bool win,prize,on,hope,back;public int heat;public float spin;}
+ class Roll63{public Transform t;public int phase,bowl,tone,lip,hole,slot,goal;public float u,len,turn0,span,late;public V a,b,c;public float[] path;public bool win,prize,on,hope,back;public int heat;public float spin;}
  readonly List<Roll63> rolls63=new List<Roll63>();readonly Stack<Transform> spare63=new Stack<Transform>();
  float launch63,lean63,swampKick;int flying63;
  // what the floors below should be told
@@ -31,10 +31,10 @@ public partial class PeelStudio {
  float Shell63Worth=>Base63*Mult63;
 
  V BowlPoint(int k,float r,float angle,float up=0){
-  float y=.34f*(r/bowlR[k])*(r/bowlR[k])+up;
+  float y=BowlDeep*(r/bowlR[k])*(r/bowlR[k])+up;
   return numaBody.InverseTransformPoint(bowl63[k].TransformPoint(P(r*Sin(angle),y,-r*Cos(angle))));
  }
- static float HoleRing(int k)=>bowlR[k]*.53f;
+ static float HoleRing(int k)=>bowlR[k]*HoleOut;
  static float HoleAngle(int k,int h)=>h*2*PI/bowlHoles[k];   // hole 0, the winning one, faces the viewer
  Mesh Tinted63(int tone){
   var m=Instantiate(little);m.SetUVs(0,new List<Vector2>(lu));var c=new Color32[m.vertexCount];Color ink=swatch[tone];ink.a=.92f;for(int i=0;i<c.Length;i++)c[i]=ink;
@@ -68,7 +68,7 @@ public partial class PeelStudio {
   Round(p,brass,0,GateY-.36f,-.4f,1.75f,.3f,.7f,.08f);Word(p,"入　口",P(0,GateY-.36f,-.79f),.27f,"7A1D12");
   // bowls
   string[] label={"一","二","三"};
-  for(int k=0;k<3;k++){
+  for(int k=Bingo69?3:0;k<3;k++){
    float R=bowlR[k];var at=bowlAt[k];
    Box(p,red,at.x,at.y-.75f,-.25f,.5f,1.5f,.9f);Box(p,brass,at.x,at.y-.62f,-.72f,.62f,.12f,.12f);
    Round(p,red,at.x+(k==1?-3.35f:k==0?3.4f:3.45f),at.y+.35f,-.12f,1.15f,1.15f,.3f,.2f);Round(p,cream,at.x+(k==1?-3.35f:k==0?3.4f:3.45f),at.y+.35f,-.29f,.95f,.95f,.06f,.16f);
@@ -77,11 +77,12 @@ public partial class PeelStudio {
   // the swamp
   Box(p,dark,0,2.55f,-.1f,9.1f,3.5f,.12f);for(int s=-1;s<=1;s+=2)Box(p,red,s*4.62f,2.55f,-.85f,.24f,3.6f,1.55f);
   Box(p,red,0,4.42f,-1.56f,9.5f,.22f,.2f);Box(p,brass,0,4.55f,-1.56f,9.5f,.05f,.22f);
-  Round(p,red,0,1.02f,-1.62f,4.6f,.62f,.16f,.12f);Round(p,cream,0,1.02f,-1.71f,4.35f,.44f,.05f,.1f);Word(p,"沼　に　貯　ま　っ　た　玉",P(0,1.02f,-1.76f),.2f,"A62A19");
+  Round(p,red,0,1.02f,-1.62f,4.6f,.62f,.16f,.12f);Round(p,cream,0,1.02f,-1.71f,4.35f,.44f,.05f,.1f);Word(p,Bingo69?"空　カ　プ　セ　ル":"沼　に　貯　ま　っ　た　玉",P(0,1.02f,-1.76f),.2f,"A62A19");
   // sunbursts behind the bowls, channels between them
-  for(int k=0;k<3;k++){var at=bowlAt[k];float R=bowlR[k];int rays=k==2?28:20;
+  for(int k=Bingo69?2:0;k<3;k++){var at=bowlAt[k];float R=bowlR[k];int rays=k==2?28:20;
    for(int i=0;i<rays;i++){float a=i*2*PI/rays,r0=R*.7f,r1=R+(k==2?1.05f:.75f);Box(p,k==2?i%2==0?red:cream:i%2==0?cream:deep,at.x+Sin(a)*(r0+r1)*.5f,at.y+.25f+Cos(a)*(r0+r1)*.5f,.02f,k==2?.40f:.36f,r1-r0,.03f).localEulerAngles=P(0,0,-a*Rad2Deg);}}
-  for(int k=0;k<2;k++){V a=bowlAt[k]+P(0,-.95f,.35f),b=bowlAt[k+1]+P(k==0?-.95f:.95f,1.15f,.2f);for(int s=-1;s<=1;s+=2)for(int i=0;i<9;i++){V u=V.Lerp(a,b,i/9f),w=V.Lerp(a,b,(i+1)/9f);u.y+=.45f*Sin(i/9f*PI);w.y+=.45f*Sin((i+1)/9f*PI);Rail60(p,u+P(0,0,.22f*s),w+P(0,0,.22f*s),brass,.035f);}}
+  for(int k=Bingo69?2:0;k<2;k++){V a=bowlAt[k]+P(0,-.95f,.35f),b=bowlAt[k+1]+P(k==0?-.95f:.95f,1.15f,.2f);for(int s=-1;s<=1;s+=2)for(int i=0;i<9;i++){V u=V.Lerp(a,b,i/9f),w=V.Lerp(a,b,(i+1)/9f);u.y+=.45f*Sin(i/9f*PI);w.y+=.45f*Sin((i+1)/9f*PI);Rail60(p,u+P(0,0,.22f*s),w+P(0,0,.22f*s),brass,.035f);}}
+  if(Bingo69){bowl63[2]=Group(numaBody,"Bowl 3",bowlAt[2]);bowl63[2].localEulerAngles=P(-BowlLean,0,0);Box(p,red,0,10.4f,-1.0f,.7f,1.3f,2.0f);BuildCard69(p,red,cream,dark);}
   // the pipe that brings the shells up from the shop
   Cyl(p,Paint("BFE6EA",.9f,1,.24f),6.1f,9.4f,-.5f,.42f,18.8f);for(int i=0;i<9;i++)Cyl(p,brass,6.1f,.9f+i*2.25f,-.5f,.47f,.13f);
   Cyl(p,brass,5.2f,18.1f,-.5f,.42f,1.9f).localEulerAngles=P(0,0,70);
@@ -91,18 +92,19 @@ public partial class PeelStudio {
    bool top=i>=48;float x=top?(i-56.5f)*.6f:(i%2==0?-1:1)*(half+.75f),y=top?18.02f:.95f+(i/2)*.76f;
    Ball(numaBody,lamps63[top?i%3:(i/2)%3],x,y,top?-1.06f:-1.0f,.095f);
   }
-  for(int k=0;k<3;k++){
-   var b=bowl63[k]=Group(numaBody,"Bowl "+(k+1),bowlAt[k]);b.localEulerAngles=P(-BowlLean,0,0);float R=bowlR[k];
-   Form(b,Grid(72,16,(u,v)=>P(R*v*Sin(2*PI*u),.34f*v*v,-R*v*Cos(2*PI*u))),k==2?Paint("B3261E",.8f,12):Paint("F3E2B8",.75f,12),V.zero,V.one);
-   for(int i=0;i<(k==2?26:18);i++){float a=(i+.5f)*2*PI/(k==2?26:18);Ball(b,lamps63[i%3],(R+.16f)*Sin(a),.30f,-(R+.16f)*Cos(a),.075f);}
-   Form(b,Grid(72,4,(u,v)=>P(R*(1-.35f*v)*Sin(2*PI*u),.34f-.75f*v,-R*(1-.35f*v)*Cos(2*PI*u))),red,V.zero,V.one);
-   Rim(b,brass,R,.36f,.075f);Rim(b,Paint("A62A19",.6f),R*.80f,.24f,.022f);
+  for(int k=Bingo69?2:0;k<3;k++){
+   var b=bowl63[k]=bowl63[k]?bowl63[k]:Group(numaBody,"Bowl "+(k+1),bowlAt[k]);b.localEulerAngles=P(-BowlLean,0,0);float R=bowlR[k];
+   Form(b,Grid(72,16,(u,v)=>P(R*v*Sin(2*PI*u),BowlDeep*v*v,-R*v*Cos(2*PI*u))),k==2?Paint("B3261E",.8f,12):Paint("F3E2B8",.75f,12),V.zero,V.one);
+   for(int i=0;i<(k==2?26:18);i++){float a=(i+.5f)*2*PI/(k==2?26:18);Ball(b,lamps63[i%3],(R+.16f)*Sin(a),BowlDeep-.04f,-(R+.16f)*Cos(a),.075f);}
+   Form(b,Grid(72,4,(u,v)=>P(R*(1-.35f*v)*Sin(2*PI*u),BowlDeep-.75f*v,-R*(1-.35f*v)*Cos(2*PI*u))),red,V.zero,V.one);
+   Rim(b,brass,R,BowlDeep+.02f,.075f);Rim(b,Paint("A62A19",.6f),R*(Bingo69?.92f:.80f),BowlDeep*(Bingo69?.846f:.64f)+.022f,.022f);if(Bingo69)Rim(b,Paint("F3E2B8",.6f),R*.40f,BowlDeep*.16f+.012f,.018f);
    for(int h=0;h<bowlHoles[k];h++){
-    float a=HoleAngle(k,h),r=HoleRing(k),y=.34f*.53f*.53f;var hole=Group(b,"Hole",P(r*Sin(a),y+.012f,-r*Cos(a)));float slope=.68f*.53f/R;hole.localRotation=Q.FromToRotation(V.up,P(-slope*Sin(a),1,slope*Cos(a)).normalized);
-    Form(hole,disc63,h==0?fuku63:Paint("2B3A44",.6f),P(0,.008f,0),V.one*HoleR*(h==0?1.34f:1.2f));Form(hole,disc63,pit63,P(0,.02f,0),V.one*HoleR);if(h==0)Rim(hole,brass,HoleR*1.36f,.02f,.03f);
-    if(h==0){var w=Group(hole,"mark",P(0,.07f,-HoleR*1.78f));w.localEulerAngles=P(90,0,0);Word(w,k==2?"福":"当",V.zero,k==2?.44f:.34f,k==2?"FFE45A":"C42A18");}
+    float a=HoleAngle(k,h),r=HoleRing(k),y=BowlDeep*HoleOut*HoleOut;var hole=Group(b,"Hole",P(r*Sin(a),y+.012f,-r*Cos(a)));float slope=2*BowlDeep*HoleOut/R;hole.localRotation=Q.FromToRotation(V.up,P(-slope*Sin(a),1,slope*Cos(a)).normalized);
+    if(Bingo69)shine69[h]=new Material(Paint("FFE7A0",0,3));Form(hole,disc63,Bingo69?shine69[h]:h==0?fuku63:Paint("2B3A44",.6f),P(0,.008f,0),V.one*HoleR*(Bingo69?1.36f:h==0?1.34f:1.2f));Form(hole,disc63,pit63,P(0,.02f,0),V.one*HoleR);if(h==0||Bingo69)Rim(hole,Bingo69?Paint("FFE9BE",.6f):brass,HoleR*1.36f,.02f,Bingo69?.045f:.03f);
+    if(h==0&&!Bingo69){var w=Group(hole,"mark",P(0,.07f,-HoleR*1.78f));w.localEulerAngles=P(90,0,0);Word(w,k==2?"福":"当",V.zero,k==2?.44f:.34f,k==2?"FFE45A":"C42A18");}
    }
   }
+  if(Bingo69){var mid=Group(bowl63[2],"Drain",P(0,.012f,0));Form(mid,disc63,Paint("2B3A44",.6f),P(0,.008f,0),V.one*HoleR*1.2f);Form(mid,disc63,pit63,P(0,.02f,0),V.one*HoleR);var w=Group(mid,"mark",P(0,.09f,-HoleR*1.75f));w.localEulerAngles=P(90,0,0);Word(w,"はずれ",V.zero,.26f,"FFE9BE");BuildLive69();}
   swampMesh=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};swamp63=Form(numaBody,swampMesh,ballPaint63,V.zero,V.one,"Swamp").GetComponent<MeshFilter>();
   gate63=Form(numaBody,cube,Paint("BFE6EA",.9f,1,.16f),P(0,2.62f,-1.58f),P(9.05f,3.42f,.05f));
   for(int i=0;i<spill63.Length;i++){var t=Form(roofRoot,ballMesh63[i%6],ballPaint63,V.zero,V.one*BallR);t.gameObject.SetActive(false);spill63[i].t=t;}
@@ -125,7 +127,7 @@ public partial class PeelStudio {
   if(swampMesh.vertexCount==0){count=SwampMax;
   int n=lv.Length;var vs=new V[count*n];var ns=new V[count*n];var us=new Vector2[count*n];var cs=new Color32[count*n];var ts=new int[count*lt.Length];
   for(int i=0;i<count;i++){
-   V at=SwampSeat(i);Q q=Q.Euler(i*47%360,i*91%360,i*29%360);Color c=swatch[(i*5+i/7)%6];c.a=.58f+.34f*Clamp01(i/60f);Color32 ink=c;
+   V at=SwampSeat(i);Q q=Q.Euler(i*47%360,i*91%360,i*29%360);const float BallR=SwampR;Color c=swatch[(i*5+i/7)%6];c.a=.58f+.34f*Clamp01(i/60f);Color32 ink=c;
    for(int j=0;j<n;j++){int m=i*n+j;vs[m]=at+q*(lv[j]*BallR);ns[m]=q*ln[j];us[m]=lu[j];cs[m]=ink;}
    for(int j=0;j<lt.Length;j++)ts[i*lt.Length+j]=lt[j]+i*n;
   }
@@ -144,7 +146,7 @@ public partial class PeelStudio {
   var b=new Roll63{t=spare63.Count>0?spare63.Pop():Form(numaBody,ballMesh63[0],ballPaint63,V.zero,V.one*BallR,"Ball"),tone=R63>.0f?UnityEngine.Random.Range(0,6):0,on=true};
   b.t.gameObject.layer=11;b.t.GetComponent<MeshFilter>().sharedMesh=ballMesh63[b.tone];b.t.gameObject.SetActive(true);
   d.dryReach63++;bool must=d.dryReach63>=(d.pot63>=SwampFull63?6:Dry68);
-  int draw=DrawBoard(100);int gate=Fever68?60:34;b.win=must||draw<gate;b.prize=!b.win&&draw<gate+22;if(must){b.slot=1;d.dryReach63=0;}
+  int draw=DrawBoard(100);int gate=Fever68?60:34;if(Bingo69){b.win=Enters69();b.prize=!b.win&&draw<26;}else{b.win=must||draw<gate;b.prize=!b.win&&draw<gate+22;if(must){b.slot=1;d.dryReach63=0;}}
   // walk down the nails to the wanted place
   float goal=b.win?(R63-.5f)*.7f:(R63>.5f?1:-1)*(b.prize?2.7f+(R63-.5f)*.3f:R63>.5f?1.75f:4.0f);
   b.path=new float[NailRows+2];b.path[0]=Clamp(goal+(R63-.5f)*3.4f,-3.6f,3.6f);
@@ -152,6 +154,7 @@ public partial class PeelStudio {
   b.a=P(4.7f,18.05f,-.45f);b.b=P(b.path[0],NailTop+.36f,-.45f);b.phase=0;b.len=.55f;flying63++;return b;
  }
  void Enter63(Roll63 b,int k){
+  if(Bingo69){Enter69(b);return;}
   b.phase=3;b.bowl=k;b.u=0;b.turn0=PI*(k==1?1.25f:.75f);
   int n=bowlHoles[k];bool pass=b.slot>0&&k<2||DrawBoard(1000)<1000*(k<2?Pass68(k):Chance63);b.win=pass;bool lucky=Chance63>0;if(k==2)FeverBall68();
   int next=k%2==0?1:n-1;               // the hole just past the winning one, the way the ball rolls
@@ -185,7 +188,7 @@ public partial class PeelStudio {
  }
  void Lost63(Roll63 b,V at){
   b.phase=5;b.u=0;b.a=at;int seat=Min(SwampSeen68(d.pot63+swampOnWay++),SwampMax-1);b.b=SwampSeat(Max(0,seat));b.len=Clamp(Sqrt(Max(.1f,at.y-b.b.y)*2/22f),.25f,1.1f);
-  if(star63==b&&b.bowl==reach63){sinceEnd63=0;if(reach63==2){Voice63("miss",.8f);FeverLost68();}reach63=-1;star63=null;}
+  if(star63==b&&(Bingo69||b.bowl==reach63)){sinceEnd63=0;if(reach63==2||Bingo69&&feverTry68){Voice63("miss",.8f);FeverLost68();}reach63=-1;star63=null;}
  }
  int swampOnWay;
  void Numa63(float dt){
@@ -195,37 +198,38 @@ public partial class PeelStudio {
   bool busy=jackpot63>=0&&jackpot63<5.5f;
   Climb64(dt);launch63-=dt;if(d.returns63>0&&!Asleep64)wake63+=dt;
   if(!busy&&d.queue63-way64>flying63&&launch63<=0&&flying63<34){rolls63.Add(Launch63());launch63=Lerp(.44f,.085f,Clamp01((d.queue63-3)/40f));if(Hear63)Voice63("launch",.16f,.9f+.25f*R63);}
-  bool taken=false;foreach(var b in rolls63)if(b.on&&b.phase==3&&b.bowl==2)taken=true;
+  bool taken=false;foreach(var b in rolls63)if(b.on&&(b.phase==3&&b.bowl==2||b.phase>=6))taken=true;
   for(int i=0;i<rolls63.Count;i++){
    var b=rolls63[i];if(!b.on)continue;
    if(busy&&b.phase!=5)continue;
-   float speed=b.phase==3&&b.bowl==2?1:Pace63;b.u+=dt*speed/b.len;V at=b.t.localPosition,was=at;
+   float speed=b.phase==3&&b.bowl==2||b.phase>=6?1:Pace63;b.u+=dt*speed/b.len;V at=b.t.localPosition,was=at;
    switch(b.phase){
     case 0:at=V.Lerp(b.a,b.b,b.u)+V.up*.5f*Sin(PI*Clamp01(b.u));if(b.u>=1){b.phase=1;b.u=0;b.late=0;b.len=.235f;}break;
     case 1:{
      int r=(int)b.late;float f=Clamp01(b.u);float x=Lerp(b.path[r],b.path[r+1],f);at=P(x,NailTop+.36f-NailRow*r+.17f*Sin(PI*f)-NailRow*f*f,-.45f);
      if(b.u>=1){b.u=0;b.late++;if(Hear63&&R63<.6f)Voice63("nail",.10f,.8f+.6f*R63);if(b.late>=NailRows+1){
-      if(b.win){b.phase=2;b.a=at;b.b=BowlPoint(0,bowlR[0]*.90f,PI*.75f,BallR);b.len=.62f;}
+      if(b.win){b.phase=2;b.a=at;if(Bingo69)b.bowl=2;b.b=BowlPoint(b.bowl,bowlR[b.bowl]*.90f,PI*.75f,BallR);b.len=.62f;}
       else if(b.prize){int pay=Max(1,RoundToInt(.9f*Shell63Worth));Earn68(pay,true);Pop63Coins(numaBody.TransformPoint(at),6);Drip63(3);if(Hear63)Voice63("pocket",.42f,1);Settle63(b);}
       else Lost63(b,at);}}
      break;}
     case 2:at=V.Lerp(b.a,b.b,b.u)+V.up*(.55f*Sin(PI*Clamp01(b.u)));at.z-=.35f*Sin(PI*Clamp01(b.u));if(b.u>=1){int k=b.bowl;if(k==2&&taken){b.u=1;at=b.b+P(-.7f,.35f+.05f*Sin(Time.time*6),0);break;}if(k==2)taken=true;Enter63(b,k);at=b.b;}break;
     case 3:{
-     bool sunk;at=OnBowl(b,out sunk);
-     if(b.u>=1){
+     bool sunk;at=Bingo69?OnPlate69(b):OnBowl(b,out sunk);
+     if(b.u>=1&&Bingo69){if(b.back){b.phase=6;b.u=0;b.len=2.9f;Voice63("miss",.8f);}else if(b.hole<5)Fall69(b,at);else Lost63(b,at);}
+     else if(b.u>=1){
       if(b.win&&b.bowl<2){b.phase=2;b.a=at;b.bowl++;int k=b.bowl;b.b=BowlPoint(k,bowlR[k]*.90f,PI*(k==1?1.25f:.75f),BallR);b.u=0;b.len=.8f;if(Hear63)Voice63("pass",.7f,1+.12f*k);}
       else if(b.win&&b.back){b.phase=6;b.u=0;b.len=2.9f;Voice63("miss",.8f);}
       else if(b.win){Settle63(b);StartJackpot63();}
       else Lost63(b,at);
      }
      break;}
-    case 6:{
+    case 6:case 7:case 8:if(Bingo69){Step69(b,ref at,dt*speed);break;}else{
      float old=b.u-dt/b.len;at=Back68(b,out _);if(old<.20f&&b.u>=.20f)Voice63("gatan",.5f,1.3f);if(old<.46f&&b.u>=.46f){Call63("まだだ！！　復活",3);callHeat68=2;Voice63("back",.62f);}
      if(b.u>=1){Settle63(b);StartJackpot63();}
      break;}
     case 5:{
-     float f=Clamp01(b.u);at=P(Lerp(b.a.x,b.b.x,Smooth(f)),Lerp(b.a.y,b.b.y,f*f),Lerp(b.a.z,b.b.z,Smooth(f*1.4f)));
-     if(b.u>=1){float tilt=Tilt63;d.pot63++;Tip68(tilt);d.potCoin63=Min(9e8f,d.potCoin63+.40f*Shell63Worth*Pot63);swampOnWay=Max(0,swampOnWay-1);swampKick=1;if(Hear63)Voice63("swallow",.30f,.8f+.35f*R63);Settle63(b);}
+     float f=Clamp01(b.u);at=P(Lerp(b.a.x,b.b.x,Smooth(f)),Lerp(b.a.y,b.b.y,f*f),Lerp(b.a.z,b.b.z,Smooth(f*1.4f)));if(Bingo69&&b.a.y>9)at=Beside69(b,f);
+     if(b.u>=1){float tilt=Tilt63;d.pot63++;if(!Bingo69)Tip68(tilt);d.potCoin63=Min(9e8f,d.potCoin63+.40f*Shell63Worth*Pot63);swampOnWay=Max(0,swampOnWay-1);swampKick=1;if(Hear63)Voice63("swallow",.30f,.8f+.35f*R63);Settle63(b);}
      break;}
    }
    if(!b.on)continue;
@@ -241,14 +245,14 @@ public partial class PeelStudio {
  float wake63;
  void NumaLook(float dt){
   Care63();swampKick*=Exp(-dt*7);if(jackpot63<0||jackpot63>5.4f)Swamp63(SwampSeen68(d.pot63));Aura68();
-  lean63=Lerp(lean63,Tilt63,1-Exp(-dt*1.6f));numaBody.localEulerAngles=P(0,0,-1.9f*lean63+.16f*swampKick*Sin(Time.time*40));bowl63[2].localEulerAngles=P(-BowlLean-3.5f*lean63,0,0);
+  lean63=Lerp(lean63,Bingo69?0:Tilt63,1-Exp(-dt*1.6f));if(Bingo69)Look69(dt);numaBody.localEulerAngles=P(0,0,-1.9f*lean63+.16f*swampKick*Sin(Time.time*40));bowl63[2].localEulerAngles=P(-BowlLean-3.5f*lean63,0,0);
   float beat=jackpot63>=0?14:reach63==2?7:Fever68?9:reach63==1?4:1.6f;
   for(int i=0;i<3;i++){bool lit=wake63>.5f+.45f*i&&((int)(Time.time*beat)+i)%3==0||jackpot63>=0&&(int)(Time.time*(d.calm63?3:16))%2==0;lamps63[i].SetColor("_Tint",C(lit?reach63==2||jackpot63>=0?"FFE34A":"FFE7A0":"7A4B22"));}
   float g=(wake63>1.9f?1:.25f)*(.75f+.25f*Sin(Time.time*(reach63==2?15:4)));fuku63.SetColor("_Tint",new Color(1*g,.80f*g,.22f*g));
  }
  // ---- everything pours out
  void StartJackpot63(){
-  FeverStart68();jackpot63=0;jackpotPay63=Max(1,RoundToInt(Min(1.5e9f,d.potCoin63+(d.chain68>1?70+20*Min(10,d.chain68):6)*Shell63Worth*Pot63)));jackpotShown63=0;Earn68(jackpotPay63,true);d.potCoin63=0;full63=d.pot63>=.9f*SwampFull63;jackpotBalls63=Max(30,SwampSeen68(d.pot63));d.pot63=0;d.jackpots63++;d.cap68=CapAt68;d.dryReach63=0;swampOnWay=0;
+  FeverStart68();jackpot63=0;jackpotPay63=Max(1,RoundToInt(Min(1.5e9f,(Bingo69&&lines69.Count>1?1.5f:1)*d.potCoin63+(d.chain68>1?70+20*Min(10,d.chain68):6)*Shell63Worth*Pot63)));jackpotShown63=0;Earn68(jackpotPay63,true);d.potCoin63=0;full63=Bingo69?lines69.Count>1:d.pot63>=.9f*SwampFull63;jackpotBalls63=Max(30,SwampSeen68(d.pot63));d.pot63=0;d.jackpots63++;d.cap68=CapAt68;d.dryReach63=0;swampOnWay=0;if(Bingo69)d.card69=NewCard69();
   reach63=-1;star63=null;dirty=true;Save();Voice63("jackpot",1);rained63=0;
  }
  bool full63;int jackpotBalls63;float rained63,poured63;

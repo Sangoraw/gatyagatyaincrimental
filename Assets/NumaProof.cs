@@ -183,7 +183,7 @@ public partial class PeelStudio {
    d.returns63=9;wake63=9;d.jackpots63=2;d.floor=d.bottom=6;Show(Page.Bingo);float close=99;int seen=0;var used=new System.Collections.Generic.HashSet<int>();string where="";
    for(int run=0;run<4;run++){d.boardSeed=33+run*977;d.pot63=run*200;rolls63.Clear();flying63=0;reach63=-1;star63=null;jackpot63=-1;swampOnWay=0;
     for(int g=0;g<9000;g++){d.queue63=40;d.stored=0;d.fuku68=run>1?Fuku68:d.fuku68;Numa63(1f/30);Director63(1f/30);used.Add(shot63);seen++;
-     for(int k=0;k<3;k++){V n=Quaternion.Euler(-BowlLean,0,0)*V.up,off=shotAt63-bowlAt[k];float height=V.Dot(off,n);float flat=(off-n*height).magnitude;if(flat<bowlR[k]+.35f&&height<close){close=height;where="shot "+shot63+" bowl "+k+" age "+cutAge63.ToString("0.0");}}}
+     for(int k=Bingo69?2:0;k<3;k++){V n=Quaternion.Euler(-BowlLean,0,0)*V.up,off=shotAt63-bowlAt[k];float height=V.Dot(off,n);float flat=(off-n*height).magnitude;if(flat<bowlR[k]+.35f&&height<close){close=height;where="shot "+shot63+" bowl "+k+" age "+cutAge63.ToString("0.0");}}}
     yield return null;}
    Debug.Log("ROOF CAMERA "+seen+" moments, shots "+string.Join(",",used)+", nearest over a plate "+close.ToString("0.00")+" ("+where+")");Check(close>.9f,"the roof camera never goes into or behind a plate");Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
@@ -273,6 +273,8 @@ public partial class PeelStudio {
     Check(GiantGot68(f)&&d.coins>had&&Valid63(d)&&giantBurst68<0,"opened on "+(f+1));Check(Blocked(GiantAt+V.up*1.64f),"the stand is solid");yield return end;titleClock=toastTime=news=0;Shot("g"+(f+1)+"-stand");}
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
+  // -numaCard: the machine with one plate and the card
+  if(Arg63("-numaCard")){StartCoroutine(Card69Proof());yield break;}
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){
    float[] pace={0,0,0,0,160,150,115,38};

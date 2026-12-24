@@ -16,7 +16,7 @@ public partial class PeelStudio {
  static bool Arg63(string s)=>System.Array.Exists(System.Environment.GetCommandLineArgs(),x=>x==s);
 
  // ---------------------------------------------------------------- economy
- static readonly string[] upName63={"もらえるコイン","大きなカゴ","手ぎわ","ひとつかみ","まとめ開封","沼の賞金","タイムサービス","お手伝いロボット","金のカプセル"};
+ static readonly string[] upName63={"もらえるコイン","大きなカゴ","手ぎわ","ひとつかみ","まとめ開封",Bingo69?"大台の賞金":"沼の賞金","タイムサービス","お手伝いロボット","金のカプセル"};
  static readonly float[] upBase63={60,55,72,900,260,180,340,26000,600000},upGrow63={1.32f,1.62f,1.36f,5,4.2f,1.6f,1.85f,2.6f,2.1f};
  static readonly int[] upMax63={999,25,60,7,8,60,14,5,9},upIcon63={8,1,0,2,3,4,5,6,7};
  const int Ups63=9;
@@ -69,7 +69,7 @@ public partial class PeelStudio {
   for(int k=0;k<Cells;k++)a.stack[k]=a.stack[k].Substring(0,a.heights[k]);
   a.done=Skip63;a.auto=false;a.rule67=1;old67=false;
  }
- bool Valid63(Ledger a)=>a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.pulls68>=0&&a.pulls68<1<<24&&a.orderTone68>=0&&a.orderTone68<6&&a.orderNeed68>=0&&a.orderNeed68<=60&&a.orderHave68>=0&&a.orderHave68<=a.orderNeed68&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
+ bool Valid63(Ledger a)=>a.card69>=0&&a.card69<=Full&&a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.pulls68>=0&&a.pulls68<1<<24&&a.orderTone68>=0&&a.orderTone68<6&&a.orderNeed68>=0&&a.orderNeed68<=60&&a.orderHave68>=0&&a.orderHave68<=a.orderNeed68&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
   saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
