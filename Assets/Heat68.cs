@@ -17,7 +17,7 @@ public partial class PeelStudio {
  // settled when it was last emptied, so that a tilt once earned is not lost on the stairs
  int Depth68=>Clamp(d.bottom,Last63,7);
  int CapAt68=>Depth68==7?300:Depth68==6?1000:Depth68==5?1350:1550;
- int Full68=>RoundToInt((d.jackpots63==0?75:d.cap68>0?d.cap68:CapAt68)*Lerp(1,.22f,(Wait68-390)/330));
+ int Full68=>RoundToInt((d.jackpots63==0?75:d.cap68>0?d.cap68:CapAt68)*Lerp(1,.22f,(Wait68-(Bingo69?290:390))/(Bingo69?300:330)));
  float tiltSaid68=-1;
  int SwampSeen68(int balls)=>RoundToInt(balls*Min(1f,(float)SwampMax/SwampFull63));
  static readonly string[] heatInk68={"15524C","B3160E","C98A12"};

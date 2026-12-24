@@ -162,7 +162,7 @@ public partial class PeelStudio {
   // -numaW: a slow player is not left waiting (24 balls a minute on the 7th floor)
   if(Arg63("-numaW")){
    string gaps="";float most=0;foreach(bool help in new[]{false,true}){gaps="";most=0;float all=0;int n=0;
-    for(int run=0;run<16;run++){d=Fresh();d.boardSeed=71+run*6151;d.floor=d.bottom=6;d.jackpots63=2;d.returns63=9;wake63=9;rolls63.Clear();flying63=0;reach63=-1;star63=null;jackpot63=-1;swampOnWay=0;tiltSaid68=-1;int balls=0;
+    for(int run=0;run<16;run++){d=Fresh();d.boardSeed=71+run*6151;d.floor=d.bottom=6;if(Bingo69){d.card69=run%2==0?NewCard69():0;debt69=0;}d.jackpots63=2;d.returns63=9;wake63=9;rolls63.Clear();flying63=0;reach63=-1;star63=null;jackpot63=-1;swampOnWay=0;tiltSaid68=-1;int balls=0;
      for(int g=0;g<26000&&d.jackpots63==2;g++){d.queue63=30;d.stored=0;int pot=d.pot63;Numa63(.05f);if(d.pot63>pot){balls+=d.pot63-pot;d.play63=help?balls*2.5f:0;}}
      float t=balls*2.5f/60;gaps+=" "+t.ToString("0.0");most=Max(most,t);all+=t;n++;if(run%4==3)yield return null;}
     Debug.Log("SLOW "+(help?"with":"without")+" the help: mean "+(all/n).ToString("0.0")+" longest "+most.ToString("0.0")+" |"+gaps);}

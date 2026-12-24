@@ -31,10 +31,12 @@ public partial class PeelStudio {
  float debt69;bool coming69;
  bool Enters69(){
   foreach(var q in rolls63)if(q.on&&(q.phase<=2&&q.win||q.phase==3||q.phase>=6))return false;
-  debt69=Min(2.5f,debt69+(Fever68?.55f:Clamp(Entries69*.72f/SwampFull63,.01f,.34f))*(.55f+.9f*R63));if(debt69<1)return false;debt69--;return true;
+  debt69=Min(2.5f,debt69+(Fever68?.55f:Clamp(Entries69*(Due69?1.4f:.72f)/SwampFull63,.01f,.34f))*(.55f+.9f*R63));if(debt69<1)return false;debt69--;return true;
  }
+ // the longer nothing has come, the more surely the next ball finds a square that is wanted; at the end, the one that finishes a line
+ bool Due69=>d.pot63>=SwampFull63*(1-.15f*(Missing69-1));
  void Enter69(Roll63 b){
-  b.phase=3;b.bowl=2;b.u=0;b.turn0=PI*.75f;b.spin=1;b.back=false;bool reach=Reach69,must=b.slot>0||d.pot63>=SwampFull63;FeverBall68();
+  b.phase=3;b.bowl=2;b.u=0;b.turn0=PI*.75f;b.spin=1;b.back=false;bool reach=Reach69,must=b.slot>0||Due69;FeverBall68();
   bool lost=!feverTry68&&DrawBoard(100)<50;b.hole=lost?Drain69:DrawBoard(5);
   if(must){int best=-1,few=9;for(int h=0;h<5;h++){int c=holeColumn69[h],n=Short69(c);if(n<few||n==few&&R63>.5f){few=n;best=h;}}b.hole=best;}
   b.win=Shines69(b.hole);b.goal=b.hole<5?Target69(holeColumn69[b.hole],must):-1;
