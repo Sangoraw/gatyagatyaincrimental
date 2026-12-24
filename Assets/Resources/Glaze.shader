@@ -78,9 +78,15 @@ SubShader {
   return lerp(sky,lerp(float3(.31,.33,.34),float3(.24,.13,.068),_FestivalView),1-smoothstep(-.04,.065,v));
  }
  float4x4 _SunLocal;
- float4 _Years; float _Patina; float4 _Heal,_Shine67; static float mend=1,edge63=0;
+ float4 _Years; float _Patina; float4 _Heal,_Shine67; static float mend=1,edge63=0,era70=0; float4 _Round70[24]; float4 _Rounds70;
  // The day a floor comes back: what the ring has passed is as it used to be.
- void Mend63(float3 w){mend=1;edge63=0;if(_Heal.w<.5||_Heal.w>.5&&_Era>.5&&(w.y<-.5||w.y>5.7))return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
+ void Heal63(float3 w){mend=1;edge63=0;if(_Heal.w<.5||_Heal.w>.5&&_Era>.5&&(w.y<-.5||w.y>5.7))return;float away=length(w.xz-_Heal.xy)+.35*w.y+1.5*(grain(w.xz*1.1+w.y*.7)-.5)-_Heal.z;mend=smoothstep(-.25,.55,away);edge63=exp(-abs(away)*1.9)*(1-smoothstep(24,36,_Heal.z));}
+ // The small rounds of the old days that a thing from a capsule opens: on the floor that is still closed, or on the roof.
+ void Mend63(float3 w){
+  Heal63(w);era70=_Heal.w>.5&&w.y>-.5&&w.y<5.7?1:0;int n=(int)_Rounds70.x;if(n<1)return;float h=w.y-_Rounds70.y;if(h<-.5||_Rounds70.z<.5&&h>5.7)return;
+  era70=1;float rough=grain(w.xz*1.7+w.y*.9)-.5;
+  [loop]for(int k=0;k<n;k++){float4 b=_Round70[k];float away=length(w.xz-b.xy)+(_Rounds70.z>.5?0:.2*max(0,h))+.5*rough-b.z;mend=min(mend,smoothstep(-.10,.22,away));edge63=max(edge63,b.w*exp(-abs(away)*3.2));}
+ }
  float3 PeriodLight(float3 c,float3 w,float2 uv,float nv){
   if(abs(_WorldSpaceCameraPos.z+5.1)<.2 && abs(_WorldSpaceCameraPos.y-.55)<.1)return c;
   float f=_Years.x,age=_Years.y*lerp(_Shine67.z,1,mend);
@@ -187,7 +193,7 @@ SubShader {
   return lerp(float3(.86,.81,.68),c,smoothstep(.0,.022,uv.y-tear));}
  half4 frag(vout i, float face:VFACE):SV_Target {
  Mend63(i.w);
- if(_Era>.5&&_Heal.w>.5&&i.w.y>-.5&&i.w.y<5.7)clip(_Era<1.5?.5-mend:mend-.5);   // the ring of light changes the closed shop for the open one
+ if(_Era>.5&&era70>.5)clip(_Era<1.5?.5-mend:mend-.5);   // the ring of light changes the closed shop for the open one
  float3 n=normalize(i.n)*sign(face),v=normalize(_WorldSpaceCameraPos-i.w),r=reflect(-v,n);
  if(_SummerDeck>.5 && _Kind!=47 && _Kind!=90 && i.w.y < -15 && (abs(i.w.x)>32 || abs(i.w.z-11)>32))discard;
   if(_Kind==90){
@@ -524,12 +530,12 @@ SubShader {
    }
   }
  }
- c=lerp(c,tended,_Care);
+ c=lerp(c,tended,max(_Care,_RoofAge>0?1-mend:0));float roofAge70=_RoofAge*mend;
  if(_Kind==53)c=_Tint.rgb*(.54+.55*grain(float2((i.w.x+i.w.z)*27,i.w.y*3)+wear)+.25*grain(surf*89))*key;
  if(_Kind==54)c=lerp(float3(.046,.148,.069),float3(.63,.8,.16),saturate(.48*l+grain(surf*2)*.57+.085*(i.w.y-10)))*(_RoofAge>.5?float3(.87,.77,.71):1);
  if(_Kind==55)c*=.87+.13*sin(1280*i.w.y)+.065*cos(580*surf.x);
  if(_Kind==56)c=lerp(float3(.076,.371,.43),float3(.77,.96,1),nv)+.6*spec+.36*fr;
- if(_Kind==50 && _RoofAge<.5)c*=.68+.43*grain(float2(i.w.x*7,(i.w.y+i.w.z*.19)*148)+wear*.8);
+ if(_Kind==50 && roofAge70<.5)c*=.68+.43*grain(float2(i.w.x*7,(i.w.y+i.w.z*.19)*148)+wear*.8);
  if(_SummerDeck>.5 && _Kind!=4 && i.w.y>5.95){
    float2 pt=i.w.xz;
    float3 sunDir=normalize(float3(-.81,1,-.46));
@@ -556,12 +562,12 @@ SubShader {
     float2 grout=abs(frac(pt*.5+.5)-.5);
     float seam=1-smoothstep(.002,.009,min(grout.x,grout.y));
     float3 modern=lerp(c,c*stone*1.49,.76);
-    c=lerp(stone*(.865+.144*grain(pt*1.6)+.055*hash21(floor(pt*.5))-.39*seam),modern,_RoofAge);
+    c=lerp(stone*(.865+.144*grain(pt*1.6)+.055*hash21(floor(pt*.5))-.39*seam),modern,roofAge70);
     c*=1-.38*exp(-4*max(0,min(max(abs(pt.x+6)-3,abs(pt.y-7)-2),max(abs(pt.x-6.5)-3,abs(pt.y-10)-2))));
    }else if(_Kind==50){
     float2 woodUV=float2(.509,.51)+.48*float2(saturate(i.uv.x),frac(i.uv.y*.93));
     float3 oak=tex2D(_Surfaces,woodUV).rgb;
-    c=lerp(oak*float3(.91,.96,1.08)+.026,c,.06+.65*_RoofAge);
+    c=lerp(oak*float3(.91,.96,1.08)+.026,c,.06+.65*roofAge70);
    }else if(_Kind==51){
     c*=.35+.82*tex2Dlod(_Surfaces,float4(float2(.509,.009)+repeatUV*.48,0,1)).rgb;
    }else if(_Kind==0||_Kind==52||_Kind==10){
@@ -586,7 +592,7 @@ SubShader {
     float3 interior=tex2D(_MainTex,wuv).rgb;
     float2 skyUV=float2(.5+atan2(-r.x,r.z)*.31831,clamp(.54+.84*asin(clamp(r.y,-1,1)),.01,.995));
     float3 reflection=RiverView(r);
-    c=lerp(interior*(1-.57*_RoofAge),reflection,.105+.3*fr+.08*_RoofAge)+.028*wear;
+    c=lerp(interior*(1-.57*roofAge70),reflection,.105+.3*fr+.08*roofAge70)+.028*wear;
    }
    c=lerp(c,float3(.768,.846,.907),smoothstep(11,48,dist)*.18);
  }

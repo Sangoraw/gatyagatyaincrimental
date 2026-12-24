@@ -69,7 +69,7 @@ public partial class PeelStudio {
   for(int k=0;k<Cells;k++)a.stack[k]=a.stack[k].Substring(0,a.heights[k]);
   a.done=Skip63;a.auto=false;a.rule67=1;old67=false;
  }
- bool Valid63(Ledger a)=>a.card69>=0&&a.card69<=Full&&a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.pulls68>=0&&a.pulls68<1<<24&&a.orderTone68>=0&&a.orderTone68<6&&a.orderNeed68>=0&&a.orderNeed68<=60&&a.orderHave68>=0&&a.orderHave68<=a.orderNeed68&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
+ bool Valid63(Ledger a)=>a.back70!=null&&a.back70.Length==8&&System.Array.TrueForAll(a.back70,b=>b>=0&&b<64)&&a.card69>=0&&a.card69<=Full&&a.up63!=null&&a.up63.Length==Ups63&&a.helper68>=0&&a.helper68<=60&&a.cap68>=0&&a.big68>=0&&a.pulls68>=0&&a.pulls68<1<<24&&a.orderTone68>=0&&a.orderTone68<6&&a.orderNeed68>=0&&a.orderNeed68<=60&&a.orderHave68>=0&&a.orderHave68<=a.orderNeed68&&a.lap68>=0&&a.lap68<100&&a.lapItems68>=0&&a.core68>=0&&a.core68<256&&a.big68<256&&a.lost68>=0&&a.lost68<1<<24&&a.fuku68>=0&&a.fuku68<=5&&a.chain68>=0&&a.lastWin68>=0&&a.rush67>=0&&a.rush67<=Count&&a.rushes67>=0&&a.item63!=null&&a.item63.Length==ItemKinds63&&a.home68!=null&&a.home68.Length==ItemKinds63&&System.Array.TrueForAll(a.home68,h=>h>=0&&h<=2)&&a.coins>=0&&a.queue63>=0&&a.queue63<=Count&&a.pot63>=0&&a.pot63<=Count&&a.potCoin63>=0&&a.potCoin63<1e9f&&a.sfx63>=0&&a.sfx63<=1&&a.fps63>=0;
  string notice63="";float noticeTime63;
  void Load63(string where=null){
   saveFile=where??(robot?Path.Combine(Folder,"robot63.json"):Path.Combine(Application.persistentDataPath,"trial63.json"));
@@ -100,10 +100,10 @@ public partial class PeelStudio {
   if(CoreDue68(first)&&n>=(top?45:25))id=first;
   else if(top&&n>=3&&Items63==0||Next(1000)<(top?62:d.floor==6?40:34)||d.dry>=(top?18:d.floor==6?30:36)){
    id=first+1+Next(5);
-   for(int k=0;k<5&&d.item63[id]>0&&Next(100)<70;k++)id=first+1+(id-first)%5;id=Unread68(first,id);
+   int due70=New70(first,n);if(due70>=0)id=due70;else{for(int k=0;k<5&&d.item63[id]>0&&Next(100)<70;k++)id=first+1+(id-first)%5;id=Old70(first,Unread68(first,id));}
   }
   if(id<0){d.dry++;return -1;}
-  d.dry=0;new63=d.item63[id]==0;d.item63[id]++;
+  d.dry=0;new63=d.item63[id]==0;d.item63[id]++;Bring70(id);
   if(id==first){d.core68|=1<<d.floor;d.memories|=1<<d.floor;pageIndex=notice=d.floor;}
   return id;
  }
@@ -357,7 +357,7 @@ public partial class PeelStudio {
  }
  void Update63(float dt){
   if(!trial)return;
-  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Giant68Tick(dt);Order68Tick(dt);FullShelf68Tick();}
+  EasePicture63(Time.unscaledDeltaTime);Watch66Ease(dt);if(!AtDesk&&menu==Page.None)rushOver67+=dt;Rest63(dt);if(menu!=Page.Options&&!paused){Helper68Tick(dt);Mail68Tick(dt);Lost68Tick(dt);Tick70(dt);Giant68Tick(dt);Order68Tick(dt);FullShelf68Tick();}
   if(menu!=Page.Options)d.play63+=dt;
   doneBump63=Max(0,doneBump63-dt*2.6f);noticeTime63-=dt;Convert63();
   if(menu!=Page.Options&&!paused){Numa63(dt);Relay63Tick(dt);}RollSound63();
@@ -426,7 +426,7 @@ public partial class PeelStudio {
   Txt(itemName63[id]+(new63?"":"　 "+d.item63[id]+"つ目"),x+26,y+9,w-190,38,24,"843428",true);
   Txt(itemDate63[id][e],x+w-176,y+12,160,32,16,"7A5A48");
   Txt(itemLine63[id][e],x+26,y+48,w-46,34,19,"412D22",true);
-  Txt(core?"思い出帳にのりました　／　"+CoreGift63(id):"思い出の棚へ　　もらえるコイン ＋5%",x+26,y+h-34,w-46,28,16,core?"B3261E":"1F6B66",true);
+  Txt(core?"思い出帳にのりました　／　"+CoreGift63(id):wait70.Contains(id)?"思い出の棚へ　＋5%　　どこかで、何かが動きだす……":"思い出の棚へ　　もらえるコイン ＋5%",x+26,y+h-34,w-46,28,16,core?"B3261E":"1F6B66",true);
  }
  void Upgrade63(float x,float y){
   Txt("コインで、いつでも何度でも強化できます",x,y-8,700,34,17,BoardInk,true);
@@ -454,7 +454,7 @@ public partial class PeelStudio {
   if(can68>0&&Btn("まとめて返す　"+can68,x+356,y+439,156,36,true,true))SendAll68();
   float px=Min(W-536,Max(W*.704f-262,x+526));PrintAt(stockPaper,new Rect(px,H-196,524,178));
   if(d.item63[selected63]==0){Txt("最初の出会いを待っています",px,H-130,524,48,20,RedInk);return;}
-  Txt(itemName63[selected63],px,H-192,524,40,22,RedInk);
+  Txt(itemName63[selected63]+Home70(selected63),px,H-192,524,40,Home70(selected63)==""?22:18,RedInk);
   int n=Min(d.item63[selected63],itemDate63[selected63].Length),fit=d.home68[selected63]>0||CanHome68(selected63)?2:3,from=Max(0,n-fit);if(n>fit)from=(int)(Time.time/5f)%(n-fit+1);n=Min(n,from+fit);
   if(CanHome68(selected63)){if(Btn("ひとつを、持ち主に返す",px+142,H-64,240,36,true,true)&&SendHome68(selected63))Save();}
   else if(d.home68[selected63]==1)Txt("持ち主へ送りました。返事を待っています",px+22,H-60,490,28,16,"1F6B66",true);
@@ -463,7 +463,7 @@ public partial class PeelStudio {
  }
  bool Gate63(){
   if(!ReadyGate)return false;
-  if(d.bottom==d.floor){int f=d.floor;d.bottom--;OrderEnd68();d.memories|=1<<f;d.helper68=0;if(f==6)Settle68(d);dirty=true;OpenPartition(f);Voice63("heal",1);Voice63("swap",.9f);Save();Show(Page.None);return true;}
+  if(d.bottom==d.floor){int f=d.floor;d.bottom--;OrderEnd68();d.memories|=1<<f;All70(f);d.helper68=0;if(f==6)Settle68(d);dirty=true;OpenPartition(f);Voice63("heal",1);Voice63("swap",.9f);Save();Show(Page.None);return true;}
   Show(Page.Gate);return true;
  }
  // Both floors have their lights back. The page of results waits until the floor has been seen like that.

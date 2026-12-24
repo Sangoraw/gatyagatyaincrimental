@@ -27,12 +27,12 @@ public partial class PeelStudio {
  int pageIndex=7,notice=7;
  bool previewDay,album;
  bool archive61;
- bool Restored=>tour?previewDay:d.finish||((d.rooftop?7:d.floor)>d.bottom&&opening==0);
+ bool Restored=>tour?previewDay:d.finish||(!d.rooftop||!trial)&&(d.rooftop?7:d.floor)>d.bottom&&opening==0;   // in the trial the roof comes back thing by thing (Back70.cs), and whole at the end
  bool Reunion61=>openingDay>0&&d.floor==0&&!d.rooftop&&(tour?previewDay:d.finish&&menu==Page.Clear);
  float Wear61(){
   if(tour)return previewDay?0:wearPreview>=0?wearPreview:1;
   if(d.finish)return 0;
-  if(d.rooftop)return d.bottom==7?1:0;
+  if(d.rooftop)return trial||d.bottom==7?1:0;
   if(trial)return Wear67();
   if(opening!=0)return 1-Smooth((slide-.36f)/.64f);
   float worn=Smooth(1+d.bottom-deckY/4);return worn;
@@ -124,8 +124,8 @@ public partial class PeelStudio {
   Heal63Set();Shine67Set();Shader.SetGlobalFloat("_Lamp63",trial&&!tour?1:0);Shader.SetGlobalFloat("_Patina",patina);
   Shader.SetGlobalFloat("_SummerDeck",d.rooftop?1:0);
   Shader.SetGlobalFloat("_RoofAge",d.rooftop?patina:0);
-  if(weathered&&weathered.gameObject.activeSelf==restored)weathered.gameObject.SetActive(!restored);
-  if(renewed&&renewed.gameObject.activeSelf!=restored)renewed.gameObject.SetActive(restored);
+  bool roofNew=trial?Whole70:restored;if(weathered&&weathered.gameObject.activeSelf==roofNew)weathered.gameObject.SetActive(!roofNew);
+  if(renewed&&renewed.gameObject.activeSelf!=(roofNew||RoofIsles70))renewed.gameObject.SetActive(roofNew||RoofIsles70);
   float f=archive?d.floor:weather62;
   if(decay.gameObject.activeSelf==restored)decay.gameObject.SetActive(!restored);
   if(celebration.gameObject.activeSelf!=restored)celebration.gameObject.SetActive(restored);

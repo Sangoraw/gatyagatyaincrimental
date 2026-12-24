@@ -50,7 +50,7 @@ public partial class PeelStudio {
   int f=Healing68;opening=0;UpdateGates();Play(bell,.62f);
   if(!tour){
    d.memories|=1<<f;notice=pageIndex=f;news=4.4f;dirty=true;
-   Tell((f+1)+"階"+(f==7?"と屋上":"")+"に明かりが戻った");Save();
+   Tell((f+1)+"階"+(f==7&&!trial?"と屋上":"")+"に明かりが戻った");Save();
   }
   Era();if(trial&&!tour&&(!proof||film63)){if(AtDesk)later68=f;else StartRecall68(f);}
  }

@@ -115,7 +115,7 @@ public partial class PeelStudio {
  }
  readonly List<Material> care63=new List<Material>();float cared63=-1;
  // Every floor that comes back and every jackpot shakes some of the rust off.
- float Rust63=>Restored?0:Clamp(.62f-.09f*(7-d.bottom)-.08f*d.jackpots63,.08f,.62f);
+ float Rust63=>(trial?Whole70:Restored)?0:Clamp(.62f-.09f*(7-d.bottom)-.08f*d.jackpots63,.08f,.62f);
  void Care63(){float w=1-Rust63;if(Abs(w-cared63)<.004f)return;cared63=cared63<0?w:MoveTowards(cared63,w,.004f);foreach(var m in care63)m.SetFloat("_Care",cared63);}
  V SwampSeat(int i){
   int row=0,k=i;while(true){int n=row%2==0?16:15;if(k<n)break;k-=n;row++;}

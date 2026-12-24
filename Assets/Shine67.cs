@@ -20,7 +20,7 @@ public partial class PeelStudio {
   float now,full,left=opening!=0?Left67(d.floor)/Max(.01f,Wear67()):0;
   if(opening!=0){full=Shine67(d.floor);now=.30f*full;}
   else if(riding){float at=deckY/4;int low=Clamp(FloorToInt(at),0,7),high=Min(7,low+1);float A(int f)=>f>d.bottom?Shine67(f):0;now=full=Lerp(A(low),A(high),at-low);}
-  else now=full=d.floor>d.bottom||d.finish?Shine67(d.floor):Early67;
+  else{now=full=d.floor>d.bottom||d.finish?Shine67(d.floor):Early67;if(Isles70(d.floor))full=Max(.42f,Shine67(d.floor));}
   if(recall68>=0){now*=.62f;full*=.62f;}
   Shader.SetGlobalVector("_Shine67",new Vector4(full,now,left,0));
   Show67();

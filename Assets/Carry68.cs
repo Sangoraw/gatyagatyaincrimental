@@ -9,7 +9,7 @@ public partial class PeelStudio {
   if(a.item63!=null&&a.item63.Length>=12&&a.item63.Length<ItemKinds63)System.Array.Resize(ref a.item63,ItemKinds63);
   if(a.home68==null)a.home68=new int[ItemKinds63];if(a.home68.Length<ItemKinds63)System.Array.Resize(ref a.home68,ItemKinds63);
   tiltSaid68=-1;if(a.lastWin68==0&&a.jackpots63>0)a.lastWin68=a.play63;
-  if(a.bottom<6)Settle68(a);if(a.bottom>=Last63)a.ended63=false;
+  Carry70(a);if(a.bottom<6)Settle68(a);if(a.bottom>=Last63)a.ended63=false;
  }
  // the first trials had far smaller heaps on the 8th and 7th floors: what they left above the 6th floor is taken away at once
  void Settle68(Ledger a){

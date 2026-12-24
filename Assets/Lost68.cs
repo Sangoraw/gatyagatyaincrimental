@@ -50,7 +50,7 @@ public partial class PeelStudio {
  bool PickLost68(int i){
   if(i<0||i>=LostEach68||!Lost68Here(i))return false;
   int first=First63(d.floor),id=-1,least=99;int start=Next(5);for(int k=0;k<5;k++){int c=first+1+(start+k)%5;if(d.item63[c]<least){least=d.item63[c];id=c;}}
-  d.lost68|=1<<(d.floor*LostEach68+i);lostNew68=d.item63[id]==0;d.item63[id]++;lostItem68=id;selected63=id;lostPay68=Max(1,(int)Min(1.2e9f,25*Base63*Mult63));Earn68(lostPay68,false);
+  d.lost68|=1<<(d.floor*LostEach68+i);lostNew68=d.item63[id]==0;d.item63[id]++;Bring70(id);lostItem68=id;selected63=id;lostPay68=Max(1,(int)Min(1.2e9f,25*Base63*Mult63));Earn68(lostPay68,false);
   lostAge68=0;lostFrom68=lost68[i].position+V.up*.3f;if(lostShow68)Destroy(lostShow68.gameObject);lostShow68=Instantiate(shelfItem63[id],world);lostShow68.gameObject.SetActive(true);lostShow68.localScale=V.zero;
   RefreshShelf63();dirty=true;Save();target=0;hint="";Voice63("swap",.6f,1.1f);Voice63("ding",.5f,1.15f);return true;
  }

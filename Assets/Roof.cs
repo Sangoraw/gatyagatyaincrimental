@@ -120,15 +120,15 @@ public partial class PeelStudio {
   }
   Cyl(p,red,-5,8.7f,15.67f,1.26f,.23f,true);Cyl(p,iv,-5,8.7f,15.53f,1.13f,.1f,true);
   Word(p,"八花",P(-5,8.7f,15.44f),.72f,"D74532");
-  Exhibition(weathered,true);MakeWindow();RoofPost(p);AugustSet(p);still=p;roofRoot.localPosition=V.zero;BakeFixtures();still=weathered;BakeFixtures();still=renewed;BakeFixtures();roofRoot.localPosition=P(0,34,0);still=old;roofRoot.gameObject.SetActive(false);
+  Exhibition(weathered,true);MakeWindow();RoofPost(p);AugustSet(p);still=p;roofRoot.localPosition=V.zero;BakeFixtures();still=weathered;BakeFixtures();still=renewed;BakeFixtures();Roof70();roofRoot.localPosition=P(0,34,0);still=old;roofRoot.gameObject.SetActive(false);
  }
  bool RoofBlock(V v){
   float x=v.x,z=v.z;
   if(Abs(x+2.05f)<1.05f&&Abs(z-4.26f)<.77f||Abs(Abs(x)-10.4f)<.47f&&Abs(z+1.2f)<.47f||Abs(Abs(x)-1.56f)<.37f&&Abs(z-12)<.37f)return true;
   if(Abs(x+3.98f)<.683f&&Abs(z-4.04f)<.57f)return true;
-  if(!Restored&&Abs(x-(trial?.6f:6.74f))<2.69f&&Abs(z-21.5f)<.76f)return true;
+  if(!Restored&&!(trial&&Has70(0))&&Abs(x-(trial?.6f:6.74f))<2.69f&&Abs(z-21.5f)<.76f)return true;
   if(trial&&numa!=null&&Abs(x-NumaAt.x)<6.6f&&z>NumaAt.z-2.9f&&z<NumaAt.z+1.2f)return true;
-  if(GardenBlock(x,z))return true;
+  if(GardenBlock(x,z)||RoofBlock70(x,z))return true;
   float dx=x+2.89f,dz=z+2.09f;
   if(Abs(dx*.956f+dz*.292f)<1.53f&&Abs(dz*.956f-dx*.292f)<.72f)return true;
   if(Abs(x-2.52f)<1.22f&&Abs(z-4.32f)<.7f||Abs(x-10)<1.22f&&Abs(z-5.9f)<.7f)return true;

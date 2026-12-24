@@ -134,7 +134,7 @@ public partial class PeelStudio {
      if(side!=1||f==0)ShopFront(wall,f==0&&side==2?0:g,j,x,depth,window,band);
      if(g==0&&!window&&(Abs(j)!=1||side==1)){BaseAt(wall,x,0,depth);D(timber,0,1.485f,-.129f,7.07f,2.94f,.085f);for(int n=-17;n<=17;n++)D(band,n*.2f,1.528f,-.19f,.176f,2.81f,.055f);for(int n=-1;n<=1;n++){D(brass,2.03f*n,1.796f,-.263f,1.49f,1.49f,.041f);LabelArt(12+(n+j+4)%4,n*2.03f,1.796f,-.292f,1.41f,1.41f);}}
      else if(!window&&(Abs(j)!=1||side==1))Form(wall,quad,pic,P(x,1.61f,depth-.08f),P(7.1f,2.88f,1));
-     if(Ages67&&!window&&Abs(j)!=1){BaseAt(wall,x,0,depth);Shutter67(6.62f,2.84f);if(j!=0)Paper67(.2f*j,1.62f,-.17f,1.3f,.62f,j<0?"長らくのご愛顧\nありがとうございました":"閉 店 い た し ま し た",.125f,j);}
+     if(Ages67&&!window&&Abs(j)!=1){BaseAt(wall,x,0,depth);if(!Shutter70(f,side,j,wall,x,depth))Shutter67(6.62f,2.84f);if(j!=0)Paper67(.2f*j,1.62f,-.17f,1.3f,.62f,j<0?"長らくのご愛顧\nありがとうございました":"閉 店 い た し ま し た",.125f,j);}
      for(int k=-1;k<=1;k+=2)Box(wall,ivory,x+k*3.53f,1.53f,depth-.19f,.19f,3.06f,.38f);
      if(f==0&&side==2&&j==0){
       for(int s=-1;s<=1;s+=2){

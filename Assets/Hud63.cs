@@ -28,7 +28,7 @@ public partial class PeelStudio {
   if(!trial||opening==0||menu!=Page.None)return false;
   float a=Smooth((slide-.66f)/.12f);if(a<=.02f)return true;
   Pad(0,H*.40f,W,118,"122625",.62f*a,0);Pad(0,H*.40f-4,W,2,"FFD978",a,0);Pad(0,H*.40f+120,W,2,"FFD978",a,0);
-  if(a>.5f){Txt(opening==7?"8階と屋上に、明かりが戻った":(Healing68+1)+"階に、明かりが戻った",0,H*.40f+12,W,56,36,"FFE9A8");Txt("あの夏の日の、"+departments[Healing68],0,H*.40f+70,W,34,18,Paper);}
+  if(a>.5f){Txt((Healing68+1)+"階に、明かりが戻った",0,H*.40f+12,W,56,36,"FFE9A8");Txt("あの夏の日の、"+departments[Healing68],0,H*.40f+70,W,34,18,Paper);}
   return true;
  }
  string Keys63(){

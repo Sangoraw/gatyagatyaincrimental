@@ -274,6 +274,7 @@ public partial class PeelStudio {
    Debug.Log("NUMA COMPLETE");Application.Quit(0);yield break;
   }
   // -numaCard: the machine with one plate and the card
+  if(Arg63("-numaBack")){StartCoroutine(Back70Proof());yield break;}
   if(Arg63("-numaCard")){StartCoroutine(Card69Proof());yield break;}
   // -numaS: how often the great machine pays on each floor, in balls and in minutes at that floor's pace
   if(Arg63("-numaS")){

@@ -40,7 +40,7 @@ public partial class PeelStudio {
   public bool music=true,sound=true,auto=true,finish,annex;
   public float volume=.14f,sense=1,lineElapsed;
   public int seed=81917;
-  public int rush67,rushes67,rushBest67,rule67;public int[] up63=new int[Ups63],item63=new int[ItemKinds63],home68=new int[ItemKinds63];public int pulls68,orderTone68,orderNeed68,orderHave68,orderAt68,orders68,lap68,card69,lapItems68,core68,big68,lost68,cap68,mailAt68,helper68,helperMet68,fuku68,chain68;public long board63,earned63;public int opens63,buys63,returns63;public float play63,lastWin68;public bool calm63,plain63,ended63;public int salt63,gold63;public int motion63=1;public int queue63,pot63,dryReach63,reaches63,jackpots63;public float potCoin63,sfx63=1;public int fps63=60;public bool bigText63;
+  public int rush67,rushes67,rushBest67,rule67;public int[] up63=new int[Ups63],item63=new int[ItemKinds63],home68=new int[ItemKinds63],back70=new int[8];public int era70,pulls68,orderTone68,orderNeed68,orderHave68,orderAt68,orders68,lap68,card69,lapItems68,core68,big68,lost68,cap68,mailAt68,helper68,helperMet68,fuku68,chain68;public long board63,earned63;public int opens63,buys63,returns63;public float play63,lastWin68;public bool calm63,plain63,ended63;public int salt63,gold63;public int motion63=1;public int queue63,pot63,dryReach63,reaches63,jackpots63;public float potCoin63,sfx63=1;public int fps63=60;public bool bigText63;
  }
  Ledger d;
  bool dirty,saveError,readOnly;
@@ -78,7 +78,7 @@ public partial class PeelStudio {
   return (int)(x%(uint)limit);
  }
  Ledger Fresh(){
-  var a=new Ledger();if(!proof)a.seed=Guid.NewGuid().GetHashCode()|1;
+  var a=new Ledger{era70=1};if(!proof)a.seed=Guid.NewGuid().GetHashCode()|1;
   a.boardSeed=a.seed;a.history=true;a.floor=a.bottom=7;a.towerVersion=a.locks=true;
   for(int i=0;i<Count;i++)a.heights[Slots[i]]++;
   var rng=new System.Random(41);

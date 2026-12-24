@@ -94,19 +94,19 @@ public partial class PeelStudio {
  }
  static float Rank63(Roll63 r)=>r.phase<=0?0:r.phase==1?1+r.late*.05f:10+r.bowl*10+(r.phase==3?3+r.u*3:r.phase==6?8:0);
  void Lens63(RenderTexture rt){
-  var tr=lens63.transform;tr.position=numaBody.TransformPoint(shotAt63);tr.rotation=Q.LookRotation(numaBody.TransformPoint(shotTo63)-tr.position,V.up);
-  lens63.fieldOfView=shotFov63;lens63.aspect=(float)rt.width/rt.height;lens63.targetTexture=rt;
+  var tr=lens63.transform;tr.position=over70?roofRoot.TransformPoint(overAt70):numaBody.TransformPoint(shotAt63);tr.rotation=Q.LookRotation((over70?roofRoot.TransformPoint(overTo70):numaBody.TransformPoint(shotTo63))-tr.position,V.up);
+  lens63.fieldOfView=over70?overFov70:shotFov63;lens63.aspect=(float)rt.width/rt.height;lens63.targetTexture=rt;
  }
  // Draw one picture of the roof with the roof's own sun, then hand every shared setting back to the shop.
  void Relay63Draw(RenderTexture rt){
   V keep=roofRoot.localPosition;if(!d.rooftop)roofRoot.localPosition=P(0,6+deckY,0);
   float deck=Shader.GetGlobalFloat("_SummerDeck"),age=Shader.GetGlobalFloat("_RoofAge"),summer=Shader.GetGlobalFloat("_Summer62");Vector4 years=Shader.GetGlobalVector("_Years");
   if(!d.rooftop){
-   float worn=d.floor==7?.45f:.15f;
+   float worn=d.finish?0:.45f;
    Shader.SetGlobalFloat("_SummerDeck",1);Shader.SetGlobalFloat("_RoofAge",worn);Shader.SetGlobalFloat("_Summer62",8);Shader.SetGlobalVector("_Years",new Vector4(8,0,34,0));
    if(relayFrame63%(WatchBig63?4:10)==0||!sunLens)RoofLight();
   }
-  relayFrame63++;Lens63(rt);lens63.Render();
+  relayFrame63++;Lens63(rt);Rounds70(true);lens63.Render();Rounds70(d.rooftop);
   Shader.SetGlobalFloat("_SummerDeck",deck);Shader.SetGlobalFloat("_RoofAge",age);Shader.SetGlobalFloat("_Summer62",summer);Shader.SetGlobalVector("_Years",years);
   if(!d.rooftop)roofRoot.localPosition=keep;
  }
@@ -116,7 +116,7 @@ public partial class PeelStudio {
   float far=(HutAt+V.up*1.6f-eye).magnitude;relayNear63=d.rooftop?0:AtDesk?.42f:Clamp01(1.15f-far/11);
   relayWait63-=dt;bool big=WatchBig63&&!d.rooftop;
   if(!d.rooftop&&(big||relayWait63<=0&&(HutSeen63||Pip63))){relayWait63=1f/24;Relay63Draw(big?bigPicture63:tvPicture63);}
-  if(big&&!proof)roomCam.enabled=false;
+  Film70();if(big&&!proof)roomCam.enabled=false;
   Rig64Look(dt);Floor63Tick(dt);RoofCoins63(dt);Hut63Look();
  }
  void Hut63Look(){

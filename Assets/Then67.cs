@@ -79,7 +79,7 @@ public partial class PeelStudio {
   if(f>=Last63)Note68(p,f);
   for(int i=0;i<spots67.Length;i++){
    if(f==0&&(i==1||i==2))continue;   // the photographer's window stands there
-   V s=spots67[i];float yaw=s.z<-5?180:0;BaseAt(p,s.x,0,s.z,yaw);age67=1;Contact(0,0,2.1f,1.8f);Thing(Thing67(f,i));
+   V s=spots67[i];float yaw=s.z<-5?180:0;BaseAt(p,s.x,0,s.z,yaw);age67=1;Contact(0,0,2.1f,1.8f);if(!Live70(f,i,p,s,yaw))Thing(Thing67(f,i));
    Sheet67(0,0,1.45f+.12f*(i%2),1.62f+.16f*(i%3),1.18f,i+f);age67=2;Contact(0,0,2.2f,1.9f);age67=0;
   }
  }
@@ -211,9 +211,9 @@ public partial class PeelStudio {
   if(!Ages67||!ages67[1,0])return;
   float r=healR67;
   for(int f=0;f<9;f++){
-   int g=f==8?d.floor:f;bool near=!d.rooftop&&Abs(g-d.floor)<=1,turning=HealsHere68(g),lit=g>d.bottom&&!turning||d.finish;
-   for(int a=1;a<3;a++){var t=ages67[a,f];if(!t)continue;bool on=near&&(turning||lit==(a==1));if(t.gameObject.activeSelf!=on)t.gameObject.SetActive(on);}
+   int g=f==8?d.floor:f;bool near=!d.rooftop&&Abs(g-d.floor)<=1,turning=HealsHere68(g),lit=g>d.bottom&&!turning||d.finish,isle=!lit&&!turning&&Isles70(g);
+   for(int a=1;a<3;a++){var t=ages67[a,f];if(!t)continue;bool on=near&&(turning||isle||lit==(a==1));if(t.gameObject.activeSelf!=on)t.gameObject.SetActive(on);}
   }
-  foreach(var w in words67){int g=w.f==8?d.floor:w.f;bool on=true;if(HealsHere68(g)){V at=w.t.position;bool passed=new Vector2(at.x-healAt63.x,at.z-healAt63.z).magnitude+.35f*at.y<r;on=passed==(w.age==1);}if(w.t.gameObject.activeSelf!=on)w.t.gameObject.SetActive(on);}
+  foreach(var w in words67){int g=w.f==8?d.floor:w.f;bool on=true;if(HealsHere68(g)){V at=w.t.position;bool passed=new Vector2(at.x-healAt63.x,at.z-healAt63.z).magnitude+.35f*at.y<r;on=passed==(w.age==1);}else if(g<=d.bottom&&!d.finish&&Isles70(g))on=Inside70(g,w.t.position)==(w.age==1);if(w.t.gameObject.activeSelf!=on)w.t.gameObject.SetActive(on);}
  }
 }
