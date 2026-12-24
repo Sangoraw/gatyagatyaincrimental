@@ -84,7 +84,7 @@ public partial class PeelStudio {
     Txt(rushOut67?"売 り 切 れ ！":"タイムサービス　終了",0,H*.26f+8,W,50,30,"FFF0B8");
     int coin=RoundToInt(rushCoin67*Smooth(Clamp01(a/.8f)));Swell63("+"+Coin68(coin),W/2+4,H*.26f+104,82*s,82,"5A120C");Swell63("+"+Coin68(coin),W/2,H*.26f+99,82*s,82,"FFE45A");
     Txt(rushCount67+" 個　開封！",0,H*.26f+152,W,46,25,Paper);}
-  }else RushGauge67(20,108,330);
+  }else if(!(memory63>=0&&prize>=0&&W<1200))RushGauge67(20,108,330);
  }
  void RushGauge67(float x,float y,float w){
   if(!trial||d.motion63==0||d.opens63<3||d.rooftop||Needed==0)return;int left=RushNeed67-d.rush67;float u=Clamp01((float)d.rush67/RushNeed67);
