@@ -64,7 +64,7 @@ public partial class PeelStudio {
   {float u=Clamp01((t-1.35f)/1.25f);u=1-(1-u)*(1-u);return V.Lerp(c,e,u)+V.up*.10f*Abs(Sin(u*PI*1.5f))*(1-u);}
  }
  void Giant68Tick(float dt){
-  if(!trial||giant68==null)return;Shower68(dt);giantHit68+=dt;giantGain68+=dt;giantSay68+=dt;giantShake68*=Exp(-dt*7);
+  if(!trial||giant68==null)return;Shower68(dt);giantHit68+=dt;giantGain68+=dt;if(show70<0)giantSay68+=dt;giantShake68*=Exp(-dt*7);
   if(giantFloor68!=d.floor){giantFloor68=d.floor;giantIn68=false;giantAge68=-1;giantBurst68=-1;giantPull68=0;for(int f=0;f<8;f++)giantShow68[f].gameObject.SetActive(false);giantDye68.SetColor("_Tint",C(giantTint68[d.floor]));if(giantPlate68)giantPlate68.text=giantName68[d.floor];}
   bool here=!d.rooftop&&!riding&&recall68<0,got=GiantGot68(d.floor);
   if(!here){   // out of sight nothing goes on: the flashback has the hall for itself, and a stair ride ends the show
@@ -111,7 +111,7 @@ public partial class PeelStudio {
  }
  void Giant68Hud(){
   if(d.rooftop||riding||opening!=0||recall68>=0||AtDesk||menu!=Page.None)return;
-  if(giantSay68<3.4f&&giantIn68&&giantBurst68<0){float a=Smooth(giantSay68/.25f)*Smooth((3.4f-giantSay68)/.3f);Pad(W/2-290,H*.17f,580,60,"8E2A1E",.94f*a,10);if(a>.6f)Txt("山の奥から、大玉が転がり出てきた！",W/2-290,H*.17f,580,60,27,"FFE9A8");}
+  if(giantSay68<3.4f&&giantIn68&&giantBurst68<0&&show70<0){float a=Smooth(giantSay68/.25f)*Smooth((3.4f-giantSay68)/.3f);Pad(W/2-290,H*.17f,580,60,"8E2A1E",.94f*a,10);if(a>.6f)Txt("山の奥から、大玉が転がり出てきた！",W/2-290,H*.17f,580,60,27,"FFE9A8");}
   if(giantIn68&&giantBurst68<0&&giantAge68>2.6f){
    int y=LostFound68(d.floor)<LostEach68&&(d.floor>d.bottom||LostFound68(d.floor)>0)?186:148;V g=GiantAt-eye;g.y=0;float a=DeltaAngle(yaw,Atan2(g.x,g.z)*Rad2Deg);PatchAt(ticketRed,new Rect(20,y,262,34));Txt("大玉カプセル　　"+(Abs(a)<24?"↑":Abs(a)>152?"↓":a<0?"←":"→")+" "+CeilToInt(g.magnitude)+" m",30,y,242,34,16,"FFF0C0");
    if(giantPull68>0){float w=360,x=W/2-w/2,yy=H*.70f;Pad(x,yy,w,18,"1A1512",.8f,8);Pad(x+3,yy+3,Max(8,(w-6)*giantPull68/GiantPulls68),12,"FFCB33",1,6);}

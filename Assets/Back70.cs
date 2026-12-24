@@ -199,7 +199,7 @@ public partial class PeelStudio {
  void Tick70(float dt){
   if(!trial||balloon70==null)return;float t=Time.time;bool calm=d.calm63;
   // whose turn it is to be seen
-  if(show70>=0){showAge70+=dt;if(showAge70>ShowFor70){show70=-1;}}
+  if(show70>=0){showAge70+=dt;if((jackpot63>=0||rush67||opening!=0)&&showAge70<ShowFor70-.3f)showAge70=ShowFor70-.3f;if(showAge70>ShowFor70){show70=-1;}}
   else if(wait70.Count>0&&Free70){show70=wait70[0];wait70.RemoveAt(0);showAge70=0;Voice63("recall",.35f,1.3f);}
   if(show70>=0&&showAge70>=Bloom70&&showAge70-dt<Bloom70){Voice63("swap",.75f,1.05f);Voice63("heal",.45f,1.25f);}if(show70>=0&&showAge70>=1.5f&&showAge70-dt<1.5f)Voice63("ding",.5f,1.1f);
   // the shop
@@ -227,7 +227,7 @@ public partial class PeelStudio {
  readonly List<(Transform t,bool fresh)> roofWords70=new List<(Transform,bool)>();
  bool RoofInside70(V at){V o=at-roofRoot.position;for(int i=0;i<era70.Length;i++)if(era70[i].roof){float r=Size70(i);if(r>0&&new Vector2(o.x-era70[i].at.x,o.z-era70[i].at.z).magnitude<r)return true;}return false;}
  static readonly V liveAt70=P(-12.9f,28,-6.35f);                        // the shooting stall in its floor's own holder
- bool Free70=>!d.rooftop&&!riding&&opening==0&&recall68<0&&menu==Page.None&&!rush67&&rushOver67>2.6f&&jackpot63<0&&reach63<1&&sinceEnd63>1.8f&&callAge63>1.8f&&(!AtDesk||prize<0)&&lostAge68>3.4f&&(giantBurst68<0);
+ bool Free70=>!d.rooftop&&!riding&&opening==0&&recall68<0&&menu==Page.None&&!rush67&&rushOver67>2.6f&&jackpot63<0&&reach63<1&&sinceEnd63>1.8f&&callAge63>1.8f&&(!AtDesk||prize<0)&&lostAge68>4.6f&&giantBurst68<0&&(giantSay68>3.4f||!giantIn68)&&(mail68<0||mailAge68<.05f)&&letter<0;
  // ---- the small picture of the place where it happens
  RenderTexture film70;Camera eye70;int filmed70=-1;
  void Film70(){
