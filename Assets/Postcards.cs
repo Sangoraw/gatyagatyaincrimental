@@ -19,8 +19,11 @@ public partial class PeelStudio {
   new[]{"六階　柱の絵","修理代の絵は、いつも柱に貼った。","猫、ロケット、知らないおじさん。どれも上手い。","青い腕のロボットの絵だけは、二枚ある。","一枚は、直した年。もう一枚は、閉店の日。","","二枚目のロボットは、花束を持っていた。","裏に「右手、まだ動いています」。"},
   new[]{"五階　ビデオの続き","床と靴のビデオには、続きがあった。","カメラを止め忘れて、三分間。","花火の音。誰かの笑い声。傘のしずく。","","「来年も来ようね」と、春子の声。","僕の返事は、花火に負けて聞こえない。","たぶん、いつもの「うん」だ。"},
   new[]{"四階　配達のおじさん","ソファを運んできた人の名前は、配達票で知った。","二十年前、迷子の僕をおぶって","一階の時計まで下りてくれた人だ。","","「重くなったねえ」と、おじさんは笑った。","帰りぎわ、春子は麦茶を二杯出した。","一杯は、あの日の僕の分だという。"},
-  new[]{"二階　窓のふたつの跡","掃除の人は、窓の丸い跡を拭かずにいた。","「子供さんの鼻の高さでしょう。","　毎年、ちがう跡がつくんです」","","五十年たって、僕も同じ窓に立ってみた。","赤い屋根も、白い家も、もう見えない。","それでも、指は同じところをさした。"}
+  new[]{"二階　窓のふたつの跡","掃除の人は、窓の丸い跡を拭かずにいた。","「子供さんの鼻の高さでしょう。","　毎年、ちがう跡がつくんです」","","五十年たって、僕も同じ窓に立ってみた。","赤い屋根も、白い家も、もう見えない。","それでも、指は同じところをさした。"},
+  // after her letter, from the second summer on: the last page of the journal, the answer to the one on the 8th floor (provisional words)
+  new[]{"忘れ物係の日誌　最後の頁","忘れ物は、今日でおしまい。","棚の札を、はじめからもう一度読んだ。","コルク玉にも、小さな鍵にも、短いクレヨンにも、","だれかの夏が、ひとつずつ入っていた。","","いちばん古い札だけ、書き直しておく。","「観覧車の半券。持ち主は、ふたり」"}
  };
+ const int LastPage68=13;
  void FamilyPrints(){
   var src=Resources.Load<Texture2D>("Family32");
   var target=RenderTexture.active;
@@ -53,7 +56,7 @@ public partial class PeelStudio {
    }
    return;
   }
-  bool over=letter==2&&trial&&!tour&&d.finish;TurnLetter(letter==1?2:-1);if(over){d.ended63=true;dirty=true;Save();Show(Page.Gate);}
+  bool last=trial&&!tour&&d.finish,more=last&&letter==2&&d.lap68>0,over=last&&(letter==2&&!more||letter==LastPage68);TurnLetter(letter==1?2:more?LastPage68:-1);if(over){d.ended63=true;dirty=true;Save();Show(Page.Gate);}
  }
  bool StandNote68=>trial&&!tour&&!d.rooftop;   // the letters on the floors are read with the key for everything else
  bool LetterInput(){
@@ -82,11 +85,11 @@ public partial class PeelStudio {
   if(letter==FinalTicket){
    PrintAt(prints[7],new Rect(x+38,y0+127,406,203));
    Txt("十時に、いつもの席",x+26,y0+342,430,45,21,"673E29");
-  }else if(letter>=8)PrintAt(prints[letter==8?7:letter==9?5:letter==11?3:letter==12?1:4],new Rect(x+38,y0+142,406,203));
+  }else if(letter>=8)PrintAt(prints[letter==8?7:letter==9?5:letter==11?3:letter==12?1:letter==LastPage68?7:4],new Rect(x+38,y0+142,406,203));
   else PrintAt(snapshots[letter==FinalNote?0:letter==0?1:letter==1?0:letter==4?2:letter==3?1:3],new Rect(x+38,y0+38,406,406));
   var msg=messages[letter];
   Txt(msg[0],x+488,y0+28,575,60,27,"843428",true);
   for(int i=1;i<8;i++)Txt(msg[i],x+488,y0+70+40*i,580,38,19,"412D22",true);
-  string next=trial&&!tour?"E　":"T　";Txt(letter==FinalTicket?next+"裏を読む":letter==FinalNote?next+"扉を開ける":letter==1?next+"翌日へ":next+"しまう",x+786,y0+407,269,53,18,"8A3827");
+  string next=trial&&!tour?"E　":"T　";Txt(letter==FinalTicket?next+"裏を読む":letter==FinalNote?next+"扉を開ける":letter==1?next+"翌日へ":letter==2&&trial&&!tour&&d.finish&&d.lap68>0?next+"日誌の最後の頁へ":next+"しまう",x+786,y0+407,269,53,18,"8A3827");
  }
 }

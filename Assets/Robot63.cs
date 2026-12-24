@@ -74,7 +74,7 @@ public partial class PeelStudio {
    if(d.reaches63>lastReach){lastReach=d.reaches63;Say("third bowl "+lastReach);}
    if(d.opens63>0&&lastOpen==0){lastOpen=1;Say("first capsule opened");}
    if(wait>0){wait-=Beat;if(!AtDesk)Input.m0=false;continue;}
-   if(letter>=0){Key(letter==1||letter==2||letter==FinalTicket||letter==FinalNote?KeyCode.E:KeyCode.Escape);wait=1.2f;continue;}
+   if(letter>=0){Key(letter==1||letter==2||letter==LastPage68||letter==FinalTicket||letter==FinalNote?KeyCode.E:KeyCode.Escape);wait=1.2f;continue;}
    if(menu==Page.Clear){lastChange=t;if(openingDay<=0){Say("ten o'clock: the shop is open");Key(KeyCode.Escape);wait=.6f;}continue;}
    if(aboard){lastChange=t;continue;}
    if(menu==Page.Bingo){watch+=Beat;bool quiet=rolls63.Count==0&&d.queue63==0&&jackpot63<0;if(watch>1.5f&&quiet||watch>(d.returns63<3?40:6)&&reach63<2&&jackpot63<0||jackpot63>6){Key(UnityEngine.Random.value>.5f?KeyCode.E:KeyCode.Escape);watch=0;wait=.3f;}continue;}
