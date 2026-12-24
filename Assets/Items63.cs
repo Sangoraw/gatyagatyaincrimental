@@ -67,7 +67,7 @@ public partial class PeelStudio {
      var t=Group(g,"ticket",P(.07f-.12f*k,.13f-.27f*k,.05f*k));t.localEulerAngles=P(0,k*7,8-17*k);int s=k;
      Part63(t,100+k,()=>Cut63(Ticket63(.92f,.44f,3+4*s,true),.022f,.006f),paper);
      Part63(t,102+k,()=>Cut63(RoundRect63(.17f,.36f,.02f),.008f,.003f),red,P(-.32f,0,-.014f));
-     Word(t,"大\n人",P(-.32f,0,-.024f),.105f,"FFF6D9");Word(t,"観 覧 車",P(.10f,.10f,-.018f),.112f,"A3261C");Word(t,"八花百貨店 屋上",P(.10f,-.02f,-.018f),.066f,"6B3A2A");Word(t,k==0?"1 枚　300 円":"No. 08310",P(.10f,-.12f,-.018f),.066f,"6B3A2A");}
+     Word(t,"小\n人",P(-.32f,0,-.024f),.105f,"FFF6D9");Word(t,"観 覧 車",P(.10f,.10f,-.018f),.112f,"A3261C");Word(t,"八花百貨店 屋上",P(.10f,-.02f,-.018f),.066f,"6B3A2A");Word(t,k==0?"1 枚　10 円":"No. 08310",P(.10f,-.12f,-.018f),.066f,"6B3A2A");}
     break;
    case 1:{ // the silver has gone cloudy, the rim is worn bright
      var t=Group(g,"coin");t.localEulerAngles=P(-90,0,0);Material dull=Paint("AEB6B4",.62f),worn=Paint("E6ECEC",1);

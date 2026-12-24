@@ -10,7 +10,7 @@ public partial class PeelStudio {
  static readonly V GiantAt=P(9.7f,0,-2.5f);
  static readonly int[] giantItem68={43,41,35,25,20,13,11,4};                          // from the 1st floor up
  static readonly string[] giantName68={"大きな観覧車","大きな砂時計","大きな毛糸玉","大きな振り子","大きな豆電球","大きなブリキの汽車","大きなプリンの型","大きなビー玉"};
- static readonly string[] giantLine68={"回り出すと、迷子が集まってきた。","ひっくり返すのに、大人が二人いった。","「ほどいたら何メートル？」と、聞かれ続けた。","鳴るたびに、待ち合わせの人がふえた。","夕方になると、売り場でいちばん先に灯った。","汽笛は鳴らない。みんな、口で鳴らしていた。","見本のプリンを、毎年ひとりはかじった。","のぞくと、店じゅうが逆さまになった。"};
+ static readonly string[] giantLine68={"回り出すと、迷子が集まってきた。","ひっくり返すのは、大人二人がかりだった。","「ほどいたら何メートル？」と、聞かれ続けた。","揺れるのを見上げて、待ち合わせの人が並んだ。","夕方になると、売り場でいちばん先に灯った。","汽笛は鳴らない。みんな、口で鳴らしていた。","「これで作って」と、毎年だれかが頼みに来た。","子どもの顔が、中でさかさまに笑っていた。"};
  static readonly string[] giantTint68={"D9A33A","4F9C8E","C6527E","8A5C92","3F6FA8","C5402F","E07B39","2F9C86"};
  Transform giant68,giantLow68,giantLid68,giantStand68,giantGlow68,giantRays68;readonly Transform[] giantShow68=new Transform[8];Material giantDye68;TextMesh giantPlate68;
  struct Coin68_{public Transform t;public V p,v,s;public float life;}

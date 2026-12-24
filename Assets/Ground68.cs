@@ -38,7 +38,7 @@ public partial class PeelStudio {
      g.localEulerAngles=P(-34,-22,8);Material hair=Paint("9C6A36",.05f,24),hair2=Paint("7E5228",.05f,24);Ball(g,hair2,0,0,0,.30f,.12f,.19f);
      for(int i=0;i<420;i++){float y=1-2*(i+.5f)/420,r=Sqrt(1-y*y),a=i*2.39996f;V n=P(r*Cos(a),y,r*Sin(a));V p=P(n.x*.30f,n.y*.12f,n.z*.19f);var t=Box(g,i%3==0?hair2:hair,p.x+n.x*.03f,p.y+n.y*.03f,p.z+n.z*.03f,.010f,.105f,.010f);t.localRotation=Quaternion.FromToRotation(V.up,(P(n.x*.30f,n.y*1.1f,n.z*.55f)).normalized);}
      Part63(g,540,()=>{var l=new V[40];for(int i=0;i<40;i++){float a=i/39f*2*PI;l[i]=P(.345f*Cos(a),.0f,.235f*Sin(a));}return Wire63(l,new[]{.016f},7);},silver);Part63(g,541,()=>{var l=new V[24];for(int i=0;i<24;i++){float a=PI*i/23;l[i]=P(-.36f-.10f*Sin(a),.055f*Cos(a),0);}return Wire63(l,new[]{.014f},7);},silver);
-     Box(g,cream,.02f,.150f,0,.20f,.006f,.12f);Tag("かめ",P(.02f,.156f,0),.062f,"B3261E",P(90,0,0));}break;
+     Box(g,cream,.02f,.150f,0,.20f,.006f,.12f);Tag("台所用",P(.02f,.156f,0),.042f,"B3261E",P(90,0,0));}break;
    case 41:{ // the hourglass of three minutes
      g.localEulerAngles=P(-6,-18,9);Material sand=Paint("F29BB0",.15f);for(int s=-1;s<=1;s+=2){Part63(g,550,()=>Turn63(Pts63(0,-.03f,.20f,-.03f,.215f,-.015f,.215f,.015f,.20f,.03f,0,.03f),40),wood,P(0,.36f*s,0));}
      for(int k=0;k<3;k++){float a=k*2*PI/3+.5f;Part63(g,551,()=>Turn63(Pts63(.012f,-.34f,.024f,-.24f,.014f,-.12f,.022f,0,.014f,.12f,.024f,.24f,.012f,.34f),14),brown,P(.172f*Sin(a),0,.172f*Cos(a)));}
