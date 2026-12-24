@@ -241,9 +241,9 @@ public partial class PeelStudio {
  bool over70;V overAt70,overTo70;float overFov70;
  void Hud70(){
   if(show70<0||menu!=Page.None)return;var e=era70[Slot70(show70)];float a=Smooth(showAge70/.28f)*Smooth((ShowFor70-showAge70)/.30f);if(a<.02f||!film70)return;
-  float w=552*Lerp(.86f,1,a),h=w*9/16,x=W/2-w/2,y=16-40*(1-a);Pad(x-3,y+7,w+16,h+66,"2A1410",.42f*a,12);Pad(x-10,y-8,w+20,h+64,"F7EBCD",a,12);Pad(x-10,y-8,w+20,8,"D8362A",a,4);
+  float w=Min(552,W-728)*Lerp(.86f,1,a),h=w*9/16,x=W/2-w/2,y=16-40*(1-a);Pad(x-3,y+7,w+16,h+66,"2A1410",.42f*a,12);Pad(x-10,y-8,w+20,h+64,"F7EBCD",a,12);Pad(x-10,y-8,w+20,8,"D8362A",a,4);
   if(a<.7f)return;PrintAt(film70,new Rect(x,y+4,w,h));
-  if(showAge70>Bloom70+.45f)Txt(e.say,x+4,y+h+8,w-8,40,23,"843428");else Txt(itemName63[e.id]+"……",x+4,y+h+8,w-8,40,21,"7A5A48");
+  if(showAge70>Bloom70+.45f)Txt(e.say,x+4,y+h+8,w-8,40,Min(23,(int)((w-20)/e.say.Length)),"843428");else Txt(itemName63[e.id]+"……",x+4,y+h+8,w-8,40,21,"7A5A48");
   Pad(x+8,y+12,e.roof?74:70,28,"1F6B66",.94f,6);Txt(e.roof?"屋上":(8-e.id/6)+"階",x+8,y+12,e.roof?74:70,28,16,Paper);
  }
  string Home70(int id){int i=Slot70(id);return i<0||!Has70(id)?"":"　→　"+(era70[i].roof?"屋上の":(8-id/6)+"階の")+era70[i].what;}
