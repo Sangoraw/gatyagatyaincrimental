@@ -82,6 +82,7 @@ public partial class PeelStudio {
     yield return Go(wheel+P(3.0f,.3f,3.0f),wheel+P(0,.1f,0),wheel+P(.5f,.32f,2.7f),wheel+P(0,.05f,0),2.2f);yield return Hold(1.0f);}
   }
   if(Arg63("-numaFO")){ // the loudspeakers ask for a colour, and three handfuls answer
+   orders68On=true;
    int first=Goal(7),cut=first+(Goal(6)-first)*3/10;trial=false;StageTower(cut,6);trial=true;d.floor=d.bottom=d.visited=6;d.rooftop=false;d.up63[0]=14;d.up63[1]=9;d.up63[3]=2;d.item63[0]=1;d.opens63=300;d.returns63=9;wake63=9;d.orderAt68=1<<28;SyncDeck();BuildPile();UpdateGates();Era();V a=P(-4.2f,1.64f,1.2f),la=P(-1.4f,1.25f,8);Stand(a,la);for(int i=0;i<3;i++)NumaStep(1f/60);titleClock=toastTime=news=0;yield return Hold(.5f);
    d.orderAt68=0;yield return Hold(3.4f);
    V look=la;for(int n=0;n<8&&Order68;n++){int id=-1;float best=1e9f;for(int i=0;i<exposed.Count;i++)if(exposed[i].tone==d.orderTone68){V v=Visible(exposed[i]);float q=(v-eye).sqrMagnitude+2*(v-look).sqrMagnitude;if(v.y>.4f&&v.y<2.4f&&v.z>1.5f&&q<best){best=q;id=i;}}if(id<0)break;V to=Visible(exposed[id]);yield return Go(a,look,a,to,.42f);look=to;Pick(id);BuildPile();yield return Hold(.55f);}

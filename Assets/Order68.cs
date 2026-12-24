@@ -4,6 +4,8 @@ using static UnityEngine.Mathf;
 // nothing to lose; picking the colour that was asked for fills the slip, and a scoop aimed at that colour gathers its own kind first.
 // The words are provisional: change them here. {c} is the colour.
 public partial class PeelStudio {
+ // put away for now (the user, 2026-12-24); true brings the whole thing back
+ static bool orders68On=false;
  static readonly string[][] orderLine68={
   new[]{"開店の花かごを、{c}色で作ります","くす玉に、{c}色の紙吹雪を入れます","入口の飾りを、{c}色にします"},
   new[]{"{c}色のコップが、品切れです","おまけの石けんを、{c}色で包みます","食器棚の見本を、{c}色にします"},
@@ -15,7 +17,7 @@ public partial class PeelStudio {
   new[]{"輪投げの的を、{c}色でそろえます","ボールすくいに、{c}色を浮かべます","{c}色の景品が、足りません"}};
  static readonly string[] orderThanks68={"おかげさまで、そろいました","たしかに、お預かりしました","お客さまも、お喜びです"};
  int pickTone68=-1,orderPay68,orderStep68=99,orderWay68=1;float orderSay68=99,orderDone68=99,orderBump68,orderNote68;string orderText68="";
- bool Order68=>trial&&d.orderNeed68>0;
+ bool Order68=>trial&&orders68On&&d.orderNeed68>0;
  int OrderPay68=>Max(4,(int)Min(1.2e9f,(d.floor==7?14:d.floor==6?20:30)*Base63*Mult63));
  // the cards at the top stand between the floor's ticket and the purse
  float CardW68=>Min(640,W-262-350-24);float CardX68(float w)=>(350+W-262)/2-w/2;
@@ -25,6 +27,7 @@ public partial class PeelStudio {
  void Chime68(int way){orderStep68=0;orderWay68=way;orderNote68=0;}
  void Order68Tick(float dt){
   if(!trial||d==null)return;orderSay68+=dt;orderDone68+=dt;orderBump68*=Exp(-dt*9);
+  if(!orders68On){if(d.orderNeed68>0){OrderEnd68();dirty=true;}return;}
   if(orderStep68<4){orderNote68-=dt;if(orderNote68<=0){float[] up={1,1.26f,1.498f,2};Pitch63(bell,.42f,up[orderWay68>0?orderStep68:3-orderStep68]);orderStep68++;orderNote68=.27f;}}
   if(Order68||d.rooftop||d.floor>d.bottom||AtDesk||menu!=Page.None||opening!=0||riding||recall68>=0||letter>=0||watch66||giantIn68||giantBurst68>=0||rushOver67<3.2f||titleClock>0||lostAge68<4.7f||orderDone68<6||jackpot63>=0)return;
   int opened=d.done-Skip63;if(opened<30||d.done<d.orderAt68)return;
