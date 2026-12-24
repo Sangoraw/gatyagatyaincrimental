@@ -112,7 +112,7 @@ public partial class PeelStudio {
    case 5: // the giant soft ice
     Disc(red,0,.10f,0,.50f,.2f);for(int j=0;j<7;j++)Disc(j%2==0?Paint("D9A25A",.3f):Paint("C48B45",.3f),0,.27f+.105f*j,0,.15f+.033f*j,.105f);Disc(Paint("D9A25A",.3f),0,1.01f,0,.42f,.09f);
     for(int j=0;j<5;j++)Oval(white,.03f*Cos(j*2.1f),1.17f+.17f*j,.03f*Sin(j*2.1f),.41f-.082f*j,.135f,.41f-.082f*j);Oval(white,.03f,1.97f,0,.05f,.12f,.05f);
-    D(red,0,.47f,-.45f,.86f,.24f,.03f);Word67(1,"ソフトクリーム",P(0,.47f,-.475f),.105f);break;
+    D(red,0,.47f,-.45f,.86f,.24f,.03f);Word67(1,"ソフトクリーム",P(0,.47f,-.475f),.086f);break;
    case 6: // the window of wax dishes
     D(timber,0,.40f,.05f,1.44f,.80f,.70f);D(gold,0,.81f,.05f,1.48f,.03f,.74f);D(red,0,1.30f,.36f,1.44f,1.0f,.06f);D(timber,0,1.83f,.10f,1.50f,.14f,.72f);D(glow,0,1.75f,-.10f,1.30f,.03f,.10f);for(int s=-1;s<=1;s+=2)D(gold,s*.72f,1.30f,-.27f,.03f,.98f,.03f);D(cream,0,1.27f,.14f,1.40f,.025f,.34f);
     for(int t=0;t<2;t++)for(int j=0;j<4;j++){float x=(j-1.5f)*.33f,y=t==0?.83f:1.29f,z=t==0?-.10f:.13f;Disc(white,x,y+.012f,z,.135f,.02f);int dish=(j+t*2)%4;
