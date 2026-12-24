@@ -99,6 +99,17 @@ public partial class PeelStudio {
    trial=false;StageTower(Goal(6)+200,5);trial=true;d.floor=d.bottom=d.visited=5;d.up63[7]=2;d.item63[12]=1;d.helperMet68=1;SyncDeck();BuildPile();UpdateGates();Era();titleClock=toastTime=news=0;d.returns63=9;wake63=9;for(int i=0;i<60*4;i++)NumaStep(1f/60);
    for(float k=0;k<9.5f;k+=dt){titleClock=news=toastTime=0;float u=Smooth(k/9.5f);Stand(V.Lerp(P(5.9f,1.25f,.2f),P(4.9f,1.15f,-1.0f),u),V.Lerp(P(2.9f,.75f,2.2f),P(3.0f,.70f,1.3f),u));Tick();if(f%40==0)yield return null;}
   }
+  if(Arg63("-numaFBack")){ // what the things bring back: -p1 the counter and the stall, -p2 two pictures of the roof, -p3 the restaurant, -p4 the roof itself
+   void Set(int fl,int from,int at){trial=false;StageTower(from,fl);trial=true;d.floor=d.bottom=d.visited=fl;d.rooftop=false;d.returns63=9;wake63=9;d.up63[0]=5;d.opens63=30;d.back70=new int[8];d.back70[fl]=at;if(fl<7)d.back70[7]=63;wait70.Clear();show70=-1;d.orderAt68=1<<28;RoofVisit(false);UpdateGates();BuildPile();SyncDeck();Era();titleClock=toastTime=news=0;d.bag.Clear();rushOver67=lostAge68=99;}
+   if(Arg63("-p1")){Set(7,Skip63+120,2|16|1);d.item63[0]=1;d.item63[1]=1;d.item63[4]=1;d.dry=99;force70=2;foreach(int c in new[]{3,0,2})d.bag.Add(c);Stand(P(-1.2f,1.64f,-2.2f),desk);yield return Hold(.2f);EnterDesk();int stop70=0;
+    for(int g=0;g<1500&&stop70<8;g++){if(AtDesk&&prize<0&&leave63<0&&enter63>.3f&&!(d.item63[2]>0&&(show70>=0||wait70.Count>0))&&d.item63[2]==0){if(state==PeelStudio.Step.Turn){Turn(.427f);Turn(4);}if(state==PeelStudio.Step.Peel)Pull(dt*2.2f);else{dragging=true;Strain((state==PeelStudio.Step.Open?0:age)+1.9f*dt);}}
+     if(d.item63[2]>0&&wait70.Count==0&&show70<0)stop70++;Tick();if(f%40==0)yield return null;}
+    if(AtDesk)Leave();V a=P(-3.2f,1.64f,-2.6f),b=P(-11.4f,1.64f,-3.0f),c2=P(-12.6f,1.25f,-6.4f);Stand(a,P(-9,1.4f,-6));yield return Hold(.2f);yield return Go(a,P(-9,1.4f,-6),b,c2,2.6f);yield return Hold(3.4f);}
+   if(Arg63("-p2")){Set(7,Skip63+200,2|4|16);Stand(P(2.6f,1.64f,-2.2f),P(6,2.2f,4));Bring70(0);yield return Hold(4.6f);Bring70(5);yield return Hold(4.6f);}
+   if(Arg63("-p3")){Set(6,Goal(7)+500,1|4);V a=P(-1.2f,1.64f,-1.9f),b=P(-5.2f,1.64f,-3.1f);Stand(a,P(-7,1.2f,-6.3f));yield return Hold(.2f);Bring70(11);yield return Hold(3.6f);yield return Go(a,P(-7,1.2f,-6.3f),b,P(-6.5f,1.05f,-6.35f),1.6f);yield return Hold(3.0f);
+    a=P(7.9f,1.64f,-1.2f);b=P(8.6f,1.64f,-2.6f);yield return Go(a,P(8,1.3f,-6.3f),b,P(9.2f,1.25f,-6.4f),1.8f);yield return Hold(2.6f);Bring70(7);yield return Hold(4.6f);}
+   if(Arg63("-p4")){Set(6,Goal(7)+900,63);d.floor=7;d.card69=2|8|64|2048;d.pot63=60;d.potCoin63=23400;SyncDeck();RoofVisit(true);titleClock=0;V a=P(-1.0f,7.64f,-5.6f),b=P(1.6f,7.64f,1.6f);yield return Go(a,P(-1,10.5f,14),b,P(1.5f,12.5f,20),3.4f);a=P(1.2f,7.64f,12.9f);b=P(9.2f,7.64f,15.2f);yield return Go(a,P(5.5f,10.5f,20),b,P(16,8.9f,15.8f),4.2f);yield return Hold(1.6f);}
+  }
   if(Arg63("-numaFCard")){ // the one plate and the card: a square, the reach, a miss, and the line
    d.returns63=9;wake63=9;d.up63[0]=8;d.jackpots63=2;d.pot63=150;d.potCoin63=48200;d.opens63=20;Stand(near,tv);d.queue63=60;Show(Page.Bingo);debt69=-99;foreach(int s in new[]{2,8,11,12,20,24}){d.card69|=1<<(s-1);seat69[s-1]=1;tone69[s-1]=s*3%6;}
    int nth=0;Roll63 told=null;for(int i=0;i<240;i++)NumaStep(1f/60);

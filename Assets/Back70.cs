@@ -40,7 +40,9 @@ public partial class PeelStudio {
  }
  // when a new kind may come up: spread over the floor, so that something comes back again and again and not all at the start
  static readonly int[][] when70={new[]{3,80,125,180,250},new[]{14,130,300,500,730}};
+ int force70=-1;
  int New70(int first,int n){
+  if(force70>=0){int k=force70;force70=-1;return k;}
   if(!Floor70(d.floor))return -1;int have=0;for(int k=1;k<6;k++)if(Has70(first+k))have++;if(have>=5)return -1;
   if(n<when70[7-d.floor][have])return -1;int start=Next(5);for(int k=0;k<5;k++){int c=first+1+(start+k)%5;if(!Has70(c))return c;}return -1;
  }
